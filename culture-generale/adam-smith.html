@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Adam Smith : aux origines du libéralisme économique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #a89e8c;
+    --surface: #b8ae9c;
+    --surface2: #9e9484;
+    --border: #7a7060;
+    --accent: #5c4a1e;
+    --accent2: #2e6b4f;
+    --accent3: #8a5c1a;
+    --text: #1e1a12;
+    --text-dim: #4a4030;
+    --text-faint: #7a7060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    background: rgba(168,158,140,0.95); backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--accent); cursor: pointer; letter-spacing: 0.02em; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-dim); flex-wrap: wrap; }
+  .breadcrumb a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: var(--text-faint); }
+  .breadcrumb .current { color: var(--text); }
+
+  .ap-band {
+    background: linear-gradient(90deg, #5c4a1e, #8a6a2e, #5c4a1e);
+    text-align: center; padding: 5px 0;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    text-transform: uppercase; color: #f5e8c8; letter-spacing: 0.22em;
+  }
+  .ap-back-bar {
+    background: rgba(168,158,140,0.98); padding: 12px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ap-back-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-dim); font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px; padding: 0;
+    transition: color .2s; text-decoration: none;
+  }
+  .ap-back-btn:hover { color: var(--accent); }
+  .ap-back-btn::before { content: '←'; font-size: 13px; }
+
+  .ap-main { max-width: 1080px; margin: 0 auto; padding: 40px 36px 80px; position: relative; z-index: 1; }
+  .ap-card {
+    background: var(--surface); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+  }
+
+  /* Hero */
+  .ap-hero-placeholder {
+    width: 100%; aspect-ratio: 16/7; position: relative;
+    background: linear-gradient(135deg, #2a1f0a 0%, #5c4a1e 40%, #3a2a0a 70%, #1e1408 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .ap-hero-placeholder::before {
+    content: '📜';
+    font-size: 8rem;
+    filter: grayscale(0.2) drop-shadow(0 4px 40px rgba(0,0,0,0.5));
+    opacity: 0.45;
+  }
+  .ap-hero-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(250,246,237,0.08) 100%);
+  }
+  .ap-hero-img-wrap { width: 100%; overflow: hidden; aspect-ratio: 16/7; position: relative; }
+  .ap-hero-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(250,246,237,0.15) 100%);
+  }
+  .ap-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .ap-header { padding: 32px 40px 24px; border-bottom: 1px solid var(--border); }
+  .ap-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ap-tag {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px;
+    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 3px;
+  }
+  .ap-tag-brown  { background: rgba(92,74,30,0.1);  color: #5c4a1e; border: 1px solid rgba(92,74,30,0.25); }
+  .ap-tag-green  { background: rgba(46,107,79,0.1); color: #2e6b4f; border: 1px solid rgba(46,107,79,0.25); }
+  .ap-tag-gold   { background: rgba(138,92,26,0.1); color: #7a5010; border: 1px solid rgba(138,92,26,0.3); }
+  .ap-tag-olive  { background: rgba(100,110,40,0.1);color: #606e1a; border: 1px solid rgba(100,110,40,0.25); }
+  .ap-tag-copper { background: rgba(160,82,45,0.1); color: #a0522d; border: 1px solid rgba(160,82,45,0.25); }
+
+  .ap-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-faint); margin-bottom: 12px; letter-spacing: 0.08em; }
+  .ap-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; line-height: 1.25; color: var(--text); margin-bottom: 16px; }
+  .ap-intro {
+    font-family: 'Georgia', serif; font-size: 15px; color: var(--text-dim);
+    line-height: 1.7; font-style: italic;
+    border-left: 3px solid var(--accent); padding-left: 18px;
+  }
+
+  .ap-body { padding: 36px 40px 48px; }
+  .ap-body p { font-family: 'Georgia', serif; font-size: 14.5px; color: #2a2418; margin-bottom: 14px; line-height: 1.78; }
+
+  .ap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 30px; }
+  .ap-sub {
+    font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+    margin: 26px 0 10px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(92,74,30,0.2);
+  }
+
+  .ap-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+  .ap-stat {
+    background: linear-gradient(135deg, #c8beac, #b8ae9c);
+    color: var(--text); padding: 16px 18px; border-radius: 8px;
+    text-align: center; flex: 1; min-width: 110px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .ap-stat.brown  { background: linear-gradient(135deg, #c2b89a, #b0a688); border-color: rgba(92,74,30,0.25); }
+  .ap-stat.green  { background: linear-gradient(135deg, #a8c0ae, #90ae98); border-color: rgba(46,107,79,0.25); }
+  .ap-stat.gold   { background: linear-gradient(135deg, #c8b87a, #b8a660); border-color: rgba(138,92,26,0.3); }
+  .ap-stat.copper { background: linear-gradient(135deg, #c0a898, #b09080); border-color: rgba(160,82,45,0.25); }
+  .ap-stat-num  { font-size: 22px; font-weight: 700; font-family: 'DM Mono', monospace; display: block; line-height: 1.15; color: var(--text); }
+  .ap-stat-desc { font-size: 10px; opacity: .7; font-family: 'DM Mono', monospace; margin-top: 4px; display: block; line-height: 1.4; }
+
+  .ap-quote {
+    background: linear-gradient(135deg, rgba(92,74,30,0.06), rgba(92,74,30,0.02));
+    border-left: 3px solid var(--accent);
+    padding: 18px 22px; margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+    border: 1px solid rgba(92,74,30,0.15);
+  }
+  .ap-quote p    { font-family: 'Georgia', serif; font-size: 14.5px; font-style: italic; color: #2a2418; margin: 0 0 8px !important; line-height: 1.65; }
+  .ap-quote cite { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); font-style: normal; letter-spacing: 0.06em; }
+
+  .ap-ctx {
+    background: linear-gradient(135deg, #5c4a1e, #3a2a0a);
+    color: #f5e8c8; border-radius: 10px; padding: 22px 24px; margin-top: 24px;
+    border: 1px solid rgba(92,74,30,0.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .ap-ctx-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #d4b878; margin-bottom: 10px; font-weight: 700; }
+  .ap-ctx p     { font-family: 'Georgia', serif; font-size: 13.5px; color: rgba(245,232,200,.85); line-height: 1.7; margin: 0; }
+  .ap-ctx p + p { margin-top: 10px; }
+
+  .ap-info {
+    background: rgba(46,107,79,0.06); border: 1px solid rgba(46,107,79,0.18);
+    border-radius: 8px; padding: 16px 20px; margin: 18px 0;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .ap-info-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .ap-info-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #2a2418; line-height: 1.65; }
+  .ap-info-text strong { color: var(--text); }
+
+  .ap-tl { margin: 16px 0; border-left: 2px solid rgba(92,74,30,0.3); padding-left: 20px; }
+  .ap-tl-item { margin-bottom: 16px; position: relative; }
+  .ap-tl-item::before {
+    content: ''; position: absolute; left: -26px; top: 5px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px rgba(92,74,30,0.3);
+  }
+  .ap-tl-date { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+  .ap-tl-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #3a3028; line-height: 1.6; margin: 0; }
+
+  .ap-footer {
+    background: var(--surface2); color: var(--text-dim);
+    text-align: center; padding: 22px 40px;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    border-top: 1px solid var(--border); letter-spacing: 0.05em;
+  }
+  .ap-footer strong { color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeUp 0.5s ease forwards; }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .ap-cols { grid-template-columns: 1fr; gap: 0; }
+    .ap-back-bar { padding: 10px 20px; }
+    .ap-main { padding: 20px 12px 60px; }
+    .ap-header { padding: 24px 20px; }
+    .ap-body { padding: 24px 20px; }
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="window.location.href='../index.html'">ECG Prépa</div>
+  <div class="breadcrumb">
+    <a href="../index.html">Accueil</a>
+    <span class="sep">/</span>
+    <a href="../culture-generale.html">Culture Générale</a>
+  </div>
+</nav>
+
+<div class="ap-band">Adam Smith : aux origines du libéralisme économique</div>
+<div class="ap-back-bar">
+  <a href="../culture-generale.html" class="ap-back-btn">Retour aux fiches</a>
+</div>
+
+<div class="ap-main fade-in">
+  <div class="ap-card">
+
+    <div class="ap-hero-img-wrap">
+      <img class="ap-hero-img" src="images/adam-smith.jpg" alt="Adam Smith" onerror="this.parentElement.outerHTML='<div class=\'ap-hero-placeholder\'></div>'">
+    </div>
+
+    <div class="ap-header">
+      <div class="ap-tags">
+        <span class="ap-tag ap-tag-brown">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Écosse / XVIIIe s.</span>
+        <span class="ap-tag ap-tag-green">💰 Économie</span>
+        <span class="ap-tag ap-tag-gold">⚖️ Philosophie</span>
+        <span class="ap-tag ap-tag-olive">📖 Pensée libérale</span>
+        <span class="ap-tag ap-tag-copper">🏭 Révolution industrielle</span>
+      </div>
+      <div class="ap-date">ECG Prépa · Économie &amp; Philosophie</div>
+      <h1 class="ap-title">Adam Smith : aux origines du libéralisme économique</h1>
+      <p class="ap-intro">Philosophe moral écossais devenu le père fondateur de l'économie politique classique, Adam Smith publie en 1776 <em>La Richesse des nations</em>, ouvrage qui bouleverse la manière dont le monde occidental pense la production, l'échange et le rôle de l'État. Sa « main invisible » est depuis lors l'une des métaphores les plus citées — et les plus mal comprises — de toute l'histoire de la pensée économique.</p>
+    </div>
+
+    <div class="ap-body">
+
+      <div class="ap-stats">
+        <div class="ap-stat brown"><span class="ap-stat-num">1776</span><span class="ap-stat-desc">Parution de<br><em>La Richesse des nations</em></span></div>
+        <div class="ap-stat green"><span class="ap-stat-num">1759</span><span class="ap-stat-desc">Publication de<br><em>La Théorie des sentiments moraux</em></span></div>
+        <div class="ap-stat gold"><span class="ap-stat-num">XVIII<sup>e</sup></span><span class="ap-stat-desc">Siècle des Lumières<br>&amp; de la raison</span></div>
+        <div class="ap-stat copper"><span class="ap-stat-num">3</span><span class="ap-stat-desc">Concepts fondateurs :<br>division, marché, invisible</span></div>
+      </div>
+
+      <div class="ap-cols">
+
+        <!-- COLONNE GAUCHE -->
+        <div>
+          <div class="ap-sub">Un philosophe moral avant d'être économiste</div>
+          <p>Né à Kirkcaldy, en Écosse, en 1723, Adam Smith est d'abord professeur de philosophie morale à l'Université de Glasgow. Son premier grand ouvrage, <em>La Théorie des sentiments moraux</em> (1759), pose une question centrale : comment les êtres humains, guidés par l'intérêt personnel, parviennent-ils à vivre ensemble de manière harmonieuse ? Sa réponse : par la sympathie, cette capacité à se mettre à la place d'autrui, et par le jugement d'un « spectateur impartial » intériorisé.</p>
+          <p>Ce premier ouvrage est crucial pour comprendre Smith : il n'est pas le théoricien de l'égoïsme que ses détracteurs dépeignent. L'homme smithien n'est pas un maximisateur froid — il est un être social, mu à la fois par l'intérêt et par le désir d'approbation morale. <em>La Richesse des nations</em> ne peut se lire qu'à la lumière de ce premier texte.</p>
+
+          <div class="ap-quote">
+            <p>« Ce n'est pas de la bienveillance du boucher, du brasseur ou du boulanger que nous attendons notre dîner, mais du soin qu'ils apportent à leurs propres intérêts. »</p>
+            <cite>— Adam Smith, <em>La Richesse des nations</em>, Livre I, 1776</cite>
+          </div>
+
+          <div class="ap-sub">La division du travail : la clé de la prospérité</div>
+          <p>L'ouverture de <em>La Richesse des nations</em> frappe par son concret : Smith décrit une manufacture d'épingles. Un ouvrier seul, accomplissant toutes les opérations, en produirait à peine vingt par jour. En divisant le travail entre dix spécialistes, la manufacture peut en produire 48 000. Cette image simple fonde toute sa théorie de la croissance économique.</p>
+          <p>La division du travail engendre trois avantages : l'accroissement de l'habileté de chaque ouvrier, l'économie du temps perdu à changer de tâche, et l'invention de machines facilitant le travail. Smith voit dans cette logique la source principale de l'augmentation des richesses des nations — mais il n'est pas aveugle à ses coûts : la spécialisation excessive peut abrutir l'ouvrier, le réduisant à répéter indéfiniment le même geste.</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">💡</div>
+            <div class="ap-info-text"><strong>Smith et le mercantilisme :</strong> La grande cible de <em>La Richesse des nations</em> est la doctrine mercantiliste dominante, selon laquelle la richesse d'une nation se mesure à son stock d'or et d'argent, et s'accroît par les exportations et la restriction des importations. Smith démontre que la richesse réelle, c'est la production de biens et services — et que le libre-échange profite à tous.</div>
+          </div>
+
+          <div class="ap-sub">La valeur-travail et le prix naturel</div>
+          <p>Smith distingue la valeur d'usage (l'utilité d'un bien — l'eau est indispensable) de la valeur d'échange (ce contre quoi on peut l'échanger — le diamant est précieux). Ce « paradoxe de l'eau et du diamant » montre que l'utilité n'explique pas seule le prix. Pour Smith, la mesure de la valeur d'échange, c'est le travail : la quantité de travail qu'un bien peut commander sur le marché.</p>
+          <p>Il distingue également le prix naturel (coût de production incluant salaire, rente et profit « normaux ») du prix de marché (prix effectif, qui fluctue selon l'offre et la demande). À long terme, la concurrence ramène le prix de marché vers le prix naturel — c'est un premier exposé du mécanisme d'équilibre marchand.</p>
+        </div>
+
+        <!-- COLONNE DROITE -->
+        <div>
+          <div class="ap-sub">La « main invisible » : mythe et réalité</div>
+          <p>L'expression « main invisible » n'apparaît qu'une seule fois dans <em>La Richesse des nations</em> — dans un passage sur les raisons pour lesquelles les marchands préfèrent investir dans leur propre pays plutôt qu'à l'étranger. Smith explique qu'en cherchant son propre gain, chaque agent est conduit, comme par une main invisible, à promouvoir celui de la société.</p>
+          <p>Cette métaphore est devenue le symbole du libéralisme économique : les marchés, laissés libres, coordonnent spontanément les décisions de millions d'individus sans qu'aucune autorité centrale n'ait à les diriger. Mais Smith ne défend pas un laissez-faire absolu : il reconnaît que l'État doit assurer la défense, la justice, et certaines infrastructures que le marché ne fournira pas.</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">⚠️</div>
+            <div class="ap-info-text"><strong>Smith, libéral… mais pas libertarien :</strong> Smith critique vigoureusement les coalitions de marchands qui s'entendent pour fixer les prix au détriment des consommateurs. Il se méfie des intérêts organisés du monde des affaires autant que de l'État interventionniste — une nuance souvent effacée par ses héritiers.</div>
+          </div>
+
+          <div class="ap-sub">L'héritage : de Ricardo à Keynes, et au-delà</div>
+          <p>La pensée de Smith engendre l'économie classique anglaise. David Ricardo systématise la valeur-travail ; Thomas Malthus s'inquiète des limites de la croissance ; John Stuart Mill étend le libéralisme au champ social. Au XIXe siècle, Marx s'appuie sur la valeur-travail smithienne pour construire sa critique du capitalisme — retournant Smith contre lui-même.</p>
+          <p>Au XXe siècle, Keynes remet en cause l'idée que les marchés s'auto-équilibrent spontanément, notamment en situation de chômage massif. Les néoclassiques (Marshall, Walras) reformalisent mathématiquement l'intuition smithienne de l'équilibre par les prix. Les néolibéraux (Hayek, Friedman) en font une arme idéologique contre l'État-providence. Chaque courant prétend hériter de Smith — preuve de sa fécondité, mais aussi de son ambiguïté fondatrice.</p>
+
+          <div class="ap-sub">Chronologie</div>
+          <div class="ap-tl">
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1723</div>
+              <p class="ap-tl-text">Naissance d'Adam Smith à Kirkcaldy, Écosse. Il est l'enfant posthume d'un contrôleur des douanes — ironie pour celui qui théorisera le libre-échange.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1759</div>
+              <p class="ap-tl-text"><em>La Théorie des sentiments moraux</em>. Smith est déjà célèbre en Europe. Voltaire le complimente ; Hume le compte parmi ses amis.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1776</div>
+              <p class="ap-tl-text">Parution de <em>La Richesse des nations</em>, la même année que la Déclaration d'indépendance américaine — deux manifestes de la modernité libérale.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1790</div>
+              <p class="ap-tl-text">Mort de Smith à Édimbourg. Sur son lit de mort, il se lamente d'avoir « si peu fait » — lui qui venait de changer le monde.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">XIXe–XXe s.</div>
+              <p class="ap-tl-text">Smith est tantôt célébré comme père du capitalisme, tantôt critiqué comme son apologiste. Marx, Keynes, Hayek se réclament tous, à leur manière, de son héritage.</p>
+            </div>
+          </div>
+
+          <div class="ap-ctx">
+            <div class="ap-ctx-label">Adam Smith aujourd'hui</div>
+            <p>La pensée de Smith reste d'une actualité saisissante : mondialisation, libre-échange, régulation des marchés, rôle de l'État — tous ces débats contemporains trouvent leur vocabulaire fondateur dans <em>La Richesse des nations</em>. Les partisans du marché libre et les critiques du capitalisme financier puisent tous dans son œuvre, souvent en s'opposant.</p>
+            <p>Ce qui distingue Smith d'un simple idéologue, c'est son souci constant de la réalité empirique et sa méfiance envers les intérêts particuliers qui se camouflent en intérêt général — leçon plus actuelle que jamais dans un monde où les lobbies façonnent la politique économique mondiale.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="ap-footer"><strong>ECG Prépa</strong> — Économie · Adam Smith · Culture Générale</div>
+
+</body>
+</html>

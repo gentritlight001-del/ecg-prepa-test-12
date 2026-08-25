@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Le 131e Amendement indien : redécoupage et fracture Nord-Sud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --surface2: #1e1e24;
+    --border: #2a2a35;
+    --accent: #c8600a;
+    --text: #e8e6e0;
+    --text-dim: #8a8880;
+    --text-faint: #4a4845;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  .bg-orb { position: fixed; border-radius: 50%; filter: blur(140px); pointer-events: none; opacity: 0.09; z-index: 0; }
+  .orb1 { width: 700px; height: 700px; background: #c8600a; top: -300px; right: -250px; }
+  .orb2 { width: 600px; height: 600px; background: #138808; bottom: -250px; left: -250px; }
+  .orb3 { width: 400px; height: 400px; background: #c8600a; top: 40%; left: 30%; opacity: 0.05; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    background: rgba(13,13,15,0.9); backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #c8600a; cursor: pointer; letter-spacing: 0.02em; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-dim); flex-wrap: wrap; }
+  .breadcrumb a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: #c8600a; }
+  .breadcrumb .sep { color: var(--text-faint); }
+  .breadcrumb .current { color: var(--text); }
+  .ap-lang-btn { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:rgba(255,255,255,.6); font-family:'DM Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.12em; padding:5px 14px; border-radius:4px; cursor:pointer; transition:all .2s; text-transform:uppercase; }
+  .ap-lang-btn.active { background:#c8600a; border-color:#c8600a; color:#fff; }
+  .ap-lang-btn:hover:not(.active) { background:rgba(255,255,255,.15); color:#fff; }
+
+  /* Article styles */
+  .ap-band { background: linear-gradient(90deg, #138808, #c8600a, #138808); text-align:center; padding:6px 0; font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; color:#fff; letter-spacing: 0.25em; }
+  .ap-back-bar { background: rgba(0,20,5,0.95); padding:12px 60px; border-bottom: 1px solid rgba(200,96,10,0.12); }
+  .ap-back-btn { background:none; border:none; cursor:pointer; color:rgba(255,255,255,.55); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; display:flex; align-items:center; gap:6px; padding:0; transition:color .2s; text-decoration:none; }
+  .ap-back-btn:hover { color:#e8c84a; }
+  .ap-back-btn::before { content:'←'; font-size:13px; }
+  .ap-main { max-width:1080px; margin:0 auto; padding:40px 36px 80px; position:relative; z-index:1; }
+  .ap-card { background: #13161f; border-radius: 12px; overflow: hidden; border: 1px solid rgba(200,96,10,0.2); box-shadow: 0 32px 80px rgba(0,0,0,0.6); }
+  .ap-hero-img-wrap { width:100%; overflow:hidden; aspect-ratio: 16/7; position: relative; }
+  .ap-hero-img-wrap::after { content:''; position:absolute; inset:0; background: linear-gradient(to bottom, transparent 40%, rgba(19,22,31,0.85) 100%); }
+  .ap-hero-img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ap-header { padding: 32px 40px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .ap-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .ap-tag { display:inline-block; font-family:'DM Mono',monospace; font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:4px 10px; border-radius:3px; }
+  .ap-tag-red    { background:rgba(181,19,31,0.2);  color:#f08080; border:1px solid rgba(181,19,31,0.35); }
+  .ap-tag-navy   { background:rgba(0,48,135,0.4);   color:#8ab0d4; border:1px solid rgba(100,140,180,0.25); }
+  .ap-tag-gold   { background:rgba(180,146,42,0.15); color:#d4af5a; border:1px solid rgba(212,175,90,0.3); }
+  .ap-tag-teal   { background:rgba(0,105,92,0.2);   color:#4db6ac; border:1px solid rgba(77,182,172,0.3); }
+  .ap-tag-purple { background:rgba(106,27,154,0.2); color:#ce93d8; border:1px solid rgba(206,147,216,0.3); }
+  .ap-tag-blue   { background:rgba(21,101,192,0.2); color:#64b5f6; border:1px solid rgba(100,181,246,0.3); }
+  .ap-tag-green  { background:rgba(46,125,50,0.2);  color:#81c784; border:1px solid rgba(129,199,132,0.3); }
+  .ap-tag-orange { background:rgba(200,96,10,0.2);   color:#ffb74d; border:1px solid rgba(255,183,77,0.3); }
+  .ap-date { font-family:'DM Mono',monospace; font-size:10px; color:rgba(255,255,255,0.3); margin-bottom:12px; letter-spacing:0.08em; }
+  .ap-title { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; line-height:1.25; color:#e8e4d8; margin-bottom:16px; }
+  .ap-intro { font-family:'Georgia',serif; font-size:15px; color:rgba(232,228,216,0.65); line-height:1.7; font-style:italic; border-left:3px solid #e8c84a; padding-left:18px; }
+  .ap-body { padding:36px 40px 48px; }
+  .ap-body p { font-family:'Georgia',serif; font-size:14.5px; color:rgba(232,228,216,0.75); margin-bottom:14px; line-height:1.78; }
+  .ap-footer { background: rgba(5,8,14,0.8); color:rgba(255,255,255,.35); text-align:center; padding:22px 40px; font-family:'DM Mono',monospace; font-size:11px; border-top:1px solid rgba(200,96,10,0.12); letter-spacing:0.05em; }
+  .ap-footer strong { color:rgba(232,200,74,0.7); }
+
+  /* Rich components */
+  .ap-cols { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:30px; }
+  .ap-sub { font-family:'DM Mono',monospace; font-size:9px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:#e8c84a; margin:26px 0 10px; padding-bottom:8px; border-bottom:1px solid rgba(232,200,74,0.2); }
+  .ap-stats { display:flex; gap:10px; flex-wrap:wrap; margin:20px 0; }
+  .ap-stat { background:linear-gradient(135deg,#071422,#0d2540); color:#fff; padding:16px 18px; border-radius:8px; text-align:center; flex:1; min-width:110px; border:1px solid rgba(255,255,255,0.08); box-shadow:0 4px 16px rgba(0,0,0,0.4); }
+  .ap-stat.gold   { background:linear-gradient(135deg,#7a5c10,#b8922a); }
+  .ap-stat.red    { background:linear-gradient(135deg,#6b0000,#a01010); }
+  .ap-stat.green  { background:linear-gradient(135deg,#00430c,#00691c); }
+  .ap-stat.orange { background:linear-gradient(135deg,#5c2800,#a04000); }
+  .ap-stat-num  { font-size:22px; font-weight:700; font-family:'DM Mono',monospace; display:block; line-height:1.15; }
+  .ap-stat-desc { font-size:10px; opacity:.8; font-family:'DM Mono',monospace; margin-top:4px; display:block; line-height:1.4; }
+  .ap-facts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:18px 0; }
+  .ap-fact { background:rgba(255,255,255,0.03); border-radius:6px; padding:12px 14px; border:1px solid rgba(255,255,255,0.07); border-left:3px solid #e8c84a; }
+  .ap-fact-label { font-family:'DM Mono',monospace; font-size:9px; color:rgba(255,255,255,0.35); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:4px; }
+  .ap-fact-val   { font-size:12.5px; font-weight:700; color:#e8e4d8; font-family:'DM Mono',monospace; line-height:1.3; }
+  .ap-quote { background:linear-gradient(135deg,rgba(200,96,10,0.06),rgba(200,96,10,0.02)); border-left:3px solid #e8c84a; padding:18px 22px; margin:20px 0; border-radius:0 8px 8px 0; border:1px solid rgba(232,200,74,0.12); }
+  .ap-quote p    { font-family:'Georgia',serif; font-size:14.5px; font-style:italic; color:rgba(232,228,216,0.8); margin:0 0 8px !important; line-height:1.65; }
+  .ap-quote cite { font-family:'DM Mono',monospace; font-size:10px; color:rgba(232,200,74,0.7); font-style:normal; letter-spacing:0.06em; }
+  .ap-ctx { background:linear-gradient(135deg,rgba(0,20,5,0.9),rgba(0,8,2,0.95)); color:#fff; border-radius:10px; padding:22px 24px; margin-top:24px; border:1px solid rgba(200,96,10,0.25); box-shadow:inset 0 1px 0 rgba(255,255,255,0.05); }
+  .ap-ctx-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.22em; text-transform:uppercase; color:#e8c84a; margin-bottom:10px; font-weight:700; }
+  .ap-ctx p     { font-family:'Georgia',serif; font-size:13.5px; color:rgba(255,255,255,.75); line-height:1.7; margin:0; }
+  .ap-info { background:rgba(200,96,10,0.06); border:1px solid rgba(200,96,10,0.15); border-radius:8px; padding:16px 20px; margin:18px 0; display:flex; align-items:flex-start; gap:14px; }
+  .ap-info-icon { font-size:26px; flex-shrink:0; margin-top:2px; }
+  .ap-info-text { font-family:'Georgia',serif; font-size:13.5px; color:rgba(232,228,216,0.7); line-height:1.65; }
+  .ap-info-text strong { color:#e8e4d8; }
+  .ap-tl { margin:16px 0; border-left:2px solid rgba(232,200,74,0.3); padding-left:20px; }
+  .ap-tl-item { margin-bottom:16px; position:relative; }
+  .ap-tl-item::before { content:''; position:absolute; left:-26px; top:5px; width:8px; height:8px; border-radius:50%; background:#e8c84a; border:2px solid #13161f; box-shadow:0 0 0 2px rgba(232,200,74,0.4); }
+  .ap-tl-date { font-family:'DM Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#e8c84a; margin-bottom:3px; }
+  .ap-tl-text { font-family:'Georgia',serif; font-size:13.5px; color:rgba(232,228,216,0.65); line-height:1.6; margin:0; }
+  .ap-table { width:100%; border-collapse:collapse; margin:16px 0; font-family:'DM Mono',monospace; font-size:12px; border-radius:8px; overflow:hidden; }
+  .ap-table thead tr { background:rgba(0,20,5,0.95); }
+  .ap-table thead th { padding:10px 14px; text-align:left; font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.6); }
+  .ap-table tbody tr { border-bottom:1px solid rgba(255,255,255,0.05); }
+  .ap-table tbody tr:nth-child(even) { background:rgba(255,255,255,0.02); }
+  .ap-table tbody td { padding:9px 14px; color:rgba(232,228,216,0.7); }
+  .ap-cell-bold { font-weight:600; color:#e8e4d8; }
+  .ap-en-section { display:none; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeUp 0.5s ease forwards; }
+
+  @media (max-width:768px) {
+    nav { padding: 14px 20px; }
+    .ap-cols { grid-template-columns:1fr; gap:0; }
+    .ap-facts { grid-template-columns:1fr; }
+    .ap-back-bar { padding:10px 20px; }
+    .ap-main { padding:20px 12px 60px; }
+    .ap-header { padding:24px 20px; }
+    .ap-body { padding:24px 20px; }
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+</style>
+</head>
+<body>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<nav>
+  <div class="nav-logo" onclick="window.location.href='../../../index.html'">ECG Prépa</div>
+  <div class="breadcrumb">
+    <a href="../../../index.html">Accueil</a>
+    <span class="sep">/</span>
+    <a href="../../actualites.html">Actualité</a>
+    <span class="sep">/</span>
+    <a href="../index-en.html">Anglais</a>
+    <span class="sep">/</span>
+    <a href="../inde.html">Inde</a>
+    <span class="sep">/</span>
+    <span class="current">131e Amendement — Redécoupage électoral</span>
+  </div>
+  <div id="ap-lang-toggle" style="display:flex;gap:6px;align-items:center;">
+    <button id="ap-btn-fr" class="ap-lang-btn active" onclick="setLang('fr')">🇫🇷 FR</button>
+    <button id="ap-btn-en" class="ap-lang-btn" onclick="setLang('en')">🇮🇳 EN</button>
+  </div>
+</nav>
+
+<div id="ap-band" class="ap-band">🇮🇳 Redécoupage électoral en Inde</div>
+<div class="ap-back-bar">
+  <a href="../inde.html" class="ap-back-btn">Retour aux articles</a>
+</div>
+
+<div class="ap-main fade-in">
+  <div class="ap-card">
+    <div class="ap-hero-img-wrap">
+      <img class="ap-hero-img" src="../images/india-delimitation.jpg" alt="" loading="lazy" onerror="this.parentElement.style.display='none'">
+    </div>
+
+    <!-- ══ SECTION FR ══ -->
+    <div class="ap-fr-section">
+      <div class="ap-header">
+        <div class="ap-tags">
+          <span class="ap-tag ap-tag-orange">🇮🇳 Inde</span>
+          <span class="ap-tag ap-tag-gold">Politique constitutionnelle</span>
+          <span class="ap-tag ap-tag-red">Fédéralisme</span>
+          <span class="ap-tag ap-tag-green">Droits des femmes</span>
+          <span class="ap-tag ap-tag-purple">Démocratie</span>
+        </div>
+        <div class="ap-date">Avril 2026 — ECG Prépa · Inde</div>
+        <h1 class="ap-title">Le 131e amendement constitutionnel indien : redécoupage électoral, réservation des femmes et fracture Nord-Sud</h1>
+        <p class="ap-intro">En avril 2026, le gouvernement Modi a convoqué une session parlementaire extraordinaire pour faire adopter trois textes qui devaient remodeler la carte électorale de l'Inde pour des décennies — avant que la coalition d'opposition ne les rejette lors d'un vote historique. Cet épisode révèle les tensions profondes entre représentation démographique, équité fédérale et réforme de genre qui traversent la plus grande démocratie du monde.</p>
+      </div>
+      <div class="ap-body">
+
+        <div class="ap-stats">
+          <div class="ap-stat orange"><span class="ap-stat-num">543 → 816</span><span class="ap-stat-desc">Sièges à la Lok Sabha<br>selon le modèle proposé</span></div>
+          <div class="ap-stat gold"><span class="ap-stat-num">33 %</span><span class="ap-stat-desc">Réservation de sièges<br>pour les femmes visée</span></div>
+          <div class="ap-stat red"><span class="ap-stat-num">50 ans</span><span class="ap-stat-desc">De gel du redécoupage<br>électoral (1976–2026)</span></div>
+          <div class="ap-stat green"><span class="ap-stat-num">2029</span><span class="ap-stat-desc">Élections générales<br>visées pour la réforme</span></div>
+        </div>
+
+        <div class="ap-cols">
+          <div>
+            <div class="ap-sub">Un demi-siècle de gel électoral</div>
+            <p>Depuis 1976 et le 42e amendement constitutionnel adopté sous l'état d'urgence d'Indira Gandhi, le nombre de sièges à la Lok Sabha — chambre basse du Parlement fédéral — est gelé sur la base du recensement de 1971. Ce gel, prorogé en 2001 par le 84e amendement jusqu'à la publication du premier recensement après 2026, visait à ne pas pénaliser les États du Sud qui avaient mieux respecté les politiques de contrôle démographique. Résultat : un État comme l'Uttar Pradesh, dont la population a explosé, reste structurellement surreprésenté dans l'attribution des sièges par rapport à son poids démographique réel, tandis que le Tamil Nadu ou le Kerala voient leur poids politique relatif érodé malgré une gouvernance que beaucoup jugent plus efficace.</p>
+            <p>L'expiration du gel en 2026 ouvre une fenêtre constitutionnelle inédite. Le recensement national — retardé par la pandémie — a officiellement démarré en avril 2026, pour une publication des données attendue fin 2027. À ce moment, sans nouveau gel parlementaire, un redécoupage fondé sur les données actuelles deviendra constitutionnellement obligatoire selon l'article 82, ce qui provoquerait automatiquement un transfert massif de représentation vers les États du Nord à forte croissance démographique.</p>
+
+            <div class="ap-facts">
+              <div class="ap-fact"><div class="ap-fact-label">Session extraordinaire</div><div class="ap-fact-val">16–18 avril 2026</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">Textes introduits</div><div class="ap-fact-val">131e amendement + Delimitation Bill + UT Laws Bill</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">Rejet en Lok Sabha</div><div class="ap-fact-val">17 avril 2026</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">Gel actuel basé sur</div><div class="ap-fact-val">Recensement de 1971</div></div>
+            </div>
+
+            <div class="ap-sub">Les trois textes et leurs enjeux</div>
+            <p>Le gouvernement Modi a introduit simultanément trois textes complémentaires. Le <strong>131e amendement constitutionnel</strong> visait à porter le nombre maximum de sièges à la Lok Sabha de 550 à 850, en pratique de 543 à 816 selon le modèle dit « à +50 % ». Le <strong>Delimitation Bill 2026</strong> établissait le cadre procédural du redécoupage et habilitait la constitution d'une Commission de délimitation dès juin 2026. Enfin, le <strong>UT Laws (Amendment) Bill</strong> étendait ces dispositions aux assemblées de Delhi, Puducherry et Jammu-et-Cachemire.</p>
+            <p>L'objectif officiel affiché était d'accélérer la mise en œuvre de la réservation d'un tiers des sièges pour les femmes, introduite par le 106e amendement de 2023 (Nari Shakti Vandan Adhiniyam), mais conditionnée à la réalisation d'un nouveau délimitazione. En utilisant les données du recensement de 2011 plutôt d'attendre celui de 2026, le gouvernement entendait rendre effective cette réservation dès les élections générales de 2029.</p>
+
+            <div class="ap-info">
+              <div class="ap-info-icon">⚖️</div>
+              <div class="ap-info-text"><strong>Le paradoxe constitutionnel :</strong> le 131e amendement devait modifier les articles 81, 82 et 334A de la Constitution pour permettre au Parlement de décider par majorité simple du recensement de référence pour le redécoupage — retirant ainsi la certitude constitutionnelle que ce dernier intervient après chaque recensement. Les experts de PRS Legislative Research ont jugé ce mécanisme risqué pour la stabilité démocratique à long terme.</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ap-sub">Chronologie : de la session extraordinaire au rejet historique</div>
+            <div class="ap-tl">
+              <div class="ap-tl-item"><div class="ap-tl-date">Fév. 2026</div><p class="ap-tl-text">Lancement officiel du recensement national 2026, retardé depuis 2021 en raison de la pandémie. Plus de 3 millions d'agents mobilisés.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">16 avr. 2026</div><p class="ap-tl-text">Session extraordinaire du Parlement. Introduction des trois textes en Lok Sabha par le ministre de la Justice Arjun Ram Meghwal et le ministre de l'Intérieur Amit Shah. Début des débats.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">16–17 avr. 2026</div><p class="ap-tl-text">130 députés prennent part au débat, dont 56 femmes. L'opposition INDIA coordonne son refus. M.K. Stalin (DMK, Tamil Nadu) brûle une copie du Delimitation Bill lors d'une conférence de presse, dénonçant « l'arrogance de Delhi ».</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">17 avr. 2026</div><p class="ap-tl-text">Rejet du 131e amendement en Lok Sabha — un événement sans précédent depuis plus de 12 ans pour un texte gouvernemental. La coalition INDIA bloc vote contre de façon coordonnée.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Avr.–juin 2026</div><p class="ap-tl-text">La question demeure en suspens. Une Commission de délimitation ne peut être constituée sans base législative. Le gel constitutionnel est appelé à expirer à la publication du prochain recensement (fin 2027).</p></div>
+            </div>
+
+            <div class="ap-sub">La fracture Nord-Sud : démographie contre gouvernance</div>
+            <p>Le cœur politique du débat réside dans une tension fondamentale du fédéralisme indien. Les États du Sud — Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, Telangana — ont massivement investi dans la planification familiale depuis les années 1970. Leur croissance démographique est ainsi restée nettement inférieure à celle des États du Nord comme l'Uttar Pradesh, le Bihar ou le Rajasthan. Si la représentation parlementaire est recalculée sur la base des populations actuelles, les États du Sud perdraient du poids politique relatif — une forme de punition pour leur bonne gouvernance selon leurs dirigeants.</p>
+
+            <table class="ap-table">
+              <thead><tr><th>État</th><th>Sièges actuels</th><th>Sièges projetés (+50 %)</th><th>Part dans la Lok Sabha</th></tr></thead>
+              <tbody>
+                <tr><td class="ap-cell-bold">Uttar Pradesh</td><td>80</td><td>~120</td><td>↑ vers 14,7 %</td></tr>
+                <tr><td class="ap-cell-bold">Tamil Nadu</td><td>39</td><td>~59</td><td>↓ vers 7,2 %</td></tr>
+                <tr><td class="ap-cell-bold">Kerala</td><td>20</td><td>~22</td><td>↓ vers 2,7 % (contre 3,6 %)</td></tr>
+                <tr><td class="ap-cell-bold">Karnataka</td><td>28</td><td>~42</td><td>≈ stable à 5,1 %</td></tr>
+                <tr><td class="ap-cell-bold">Bihar</td><td>40</td><td>~62</td><td>↑ vers 7,6 %</td></tr>
+              </tbody>
+            </table>
+
+            <div class="ap-quote">
+              <p>« Ceux qui ont prêté serment sur la Constitution cherchent aujourd'hui à diviser le pays entre Nord et Sud. Cela ne sera pas toléré. »</p>
+              <cite>— Amit Shah, ministre de l'Intérieur, Lok Sabha, 17 avril 2026</cite>
+            </div>
+
+            <div class="ap-quote">
+              <p>« Le Sud a vaincu l'arrogance de Delhi. Ce texte était une tentative de réécrire le pacte fédéral à notre détriment. »</p>
+              <cite>— M.K. Stalin, chief minister du Tamil Nadu, avril 2026</cite>
+            </div>
+
+            <div class="ap-sub">Les risques structurels pointés par les experts</div>
+            <p>Au-delà du clivage Nord-Sud, PRS Legislative Research a identifié plusieurs risques institutionnels dans les textes. L'augmentation de la Lok Sabha à 850 sièges, sans modification équivalente de la Rajya Sabha (plafonnée à 250), aurait modifié le rapport de force entre les deux chambres de 2,2:1 à 3,3:1. Lors d'une session commune, le gouvernement aurait pu neutraliser une opposition ayant pourtant les deux tiers des voix au Sénat. Par ailleurs, l'article 75 limitant le nombre de ministres à 15 % de la Lok Sabha aurait permis un « super-cabinet » de 127 membres contre 81 actuellement — une dérive que plusieurs constitutionnalistes ont jugée préoccupante pour l'équilibre des pouvoirs.</p>
+
+            <div class="ap-ctx">
+              <div class="ap-ctx-label">Une question différée, non résolue</div>
+              <p>Le rejet du 131e amendement n'est pas la fin de l'histoire — c'en est seulement l'acte manqué. La publication du recensement 2026–2027 rendra le redécoupage constitutionnellement inévitable, à moins que le Parlement n'adopte un nouveau gel par amendement. L'Inde se retrouve ainsi face à un défi existentiel pour sa démocratie : comment concilier le principe « un homme, une voix, une valeur » — fondement d'une représentation juste — avec le fédéralisme coopératif qui garantit aux États l'autonomie gagnée au prix de leur développement ? La réservation des femmes, véritable otage de ce débat technique, reste elle aussi en suspens. L'épisode d'avril 2026 révèle que les grandes réformes constitutionnelles indiennes ne se décrètent pas — elles se négocient, dans la durée et dans la tension permanente entre New Delhi et ses États.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- /ap-fr-section -->
+
+    <!-- ══ SECTION EN ══ -->
+    <div class="ap-en-section">
+      <div class="ap-header">
+        <div class="ap-tags">
+          <span class="ap-tag ap-tag-orange">🇮🇳 India</span>
+          <span class="ap-tag ap-tag-gold">Constitutional Politics</span>
+          <span class="ap-tag ap-tag-red">Federalism</span>
+          <span class="ap-tag ap-tag-green">Women's Rights</span>
+          <span class="ap-tag ap-tag-purple">Democracy</span>
+        </div>
+        <div class="ap-date">April 2026 — ECG Prépa · India</div>
+        <h1 class="ap-title">India's 131st Constitutional Amendment: Electoral Delimitation, Women's Reservation and the North-South Divide</h1>
+        <p class="ap-intro">In April 2026, the Modi government convened an extraordinary parliamentary session to pass three bills set to redraw India's electoral map for decades — only for the opposition coalition to defeat them in a historic vote. The episode lays bare the deep tensions between demographic representation, federal equity and gender reform that run through the world's largest democracy.</p>
+      </div>
+      <div class="ap-body">
+
+        <div class="ap-stats">
+          <div class="ap-stat orange"><span class="ap-stat-num">543 → 816</span><span class="ap-stat-desc">Lok Sabha seats<br>under proposed model</span></div>
+          <div class="ap-stat gold"><span class="ap-stat-num">33%</span><span class="ap-stat-desc">Seat reservation<br>target for women</span></div>
+          <div class="ap-stat red"><span class="ap-stat-num">50 yrs</span><span class="ap-stat-desc">Freeze on electoral<br>delimitation (1976–2026)</span></div>
+          <div class="ap-stat green"><span class="ap-stat-num">2029</span><span class="ap-stat-desc">General elections<br>targeted for reform</span></div>
+        </div>
+
+        <div class="ap-cols">
+          <div>
+            <div class="ap-sub">Half a century of frozen representation</div>
+            <p>Since 1976, when the 42nd Constitutional Amendment was passed under Indira Gandhi's Emergency, the number of seats in the Lok Sabha — India's lower house — has been frozen on the basis of the 1971 census. Extended in 2001 by the 84th Amendment until the first census after 2026, this freeze was designed to protect states that had successfully implemented population control policies — primarily those in the South. The result is a structural distortion: populous northern states like Uttar Pradesh are underrepresented relative to their actual demographic weight, while southern states like Tamil Nadu and Kerala, which delivered better governance outcomes, see their political clout diluted.</p>
+            <p>The freeze's expiry in 2026 opens an unprecedented constitutional window. With the national census — delayed by the pandemic — officially launched in April 2026 and data expected by late 2027, a new delimitation based on current population figures will become constitutionally mandatory under Article 82, automatically triggering a massive shift in representation towards the high-growth North.</p>
+
+            <div class="ap-facts">
+              <div class="ap-fact"><div class="ap-fact-label">Special session</div><div class="ap-fact-val">16–18 April 2026</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">Bills introduced</div><div class="ap-fact-val">131st Amendment + Delimitation Bill + UT Laws Bill</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">Defeated in Lok Sabha</div><div class="ap-fact-val">17 April 2026</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">Current freeze based on</div><div class="ap-fact-val">1971 Census</div></div>
+            </div>
+
+            <div class="ap-sub">Three bills, one constitutional gambit</div>
+            <p>The government introduced three complementary texts simultaneously. The <strong>131st Constitutional Amendment Bill</strong> sought to raise the maximum Lok Sabha strength from 550 to 850 seats — in practice from 543 to 816 under the proposed "+50%" model. The <strong>Delimitation Bill 2026</strong> provided the procedural framework for redrawing constituencies and empowered the government to constitute a Delimitation Commission by June 2026. The <strong>Union Territories Laws (Amendment) Bill</strong> extended these provisions to the assemblies of Delhi, Puducherry and Jammu & Kashmir.</p>
+            <p>The stated aim was to accelerate the operationalisation of the one-third women's reservation introduced by the 106th Amendment of 2023 (Nari Shakti Vandan Adhiniyam), which is contingent on a new delimitation exercise. By using 2011 census data rather than waiting for the 2026 census, the government intended to make this reservation effective by the 2029 general elections.</p>
+
+            <div class="ap-info">
+              <div class="ap-info-icon">⚖️</div>
+              <div class="ap-info-text"><strong>The constitutional paradox:</strong> the 131st Amendment sought to modify Articles 81, 82 and 334A to allow Parliament to decide by simple majority which census would serve as the basis for delimitation — removing the constitutional certainty that delimitation follows every census. PRS Legislative Research flagged this as a structural risk to India's long-term democratic stability.</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ap-sub">Timeline: from special session to historic defeat</div>
+            <div class="ap-tl">
+              <div class="ap-tl-item"><div class="ap-tl-date">Feb. 2026</div><p class="ap-tl-text">Official launch of India's National Census 2026, delayed since 2021 by the pandemic. Over 3 million officials are mobilised.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">16 Apr. 2026</div><p class="ap-tl-text">Extraordinary parliamentary session convened. The three bills are introduced in the Lok Sabha by Law Minister Arjun Ram Meghwal and Home Minister Amit Shah. Debates begin.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">16–17 Apr. 2026</div><p class="ap-tl-text">130 MPs participate in debate, including 56 women. The INDIA bloc coordinates its opposition. Tamil Nadu Chief Minister M.K. Stalin burns a copy of the Delimitation Bill at a press conference.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">17 Apr. 2026</div><p class="ap-tl-text">The 131st Amendment is defeated in the Lok Sabha — an event without precedent for a government bill in over 12 years. The INDIA bloc votes against in a coordinated move.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Apr.–Jun. 2026</div><p class="ap-tl-text">The question remains unresolved. No Delimitation Commission can be formed without a legislative basis. The constitutional freeze is set to expire when the census is published (late 2027).</p></div>
+            </div>
+
+            <div class="ap-sub">The North-South fault line: demography versus governance</div>
+            <p>The political heart of the debate lies in a fundamental tension within Indian federalism. Southern states — Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, Telangana — heavily invested in family planning since the 1970s, achieving far lower population growth than northern states such as Uttar Pradesh, Bihar or Rajasthan. If parliamentary representation is recalculated on the basis of current populations, southern states would lose relative political weight — what their leaders describe as a punishment for good governance.</p>
+
+            <table class="ap-table">
+              <thead><tr><th>State</th><th>Current seats</th><th>Projected seats (+50%)</th><th>Share in Lok Sabha</th></tr></thead>
+              <tbody>
+                <tr><td class="ap-cell-bold">Uttar Pradesh</td><td>80</td><td>~120</td><td>↑ to c. 14.7%</td></tr>
+                <tr><td class="ap-cell-bold">Tamil Nadu</td><td>39</td><td>~59</td><td>↓ to c. 7.2%</td></tr>
+                <tr><td class="ap-cell-bold">Kerala</td><td>20</td><td>~22</td><td>↓ to 2.7% (from 3.6%)</td></tr>
+                <tr><td class="ap-cell-bold">Karnataka</td><td>28</td><td>~42</td><td>≈ stable at 5.1%</td></tr>
+                <tr><td class="ap-cell-bold">Bihar</td><td>40</td><td>~62</td><td>↑ to c. 7.6%</td></tr>
+              </tbody>
+            </table>
+
+            <div class="ap-quote">
+              <p>"Those who have taken an oath on the Constitution are now trying to create a divide between North and South. This will not be allowed."</p>
+              <cite>— Amit Shah, Home Minister, Lok Sabha, 17 April 2026</cite>
+            </div>
+
+            <div class="ap-quote">
+              <p>"The South has defeated Delhi's arrogance. This bill was an attempt to rewrite the federal compact to our detriment."</p>
+              <cite>— M.K. Stalin, Chief Minister of Tamil Nadu, April 2026</cite>
+            </div>
+
+            <div class="ap-sub">Structural risks flagged by experts</div>
+            <p>Beyond the North-South fault line, PRS Legislative Research identified several institutional risks in the bills. Expanding the Lok Sabha to 850 seats while leaving the Rajya Sabha capped at 250 would have altered the balance of power between the two chambers from 2.2:1 to 3.3:1. In a joint sitting, the government could have overridden an opposition holding a two-thirds majority in the upper house. Moreover, Article 75 — which caps the number of ministers at 15% of Lok Sabha seats — would have allowed a "super-cabinet" of up to 127 members, up from 81, a development many constitutional scholars regarded as concerning for the separation of powers.</p>
+
+            <div class="ap-ctx">
+              <div class="ap-ctx-label">A Question Deferred, Not Resolved</div>
+              <p>The defeat of the 131st Amendment is not the end of the story — merely a missed act. The publication of the 2026–2027 census data will make delimitation constitutionally unavoidable, unless Parliament enacts a new freeze by further amendment. India thus confronts an existential democratic challenge: how to reconcile the principle of "one person, one vote, one value" with the cooperative federalism that guarantees states the autonomy earned through their development efforts. Women's reservation — the reform's stated justification — remains hostage to this impasse. The April 2026 episode reveals a fundamental truth about Indian constitutional reform: it cannot be decreed. It must be negotiated, over time and in permanent tension between New Delhi and its states.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- /ap-en-section -->
+
+  </div>
+</div>
+
+<div class="ap-footer"><strong>ECG Prépa</strong> — Sources : PRS Legislative Research, PIB (Press Information Bureau), Drishti IAS, Vajiram & Ravi, Unpackeddaily, Wikipedia 2026 in India — Avril 2026</div>
+
+<script>
+function setLang(lang) {
+  document.getElementById('ap-btn-fr').classList.toggle('active', lang === 'fr');
+  document.getElementById('ap-btn-en').classList.toggle('active', lang === 'en');
+  const isEn = lang === 'en';
+  document.querySelectorAll('.ap-fr-section').forEach(el => el.style.display = isEn ? 'none' : 'block');
+  document.querySelectorAll('.ap-en-section').forEach(el => el.style.display = isEn ? 'block' : 'none');
+
+  const band = document.getElementById('ap-band');
+  if (band) band.textContent = isEn
+    ? '🇮🇳 India\'s Electoral Delimitation'
+    : '🇮🇳 Redécoupage électoral en Inde';
+}
+setLang('fr');
+</script>
+</body>
+</html>

@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — HGG Chapitre 16 : La France, un modèle et une puissance en question</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3E8;
+    --dark: #0F1B2E;
+    --silver: #9C7A3C;
+    --silver-dark: #132038;
+    --silver-mid: #B99B5C;
+    --silver-light: #F1E9D6;
+    --silver-border: #D6C69C;
+    --iron: #E6D6A8;
+    --muted: #8A6D3D;
+    --accent: #7A5A2E;
+    --accent-soft: #7A5A2E22;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--dark); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+  /* ─── NAV ─── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid rgba(100,100,100,0.25);
+    background: var(--silver-dark); backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--iron); cursor: pointer; letter-spacing: 0.02em; }
+  .nav-logo a { color: inherit; text-decoration: none; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: rgba(245,245,244,0.5); flex-wrap: wrap; }
+  .breadcrumb a { color: inherit; text-decoration: none; }
+  .breadcrumb span { cursor: pointer; transition: color 0.2s; }
+  .breadcrumb a:hover span, .breadcrumb span:hover { color: var(--iron); }
+  .breadcrumb .sep { color: rgba(245,245,244,0.25); }
+  .breadcrumb .current { color: #F7F3E8; cursor: default; }
+
+  /* ─── CHAPTER HERO ─── */
+  .ch-hero {
+    background: var(--silver-dark);
+    padding: 5rem 2rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .ch-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23888888' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+  .ch-hero .chap-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--iron); margin-bottom: 1.5rem; opacity: 0.85; position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .ch-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 4rem); color: var(--cream); font-weight: 900; max-width: 900px; margin: 0 auto 1.5rem; line-height: 1.1; position: relative; z-index: 1; }
+  .ch-hero p { color: rgba(245,245,244,0.45); font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; position: relative; z-index: 1; }
+
+  /* ─── TOC ─── */
+  .toc-bar { background: #F2EBD9; padding: 2rem; border-bottom: 1px solid #D6C69C; }
+  .toc-inner { max-width: 960px; margin: 0 auto; }
+  .toc-title { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.2rem; }
+  .toc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.4rem; list-style: none; }
+  .toc-list a { display: flex; align-items: flex-start; gap: 1rem; padding: 0.6rem 0.9rem; text-decoration: none; color: #1A1A1A; font-size: 0.82rem; border: 1px solid transparent; border-radius: 4px; transition: all 0.18s; }
+  .toc-list a:hover { border-color: var(--silver-border); background: white; color: #000; }
+  .toc-num { font-family: "DM Mono", monospace; font-size: 0.65rem; color: var(--silver); flex-shrink: 0; margin-top: 0.15rem; }
+
+  /* ─── CONTENT ─── */
+  .content { max-width: 880px; margin: 0 auto; padding: 4rem 2rem 8rem; }
+
+  /* PART */
+  .hgg-part { margin-bottom: 5rem; }
+  .hgg-part-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--silver); }
+  .hgg-part-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: var(--silver-border); line-height: 1; flex-shrink: 0; }
+  .hgg-part-title { font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 2.5vw, 1.7rem); font-weight: 700; color: var(--dark); line-height: 1.25; }
+
+  /* SECTION */
+  .hgg-section { margin-bottom: 3.5rem; }
+  .hgg-section-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; color: var(--silver-dark); margin-bottom: 1.4rem; padding-left: 1.2rem; border-left: 3px solid var(--silver); scroll-margin-top: 2rem; }
+  .hgg-subsection-title { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--silver); margin: 2rem 0 0.75rem; }
+
+  /* TEXT */
+  .content p { margin-bottom: 1.1rem; font-size: 0.97rem; color: #1A1A1A; line-height: 1.75; font-weight: 300; }
+  .content strong { color: var(--dark); font-weight: 600; }
+
+  /* KEY FACT */
+  .hgg-key-fact { display: flex; gap: 0.9rem; align-items: flex-start; margin-bottom: 0.6rem; padding: 0.85rem 1.1rem; background: white; border: 1px solid var(--silver-light); border-radius: 6px; }
+  .hgg-key-bullet { width: 6px; height: 6px; background: var(--silver); border-radius: 50%; flex-shrink: 0; margin-top: 0.5rem; }
+  .hgg-key-fact > div { font-size: 0.91rem; color: #1A1A1A; line-height: 1.65; font-weight: 300; }
+
+  /* CONCEPT BOX */
+  .hgg-concept { background: var(--silver-dark); color: var(--cream); padding: 1.75rem; margin: 2rem 0; position: relative; border-radius: 4px; }
+  .hgg-concept::before { content: '→'; position: absolute; top: 1.25rem; right: 1.25rem; color: var(--iron); font-size: 1.3rem; }
+  .hgg-concept .concept-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--iron); margin-bottom: 0.7rem; }
+  .hgg-concept p { color: rgba(245,245,244,0.82); font-size: 0.93rem; margin: 0; }
+  .hgg-concept strong { color: var(--iron); }
+
+  /* HIGHLIGHT */
+  .hgg-highlight { background: var(--silver-light); border-left: 4px solid var(--silver); padding: 1.25rem 1.75rem; margin: 1.5rem 0; font-style: italic; color: var(--silver-dark); font-size: 0.93rem; line-height: 1.7; border-radius: 0 6px 6px 0; }
+
+  /* AUTHOR CARD */
+  .hgg-author { background: var(--silver-dark); color: var(--cream); padding: 1.75rem; margin: 1.2rem 0; position: relative; border-radius: 4px; border-left: 4px solid var(--silver-mid); }
+  .hgg-author::before { content: '✎'; position: absolute; top: 1.25rem; right: 1.25rem; color: var(--silver-mid); font-size: 1.1rem; opacity: 0.7; }
+  .hgg-author .author-name { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: #E6D6A8; margin-bottom: 0.7rem; font-weight: 700; }
+  .hgg-author p { color: rgba(245,245,244,0.85); font-size: 0.93rem; margin: 0; line-height: 1.7; font-weight: 300; }
+  .hgg-author strong { color: #E6D6A8; }
+
+  /* STATS GRID */
+  .hgg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--silver-border); margin: 1.5rem 0; border: 1px solid var(--silver-border); border-radius: 6px; overflow: hidden; }
+  .hgg-stat-cell { background: white; padding: 1.3rem; text-align: center; }
+  .hgg-stat-num { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 900; color: var(--silver); display: block; }
+  .hgg-stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; font-family: 'DM Mono', monospace; }
+
+  /* TIMELINE */
+  .hgg-timeline { margin: 1.5rem 0; position: relative; padding-left: 2rem; }
+  .hgg-timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--silver-border); }
+  .hgg-timeline-item { position: relative; padding: 0.8rem 0 0.8rem 1.25rem; border-bottom: 1px solid var(--silver-light); }
+  .hgg-timeline-item:last-child { border-bottom: none; }
+  .hgg-timeline-item::before { content: ''; position: absolute; left: -1.55rem; top: 1.2rem; width: 10px; height: 10px; background: var(--silver); border-radius: 50%; }
+  .hgg-timeline-date { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--silver); margin-bottom: 0.2rem; font-weight: 700; }
+  .hgg-timeline-item p { margin: 0; font-size: 0.88rem; color: #1A1A1A; }
+
+  /* COLOR COLUMNS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1.25rem 0; }
+  .col-card { border-radius: 8px; padding: 1.2rem 1.4rem; border: 1px solid; }
+  .col-card h5 { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .col-card p { margin: 0; font-size: 0.85rem; line-height: 1.6; font-weight: 300; }
+
+  .col-dark { background: rgba(42,42,42,0.07); border-color: rgba(42,42,42,0.22); }
+  .col-dark h5 { color: var(--silver-dark); }
+  .col-dark p { color: #1A1A1A; }
+
+  .col-mid { background: rgba(122,122,122,0.07); border-color: rgba(122,122,122,0.22); }
+  .col-mid h5 { color: var(--accent); }
+  .col-mid p { color: #1A1A1A; }
+
+  .col-light { background: rgba(196,196,196,0.15); border-color: rgba(196,196,196,0.4); }
+  .col-light h5 { color: var(--silver-mid); }
+  .col-light p { color: #1A1A1A; }
+
+  .col-iron { background: rgba(208,208,208,0.12); border-color: rgba(208,208,208,0.35); }
+  .col-iron h5 { color: #6B4F26; }
+  .col-iron p { color: #1A1A1A; }
+
+  /* CRISIS CARD */
+  .crisis-card { border-radius: 10px; padding: 1.4rem 1.6rem; margin: 1rem 0; border: 1px solid rgba(122,122,122,0.2); border-left: 4px solid var(--silver); background: white; }
+  .crisis-date { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver); margin-bottom: 0.4rem; font-weight: 700; }
+  .crisis-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+  .crisis-card p { margin: 0; font-size: 0.88rem; color: #1A1A1A; line-height: 1.65; font-weight: 300; }
+
+  /* BIG QUOTE */
+  .big-quote { background: var(--silver-dark); color: var(--cream); padding: 1.2rem 1.6rem 1.1rem; margin: 1.25rem 0; border-radius: 6px; text-align: center; position: relative; overflow: hidden; }
+  .big-quote::before { content: '“'; font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--silver-mid); position: absolute; top: -0.6rem; left: 50%; transform: translateX(-50%); line-height: 1; opacity: 0.12; pointer-events: none; }
+  .big-quote blockquote { font-family: 'Playfair Display', serif; font-size: 0.92rem; font-style: italic; line-height: 1.6; color: rgba(245,245,244,0.88); position: relative; z-index: 1; margin: 0 auto 0.5rem; max-width: 540px; }
+  .big-quote cite { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--silver-mid); display: block; }
+
+  /* COMPARE BOX */
+  .compare-box { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 1.5rem 0; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1); overflow: visible; }
+  .compare-side { padding: 1.3rem 1.5rem; }
+  .compare-side h5 { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.7rem; }
+  .compare-side p { font-size: 0.85rem; line-height: 1.6; margin: 0; font-weight: 300; }
+  .compare-a { background: rgba(42,42,42,0.07); border-radius: 8px 0 0 8px; }
+  .compare-a h5 { color: var(--silver-dark); }
+  .compare-b { background: rgba(196,196,196,0.15); border-radius: 0 8px 8px 0; }
+  .compare-b h5 { color: #6B4F26; }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    background: var(--silver-dark);
+    border-top: 1px solid rgba(100,100,100,0.35);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .site-footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--iron);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ─── BACK TO TOP ─── */
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    background: var(--silver);
+    color: var(--cream);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 14px rgba(100,100,100,0.45);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 200;
+  }
+  .back-to-top.visible { opacity: 1; transform: translateY(0); }
+  .back-to-top:hover { background: var(--silver-mid); }
+
+  /* DÉFINITIONS */
+  .doctrine-block { margin: 1.5rem 0; position: relative; }
+  .def-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(100,100,100,0.10), 0 0 0 1px rgba(100,100,100,0.12);
+    display: flex;
+  }
+  .def-accent-bar {
+    width: 5px;
+    background: linear-gradient(180deg, #9C7A3C 0%, #1A1A1A 100%);
+    flex-shrink: 0;
+    border-radius: 10px 0 0 10px;
+  }
+  .def-body { padding: 1.1rem 1.4rem; flex: 1; }
+  .def-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.65rem; }
+  .def-icon { font-size: 0.85rem; color: var(--silver-mid); flex-shrink: 0; opacity: 0.7; }
+  .def-term { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--silver-dark); letter-spacing: 0.01em; }
+  .def-tag { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-mid); background: var(--silver-light); padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+  .def-text { font-size: 0.91rem; color: #1A1A1A; line-height: 1.7; font-weight: 300; margin: 0 !important; }
+  .def-text strong { color: var(--silver-dark); font-weight: 600; }
+
+  /* SYNTHESIS BOX */
+  .synth-box { background: #F0E7D2; border: 2px solid var(--silver); border-radius: 10px; padding: 2rem; margin: 2rem 0; }
+  .synth-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 900; color: var(--silver-dark); margin-bottom: 1.5rem; text-align: center; border-bottom: 1px solid var(--silver-border); padding-bottom: 0.9rem; }
+  .synth-section { margin-bottom: 0; }
+  .synth-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--silver); font-weight: 700; margin-bottom: 0.6rem; }
+  .synth-section p { font-size: 0.9rem; color: #1A1A1A; margin-bottom: 0.5rem; line-height: 1.7; font-weight: 300; }
+  .synth-divider { border: none; border-top: 1px dashed var(--silver-border); margin: 1.2rem 0; }
+  .synth-conclusion { background: var(--silver-dark); color: white; border-radius: 6px; padding: 1rem 1.3rem; font-family: 'Playfair Display', serif; font-size: 0.95rem; font-style: italic; line-height: 1.65; margin-top: 1.4rem; text-align: center; }
+
+  /* THINKERS GRID */
+  .thinkers-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin: 1.5rem 0; }
+  .thinker-card { display: grid; grid-template-columns: auto 1fr; gap: 0; border-radius: 8px; box-shadow: 0 2px 12px rgba(100,100,100,0.10), 0 0 0 1px rgba(100,100,100,0.12); background: white; overflow: hidden; }
+  .thinker-sidebar { background: var(--silver-dark); padding: 1.2rem 1rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-width: 120px; gap: 0.5rem; }
+  .thinker-icon { font-size: 1.6rem; margin-bottom: 0.2rem; }
+  .thinker-year { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.2em; color: var(--iron); text-transform: uppercase; text-align: center; }
+  .thinker-body { padding: 1.2rem 1.4rem; }
+  .thinker-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--silver-dark); margin-bottom: 0.25rem; }
+  .thinker-work { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--silver); margin-bottom: 0.7rem; }
+  .thinker-body p { font-size: 0.88rem; color: #1A1A1A; line-height: 1.7; font-weight: 300; margin: 0; }
+  .thinker-body strong { color: var(--silver-dark); font-weight: 600; }
+  .thinker-key { background: var(--silver-light); border-left: 3px solid var(--silver); border-radius: 0 4px 4px 0; padding: 0.6rem 0.85rem; font-size: 0.82rem; color: var(--silver-dark); line-height: 1.6; margin-top: 0.8rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp 0.5s ease forwards; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--silver-border); border-radius: 3px; }
+
+  @media (max-width: 640px) {
+    nav { padding: 14px 20px; }
+    .two-col, .three-col, .compare-box { grid-template-columns: 1fr; }
+    .thinker-card { grid-template-columns: 1fr; }
+    .thinker-sidebar { flex-direction: row; min-width: unset; padding: 0.75rem 1rem; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 15mm 14mm 15mm 14mm; }
+    nav, .back-to-top, .toc-bar, .site-footer { display: none !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+    html, body { background: white !important; color: #000 !important; font-size: 10pt; width: 100% !important; }
+    .ch-hero { background: #132038 !important; padding: 0.9rem 1rem 0.7rem !important; min-height: unset !important; }
+    .ch-hero::before { display: none !important; }
+    .ch-hero h1 { font-size: 16pt !important; color: #fff !important; margin-bottom: 0.3rem !important; }
+    .ch-hero .chap-label { font-size: 7pt !important; color: #E6D6A8 !important; margin-bottom: 0.4rem !important; }
+    .ch-hero p { font-size: 7pt !important; color: #E6D6A8 !important; margin: 0 !important; }
+    .content { max-width: 100% !important; padding: 0.6rem 0 !important; margin: 0 !important; }
+    .content p { font-size: 9pt !important; line-height: 1.5 !important; margin-bottom: 0.45rem !important; color: #000 !important; }
+    .hgg-part { margin-bottom: 0.8rem; page-break-before: auto; }
+    .hgg-part-header { padding-bottom: 0.6rem !important; margin-bottom: 1rem !important; border-bottom: 2pt solid #9C7A3C !important; }
+    .hgg-part-num { font-size: 2rem !important; color: #D6C69C !important; }
+    .hgg-part-title { font-size: 13pt !important; }
+    .hgg-section-title { font-size: 11pt !important; padding-left: 0.7rem !important; border-left: 2.5pt solid #9C7A3C !important; margin-bottom: 0.55rem !important; color: #132038 !important; }
+    .hgg-subsection-title { font-size: 7pt !important; margin: 0.65rem 0 0.35rem !important; color: #9C7A3C !important; }
+    .hgg-stats { margin: 0.55rem 0 !important; }
+    .hgg-key-fact { padding: 0.5rem 0.8rem !important; margin-bottom: 0.35rem !important; border: 0.5pt solid #F1E9D6 !important; border-radius: 0 !important; }
+    .hgg-key-fact > div { font-size: 8pt !important; }
+    .hgg-highlight { padding: 0.7rem 1rem !important; margin: 0.6rem 0 !important; border-left: 3pt solid #9C7A3C !important; font-size: 8.5pt !important; border-radius: 0 !important; }
+    .def-card { box-shadow: none !important; border: 0.5pt solid #D6C69C !important; border-radius: 0 !important; margin-bottom: 0.5rem !important; }
+    .def-term { font-size: 9pt !important; }
+    .def-tag { font-size: 6pt !important; }
+    .def-text { font-size: 8pt !important; line-height: 1.5 !important; }
+    .hgg-concept { padding: 0.9rem !important; margin: 0.6rem 0 !important; border-radius: 0 !important; }
+    .hgg-concept p { font-size: 8.5pt !important; line-height: 1.5 !important; }
+    .synth-box { background: #F0E7D2 !important; border: 1.5pt solid #9C7A3C !important; padding: 0.9rem !important; margin: 0.7rem 0 !important; border-radius: 0 !important; }
+    .synth-title { font-size: 10pt !important; margin-bottom: 0.6rem !important; }
+    .synth-label { font-size: 7pt !important; }
+    .synth-box p { font-size: 8.5pt !important; color: #000 !important; line-height: 1.5 !important; }
+    .synth-conclusion { font-size: 8.5pt !important; padding: 0.55rem !important; background: #132038 !important; color: white !important; border-radius: 0 !important; margin-top: 0.7rem !important; }
+    .thinker-card { box-shadow: none !important; border: 1pt solid #D6C69C !important; border-radius: 0 !important; margin-bottom: 0.45rem !important; }
+    .thinker-sidebar { background: #132038 !important; padding: 0.7rem 0.6rem !important; min-width: 70px !important; }
+    .thinker-year { font-size: 5.5pt !important; color: #E6D6A8 !important; }
+    .thinker-body { padding: 0.7rem 0.9rem !important; }
+    .thinker-name { font-size: 9pt !important; }
+    .thinker-work { font-size: 5.5pt !important; margin-bottom: 0.3rem !important; }
+    .thinker-body p { font-size: 8pt !important; line-height: 1.5 !important; }
+    .thinker-key { font-size: 7pt !important; padding: 0.35rem 0.55rem !important; background: #F1E9D6 !important; border-left: 2pt solid #9C7A3C !important; border-radius: 0 !important; color: #132038 !important; }
+    .two-col, .three-col { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important; gap: 0.4rem !important; margin: 0.5rem 0 !important; }
+    .col-card { border-radius: 0 !important; padding: 0.55rem 0.8rem !important; }
+    .col-card h5 { font-size: 6pt !important; margin-bottom: 0.25rem !important; }
+    .col-card p { font-size: 7.5pt !important; line-height: 1.45 !important; }
+    .crisis-card { border-radius: 0 !important; padding: 0.65rem 0.8rem !important; margin: 0.5rem 0 !important; border: 0.5pt solid #D6C69C !important; border-left: 3pt solid #9C7A3C !important; }
+    .crisis-date { font-size: 6pt !important; }
+    .crisis-title { font-size: 9pt !important; }
+    .crisis-card p { font-size: 7.5pt !important; }
+    .big-quote { padding: 1.2rem !important; margin: 0.7rem 0 !important; border-radius: 0 !important; }
+    .big-quote::before { font-size: 4rem !important; top: -0.8rem !important; left: 1rem !important; }
+    .big-quote blockquote { font-size: 9pt !important; }
+    .big-quote cite { font-size: 6pt !important; }
+    .compare-box { grid-template-columns: 1fr 1fr !important; gap: 0 !important; margin: 0.5rem 0 !important; }
+    .compare-side { padding: 0.65rem 0.8rem !important; }
+    .compare-side h5 { font-size: 6pt !important; }
+    .compare-side p { font-size: 7.5pt !important; }
+    .hgg-timeline { padding-left: 1.2rem !important; margin: 0.7rem 0 !important; }
+    .hgg-timeline-item { padding: 0.4rem 0 0.4rem 0.8rem !important; }
+    .hgg-timeline-date { font-size: 6pt !important; }
+    .hgg-timeline-item p { font-size: 7.5pt !important; }
+
+    /* ── ANTI-TRONCATURE : uniquement sur les petits éléments atomiques ── */
+    .hgg-key-fact,
+    .hgg-concept,
+    .hgg-highlight,
+    .hgg-author,
+    .hgg-stats,
+    .def-card,
+    .doctrine-block,
+    .thinker-card,
+    .crisis-card,
+    .big-quote,
+    .col-card,
+    .compare-box,
+    .compare-side,
+    .synth-box,
+    .two-col,
+    .three-col {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    /* Grilles : supprimer overflow:hidden qui bloque break-inside */
+    .hgg-stats { overflow: visible !important; border-radius: 0 !important; }
+    .compare-box { overflow: visible !important; border-radius: 0 !important; }
+
+    /* Réduire les marges de section en impression pour éviter le blanc */
+    .hgg-section { margin-bottom: 1.5rem !important; }
+    .hgg-timeline { margin: 0.5rem 0 !important; }
+    .hgg-timeline-item { padding: 0.4rem 0 0.4rem 0.8rem !important; }
+
+    /* Fonds noirs : forcer le texte en blanc explicitement */
+    .hgg-concept,
+    .hgg-author,
+    .big-quote,
+    .synth-conclusion,
+    .thinker-sidebar {
+      background: var(--silver-dark) !important;
+    }
+    .hgg-concept p, .hgg-concept strong, .concept-label,
+    .hgg-author p, .hgg-author strong, .author-name,
+    .big-quote blockquote, .big-quote cite,
+    .synth-conclusion,
+    .thinker-sidebar, .thinker-sidebar * {
+      color: white !important;
+      -webkit-print-color-adjust: exact !important;
+    }
+    [style*="background:#132038"] *, [style*="background: #132038"] *,
+    [style*="background:#1B2A46"] *, [style*="background:#6B4F26"] *,
+    [style*="background: var(--silver-dark)"] * {
+      color: white !important;
+    }
+    [style*="background: var(--silver-dark)"] {
+      background: #132038 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    #brunel-block, #brunel-block *, #brunel-block p, #brunel-block div, #brunel-block strong, #brunel-block em {
+      color: white !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    #brunel-block { background: #132038 !important; }
+    [style*="grid-template-columns:1fr 1fr 1fr"],
+    [style*="grid-template-columns: 1fr 1fr 1fr"] {
+      display: block !important;
+    }
+    [style*="grid-template-columns:1fr 1fr 1fr"] > div,
+    [style*="grid-template-columns: 1fr 1fr 1fr"] > div {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Blocs de stratégies FTN (inline styles avec overflow:hidden) */
+    [style*="overflow:hidden"],
+    [style*="overflow: hidden"] {
+      overflow: visible !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Blocs author/Brunel et gros blocs dark à overflow:hidden */
+    [style*="border-radius:10px"],
+    [style*="border-radius: 10px"],
+    [style*="border-radius:12px"],
+    [style*="border-radius: 12px"] {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      overflow: visible !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Grilles internes aux cartes FTN (3 colonnes) */
+    [style*="grid-template-columns:1fr 1fr 1fr"],
+    [style*="grid-template-columns: 1fr 1fr 1fr"] {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 0.4rem !important;
+    }
+    [style*="grid-template-columns:1fr 1fr 1fr"] > div,
+    [style*="grid-template-columns: 1fr 1fr 1fr"] > div {
+      flex: 1 1 28% !important;
+      min-width: 0 !important;
+      margin-bottom: 0.3rem !important;
+    }
+
+    /* Grilles internes 2 colonnes (Brunel etc.) */
+    [style*="grid-template-columns:1fr 1fr"],
+    [style*="grid-template-columns: 1fr 1fr"] {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 0.4rem !important;
+    }
+    [style*="grid-template-columns:1fr 1fr"] > div,
+    [style*="grid-template-columns: 1fr 1fr"] > div {
+      flex: 1 1 45% !important;
+      min-width: 0 !important;
+    }
+
+    /* En-têtes de cartes FTN avec fond sombre */
+    [style*="background:#132038"],
+    [style*="background: #132038"],
+    [style*="background:#1B2A46"],
+    [style*="background:#6B4F26"] {
+      padding: 0.6rem 0.9rem !important;
+    }
+    [style*="background:#132038"] *,
+    [style*="background: #132038"] *,
+    [style*="background:#1B2A46"] *,
+    [style*="background:#6B4F26"] * {
+      color: white !important;
+      -webkit-print-color-adjust: exact !important;
+    }
+
+    /* Réduire les marges pour les blocs inline-styled */
+    [style*="margin: 2rem 0"],
+    [style*="margin:2rem 0"] {
+      margin: 0.6rem 0 !important;
+    }
+    [style*="padding:1.4rem 1.5rem"],
+    [style*="padding: 1.4rem 1.75rem"] {
+      padding: 0.6rem 0.8rem !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><a href="../../index.html">ECG Prépa</a></div>
+  <div class="breadcrumb">
+    <a href="../../index.html"><span>Accueil</span></a>
+    <span class="sep">/</span>
+    <a href="index.html"><span>HGG</span></a>
+    <span class="sep">/</span>
+    <span class="current">Chapitre 16</span>
+  </div>
+  <a href="chapitre16.pdf" download style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--iron);text-decoration:none;border:1px solid rgba(245,245,244,0.25);padding:6px 14px;border-radius:6px;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.background='transparent'">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    PDF
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="ch-hero">
+  <div class="chap-label">HGG ECG — Chapitre 16 · MII. 2.3</div>
+  <h1>La France : un modèle et une puissance<br>en question en Europe et dans le monde</h1>
+  <p>Modèle territorial · Soft &amp; hard power · Levier européen</p>
+</div>
+
+<!-- TOC -->
+<div class="toc-bar">
+  <div class="toc-inner">
+    <div class="toc-title">Sommaire du chapitre</div>
+    <ul class="toc-list">
+      <li><a href="#part1"><span class="toc-num">I</span> Un modèle singulier, en mutation, au fondement de la puissance et de l'insertion dans la mondialisation</a></li>
+      <li><a href="#part2"><span class="toc-num">II</span> Soft et hard power français : une « puissance moyenne de rang mondial »</a></li>
+      <li><a href="#part3"><span class="toc-num">III</span> L'Europe, ce « levier d'Archimède » au service de la puissance française</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════════════════════════════
+     INTRODUCTION
+═══════════════════════════════════════ -->
+<div class="hgg-section" id="intro">
+  <div class="hgg-section-title">Introduction — Qualifier la puissance française aujourd'hui</div>
+
+  <div class="crisis-card">
+    <div class="crisis-date">16 septembre 2021 — L'affaire AUKUS</div>
+    <div class="crisis-title">Le « camouflet » australien</div>
+    <p>Le Premier ministre australien Scott Morrison annonce la rupture du contrat « Attack » (2016-2019, 35 milliards d'euros, 12 sous-marins Barracuda du français Naval Group), au profit d'un nouveau partenariat de sécurité avec Washington et Londres : l'<strong>AUKUS</strong>, clairement tourné contre la Chine dans l'espace indopacifique. Pour la France, cet épisode révèle les faiblesses d'une puissance cantonnée à un second rôle face au choc des géants, États-Unis et Chine.</p>
+  </div>
+
+  <p>Cet événement relance une question ancienne : la France est-elle condamnée à n'être qu'une <strong>« grande puissance moyenne »</strong> (Valéry Giscard d'Estaing), une <strong>« puissance moyenne d'influence »</strong> (Laurent Fabius) ou une <strong>« puissance moyenne de rang mondial »</strong> (Michel Foucher) ?</p>
+
+  <div class="doctrine-block">
+    <div class="def-card">
+      <div class="def-accent-bar"></div>
+      <div class="def-body">
+        <div class="def-header">
+          <span class="def-icon">◆</span>
+          <span class="def-term">Puissance</span>
+          <span class="def-tag">Définition</span>
+        </div>
+        <p class="def-text">« La capacité d'une unité politique d'imposer sa volonté aux autres ou la capacité d'une unité de ne pas se laisser imposer la volonté des autres » (<strong>Raymond Aron</strong>, <em>Paix et guerre entre les nations</em>, 1962). <strong>Serge Sur</strong> la précise comme une quadruple capacité : <strong>faire</strong> (le pouvoir), <strong>faire faire</strong> (l'influence), <strong>empêcher de faire</strong>, <strong>refuser de faire</strong> (l'indépendance).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div class="col-card col-dark">
+      <h5>⚔️ Hard power</h5>
+      <p>Puissance traditionnelle, fondée sur les capacités diplomatiques, militaires et économiques (<strong>Joseph Nye</strong>, 1990).</p>
+    </div>
+    <div class="col-card col-mid">
+      <h5>🎭 Soft power</h5>
+      <p>Puissance douce : capacité d'attirer, d'informer, d'influer et de se faire imiter grâce au rayonnement culturel, idéologique et diplomatique.</p>
+    </div>
+    <div class="col-card col-light">
+      <h5>🧠 Smart power</h5>
+      <p>Capacité à combiner hard et soft power, selon le concept forgé par la diplomate <strong>Suzanne Nossel</strong>.</p>
+    </div>
+  </div>
+
+  <div class="compare-box">
+    <div class="compare-side compare-a">
+      <h5>Thèse du déclinisme</h5>
+      <p>La puissance française n'a cessé de s'amoindrir depuis la fin du XIX<sup>e</sup> siècle (guerres mondiales, décolonisation). La France serait passée de la 5<sup>e</sup> à la 7<sup>e</sup> place économique mondiale, distancée par la Chine et l'Inde ; sa marine, jadis parmi les plus puissantes, est réduite à la portion congrue face aux ports asiatiques.</p>
+    </div>
+    <div class="compare-side compare-b">
+      <h5>Thèse de la transformation</h5>
+      <p>La puissance française ne décline pas mais se transforme dans un monde plus concurrentiel. La construction européenne et l'exception culturelle compensent l'exiguïté du territoire et une population qui ne pèse que <strong>1 %</strong> de la surface du globe.</p>
+    </div>
+  </div>
+
+  <div class="hgg-highlight">
+    Problématique : dans un contexte de mondialisation, sur quels lieux, espaces et géostratégies la France peut-elle s'appuyer pour rayonner à l'échelle mondiale afin de rester une grande puissance et un modèle influent ?
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PARTIE I
+═══════════════════════════════════════ -->
+<div class="hgg-part" id="part1">
+  <div class="hgg-part-header">
+    <div class="hgg-part-num">I</div>
+    <div class="hgg-part-title">Un modèle singulier, bien qu'en mutation, au fondement de la puissance économique et de l'insertion de la France dans la mondialisation</div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="hgg-section" id="s1-1">
+    <div class="hgg-section-title">A — Un modèle singulier centralisé et protecteur</div>
+
+    <div class="hgg-subsection-title">→ 1. Une centralisation ancienne renforcée par la mondialisation</div>
+
+    <p>Dès le Moyen Âge, la monarchie française <strong>centralise et institutionnalise son pouvoir</strong> (Philippe II Auguste, Philippe IV le Bel), incarné dans un lieu : le Louvre, Versailles, les Tuileries. <strong>L'État a fait la nation</strong> (Colette Beaune) : le christianisme, la canonisation de Louis IX, l'édit de Villers-Cotterêts (1539) qui fait du français la langue de la loi, puis l'Académie française (1635) construisent une unité linguistique et politique précoce.</p>
+
+    <div class="big-quote">
+      <blockquote>« La centralisation était la seule portion de la constitution de l'Ancien Régime qui ait survécu à la révolution. »</blockquote>
+      <cite>Alexis de Tocqueville, L'Ancien Régime et la Révolution, 1856</cite>
+    </div>
+
+    <p>La République <strong>fait fructifier ces héritages</strong> : système urbain macrocéphale, sacralisation du pouvoir (Panthéon, droit de grâce présidentiel), rôle de « bâtisseur » des présidents (Pyramide du Louvre, Très Grande Bibliothèque, Grand Paris Express, Cité de la langue française à Villers-Cotterêts, 2023).</p>
+
+    <div class="hgg-subsection-title">→ Paris, une ville primatiale accentuée par la métropolisation</div>
+
+    <div class="hgg-stats">
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">2 %</span><span class="hgg-stat-label">du territoire concentre 18 % de la population</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">31 %</span><span class="hgg-stat-label">du PIB métropolitain</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">108 M</span><span class="hgg-stat-label">de passagers, 1<sup>er</sup> hub aérien d'Europe continentale</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">42 Md€</span><span class="hgg-stat-label">investis dans le Grand Paris Express</span></div>
+    </div>
+
+    <p>Depuis les années 1980, la <strong>métropolisation</strong>, « traduction urbaine de la mondialisation » (<strong>Cynthia Ghorra-Gobin</strong>), accentue cette primatie. Paris, ville mondiale de rang 1 avec Londres, concentre 35 % des cadres, 40 % des dépenses de R&D et fut la 1<sup>re</sup> région touristique mondiale (50 millions de touristes en 2019). Face à la peur du décrochage, les pouvoirs publics accompagnent la primatie parisienne : Grand Paris Express (« le plus grand projet urbain d'Europe », <strong>Aurélien Delpirou</strong>) et JO 2024.</p>
+
+    <div class="hgg-subsection-title">→ 2. Un modèle caractérisé par un État interventionniste et protecteur</div>
+
+    <p>Le capitalisme français relève du modèle <strong>« rhénan »</strong> (<strong>Bruno Amable</strong>, <em>Les Cinq Capitalismes</em>, 2005) : poids de l'État régulateur, forte protection sociale, fonction publique importante (<strong>5,7 millions</strong> de fonctionnaires en 2022, 20 % de l'emploi total).</p>
+
+    <div class="hgg-timeline">
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">1944-1945</div>
+        <p>Cinq nationalisations gaulliennes (Houillères du Nord-Pas-de-Calais, Renault, Air France, Banque de France…).</p>
+      </div>
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">1981-1982</div>
+        <p>Mitterrand relance les nationalisations (36 banques, 9 groupes industriels) : l'État devient le 1<sup>er</sup> acteur économique du pays.</p>
+      </div>
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">1986-2015</div>
+        <p>Vagues de <strong>privatisations</strong> quelle que soit l'orientation politique : Paribas, Société Générale (Chirac) ; Renault, Elf (1990) ; France Télécom (Jospin) ; EDF (Villepin) ; Engie, FDJ (Macron).</p>
+      </div>
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">2020-2023</div>
+        <p>Retour de l'interventionnisme face aux pénuries Covid/Ukraine : plan <strong>France Relance</strong>, plan <strong>« France 2030 »</strong> (54 Md€), <strong>loi industrie verte</strong>.</p>
+      </div>
+    </div>
+
+    <div class="thinkers-grid">
+      <div class="thinker-card">
+        <div class="thinker-sidebar">
+          <div class="thinker-icon">📘</div>
+          <div class="thinker-year">1991</div>
+        </div>
+        <div class="thinker-body">
+          <div class="thinker-name">Robert Reich</div>
+          <div class="thinker-work">The Work of Nations</div>
+          <p>Passage d'un État <strong>« stratège »</strong> (1950-1970) à un État <strong>« brancardier »</strong> (1970-1980) puis à un État <strong>« séducteur »</strong> aujourd'hui, tourné vers l'attraction de l'investissement privé étranger.</p>
+          <div class="thinker-key">La crise de la Covid-19 rappelle toutefois que l'État reste une autorité économique majeure : prise en charge de 75 % des salaires des actifs français durant le confinement de 2020.</div>
+        </div>
+      </div>
+    </div>
+
+    <p>L'État reste aussi <strong>protecteur</strong> : de la méfiance du XIX<sup>e</sup> siècle envers l'impôt (Colbert : « plumer sans faire crier ») à la construction de l'État-providence après 1918 (assurances sociales 1930, congés payés 1936, Sécurité sociale 1945, SMIG 1950, RMI 1988). La France est en <strong>1<sup>re</sup> position mondiale (OCDE, 2020)</strong> pour ses dépenses sociales rapportées au PIB (un tiers du PIB).</p>
+
+    <div class="hgg-subsection-title">→ 3. Un modèle dynamique grâce à la richesse de son capital humain</div>
+
+    <div class="two-col">
+      <div class="col-card col-dark">
+        <h5>👥 Démographie</h5>
+        <p><strong>68,6 millions</strong> d'habitants (2025), 2<sup>e</sup> pays le plus peuplé de l'UE (15 % de sa population), fécondité de <strong>1,62</strong> enfant/femme en 2024 (en baisse depuis 2010).</p>
+      </div>
+      <div class="col-card col-mid">
+        <h5>🎓 Éducation supérieure</h5>
+        <p>De <strong>1,2 million</strong> d'étudiants en 1980 à <strong>2,7 millions</strong> en 2018. COMUE (2013) pour peser à l'international.</p>
+      </div>
+    </div>
+
+    <p>Le <strong>vieillissement</strong> est un défi majeur : 24,4 % de la population a 60 ans ou plus. La <strong>silver economy</strong> devient toutefois un agent de dynamique territoriale : dans le canton de Bourganeuf (Creuse), 40 % des emplois en dépendent, illustrant cette « <strong>France ridée</strong> » (Gérard-François Dumont, 1979) qui, en Côte d'Azur comme en Creuse, transforme le vieillissement en ressource économique.</p>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="hgg-section" id="s1-2">
+    <div class="hgg-section-title">B — Un modèle en crise qui cherche à se réinventer</div>
+
+    <div class="hgg-subsection-title">→ 1. Des systèmes productifs entre crise et recomposition</div>
+
+    <div class="doctrine-block">
+      <div class="def-card">
+        <div class="def-accent-bar"></div>
+        <div class="def-body">
+          <div class="def-header">
+            <span class="def-icon">◆</span>
+            <span class="def-term">Système productif</span>
+            <span class="def-tag">Définition</span>
+          </div>
+          <p class="def-text">« L'ensemble des facteurs et des acteurs concourant à la production, à la circulation et à la consommation de richesses » (<strong>Laurent Carroué</strong>, 2013). L'INSEE distingue la sphère de la <strong>production</strong> (concrète et « périproductive ») de la sphère de la <strong>reproduction</strong>, qui entretient la force de travail (administrations, santé, commerce, loisirs).</p>
+        </div>
+      </div>
+    </div>
+
+    <p>La trilogie primaire/secondaire/tertiaire de <strong>Colin Clark</strong> (1930-1940) est jugée obsolète tant l'interpénétration des secteurs est grande : une entreprise automobile comprend siège social, R&D, usines et logistique.</p>
+
+    <div class="hgg-key-fact"><div class="hgg-key-bullet"></div><div>Jusqu'aux années 1960, l'industrie française se confond avec l'industrie lourde et extractive à l'est d'une ligne Le Havre/Paris/Marseille : « pays noirs », villes-usines (Le Creusot, Sochaux-Montbéliard), « Manchester français » textile (Mulhouse).</div></div>
+    <div class="hgg-key-fact"><div class="hgg-key-bullet"></div><div>Désindustrialisation accélérée depuis 1974 : <strong>2,5 millions</strong> d'emplois industriels perdus ; part de la valeur ajoutée industrielle passée de <strong>24 % (1980) à 10,4 % (2022)</strong> — contre 20,4 % en Allemagne.</div></div>
+
+    <div class="hgg-concept">
+      <div class="concept-label">Concept clé</div>
+      <p>Pour <strong>Pierre Veltz</strong> (<em>La Société hyperindustrielle</em>, 2017), la France n'est pas post-industrielle mais <strong>« hyperindustrielle »</strong> : elle vend des usages plus que des biens. Selon <strong>Laurent Carroué</strong>, la « désindustrialisation » est un terme inapproprié : il s'agit d'une <strong>dissociation fonctionnelle et spatiale</strong> — conception/gestion d'un côté (métropoles, technopôles), fabrication de l'autre (littoraux, bassin parisien) — favorisant la « <strong>technopolisation</strong> ».</p>
+    </div>
+
+    <div class="hgg-highlight">
+      Exemple : Paris-Saclay, « Silicon Valley à la française » — 5,3 Md€ investis, objectif de 20 % de la recherche publique française, Université Paris-Saclay créée en 2011 (90 000 personnes, 68 000 étudiants).
+    </div>
+
+    <p>Face à ces difficultés, la géographe <strong>Anaïs Voy-Gillis</strong> parle de <strong>« renaissance industrielle »</strong> à trois dynamiques : maintien de l'existant, relocalisations (encore rares, 5 % des créations d'emplois industriels), et implantation d'activités nouvelles (4 gigafactories de batteries électriques dans le Nord).</p>
+
+    <div class="hgg-subsection-title">→ 2. Un modèle social et politique en voie d'essoufflement ?</div>
+
+    <div class="hgg-stats">
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">1 à 176</span><span class="hgg-stat-label">rapport de patrimoine 10 % riches / 10 % pauvres (2022)</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">0,294</span><span class="hgg-stat-label">indice de Gini (2021)</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">1/2</span><span class="hgg-stat-label">des électeurs abstentionnistes aux européennes 2024</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">600 000</span><span class="hgg-stat-label">adhérents politiques, tous partis confondus</span></div>
+    </div>
+
+    <p>Pour <strong>Pierre Rosanvallon</strong> (<em>Le Bon Gouvernement</em>, 2015), la V<sup>e</sup> République a basculé du « peuple législateur » vers une <strong>« démocratie d'autorisation »</strong>. Pour <strong>François Dubet</strong>, cette crise multiforme procède d'une <strong>érosion des solidarités</strong> : crise du consentement à l'impôt (Piketty, Zucman), mise à distance des pauvres, ségrégation scolaire.</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="hgg-section" id="s1-3">
+    <div class="hgg-section-title">C — Une mondialisation aux effets ambivalents qui met au défi le modèle territorial français</div>
+
+    <div class="hgg-subsection-title">→ 1. Une puissance pleinement insérée dans la mondialisation</div>
+
+    <div class="hgg-stats">
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">7<sup>e</sup></span><span class="hgg-stat-label">PIB mondial (2024)</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">6<sup>e</sup></span><span class="hgg-stat-label">rang pour le commerce mondial</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">34 %</span><span class="hgg-stat-label">du PIB à l'exportation (contre 14 % en 1968)</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">31</span><span class="hgg-stat-label">FTN françaises parmi les 500 premières FTN mondiales</span></div>
+    </div>
+
+    <p>Les FTN françaises emploient 10 millions de salariés et contrôlent 45 000 filiales à l'étranger. Elles dominent le <strong>luxe</strong> (LVMH, Kering), les <strong>cosmétiques</strong> (L'Oréal), l'<strong>énergie</strong> (TotalEnergies), la <strong>construction</strong> (Vinci), grâce à une véritable « <strong>rente de réputation</strong> ». La France dispose aussi du <strong>food power</strong> (5<sup>e</sup> exportateur agricole mondial).</p>
+
+    <div class="doctrine-block">
+      <div class="def-card">
+        <div class="def-accent-bar"></div>
+        <div class="def-body">
+          <div class="def-header">
+            <span class="def-icon">◆</span>
+            <span class="def-term">Glocalisation</span>
+            <span class="def-tag">Définition</span>
+          </div>
+          <p class="def-text">Adaptation de produits mondialisés standards aux réalités locales pour mieux pénétrer les marchés (<strong>Roland Robertson</strong>) : « penser global, agir local » (<strong>Akio Morita</strong>, Sony). Exemple : L'Oréal adapte ses gammes aux classes moyennes des pays émergents tout en gardant l'image du savoir-faire français.</p>
+        </div>
+      </div>
+    </div>
+
+    <p>La France est un <strong>carrefour de transport</strong> majeur : hub aérien de Roissy (70 M de passagers en 2024, 2<sup>e</sup> aéroport européen), 1<sup>er</sup> port à conteneurs français (Le Havre), position d'isthme entre péninsules ibérique et italienne. Le TGV, « puissant instrument d'aménagement du territoire, le territoire français, mais aussi le territoire européen » (<strong>François Mitterrand</strong>, 1989), connecte la France à l'Angleterre, au Benelux, à l'Allemagne, à la Suisse.</p>
+
+    <div class="hgg-subsection-title">→ 2. Territoires gagnants, territoires perdants : des contrastes à toutes les échelles</div>
+
+    <div class="thinkers-grid">
+      <div class="thinker-card">
+        <div class="thinker-sidebar">
+          <div class="thinker-icon">🗺️</div>
+          <div class="thinker-year">2014</div>
+        </div>
+        <div class="thinker-body">
+          <div class="thinker-name">Christophe Guilluy</div>
+          <div class="thinker-work">La France périphérique</div>
+          <p>Oppose une « France métropolitaine » insérée dans la mondialisation à une « France périphérique » marginalisée. Thèse critiquée pour son <strong>schématisme</strong>, sa <strong>dérive spatialiste</strong> et sa vision essentialisée (Gintrac &amp; Mekdjian, 2014).</p>
+        </div>
+      </div>
+      <div class="thinker-card">
+        <div class="thinker-sidebar">
+          <div class="thinker-icon">📊</div>
+          <div class="thinker-year">2012</div>
+        </div>
+        <div class="thinker-body">
+          <div class="thinker-name">Laurent Davezies</div>
+          <div class="thinker-work">La crise qui vient</div>
+          <p>France « à plusieurs vitesses » : marchande dynamique, non-marchande dynamique (tourisme), marchande en difficulté, non-marchande en difficulté. L'<strong>économie résidentielle</strong> déconnecte parfois richesse produite et niveau de vie local.</p>
+        </div>
+      </div>
+      <div class="thinker-card">
+        <div class="thinker-sidebar">
+          <div class="thinker-icon">🏝️</div>
+          <div class="thinker-year">2019</div>
+        </div>
+        <div class="thinker-body">
+          <div class="thinker-name">Jérôme Fourquet</div>
+          <div class="thinker-work">L'Archipel français</div>
+          <p>Fractures territoriales et sociales : sécession des élites, autonomisation des catégories populaires et immigrées, dislocation des références culturelles communes.</p>
+        </div>
+      </div>
+    </div>
+
+    <p>La métropolisation crée des inégalités <strong>microgéographiques</strong> : 65 % des personnes sous le seuil de pauvreté vivent dans les grands pôles urbains (INSEE, 2015). Le sociologue <strong>Jacques Donzelot</strong> décrit une <strong>« ville à trois vitesses »</strong> : quartiers prioritaires (1 500 QPV, 43 % sous le seuil de pauvreté), espaces périurbains des classes moyennes, centres <strong>gentrifiés</strong> (proportion de cadres passée de 17 % à 46 % dans le Vieux Lyon entre 1975 et 2015).</p>
+
+    <div class="hgg-highlight">
+      Exemple guyanais : le Centre Spatial Guyanais (Kourou, 1968) génère 50 % de la production du DROM mais crée une « exclave » de richesse, neutralisant 700 km² et bloquant le développement endogène local (peuple Saramaca).
+    </div>
+
+    <div class="hgg-subsection-title">→ 3. Les dilemmes du modèle d'aménagement du territoire</div>
+
+    <p>Depuis <em>Paris et le désert français</em> (<strong>Jean-François Gravier</strong>, 1947) et la DATAR (1963), l'aménagement dirigiste fondé sur la <strong>« passion de l'égalité des territoires »</strong> (<strong>Philippe Estèbe</strong>, 2015) est remis en cause par la décentralisation (1982-2016), l'Union européenne et les acteurs privés (<strong>PPP</strong>, <strong>naming</strong>).</p>
+
+    <div class="two-col">
+      <div class="col-card col-dark">
+        <h5>⚖️ Dilemme 1</h5>
+        <p><strong>Développement économique vs équité territoriale</strong> : pôles de compétitivité (DATAR, 2004) qui renforcent les métropoles déjà performantes plutôt que d'équilibrer le territoire.</p>
+      </div>
+      <div class="col-card col-iron">
+        <h5>🌱 Dilemme 2</h5>
+        <p><strong>Développement vs environnement</strong> : artificialisation des sols, émissions de GES. Depuis le Grenelle (2007), le développement durable irrigue les politiques d'aménagement.</p>
+      </div>
+    </div>
+
+    <p>Le géographe <strong>Philippe Subra</strong> distingue trois familles de conflits d'aménagement : le <strong>« déménagement du territoire »</strong> (fermetures d'usines, désertification des services publics), l'<strong>« aménagement convoité »</strong> (concurrence entre territoires, ex. tracé du TGV Nord remporté par Lille en 1993) et l'<strong>« aménagement rejeté »</strong> (syndrome <strong>NIMBY</strong>, <strong>ZAD</strong> depuis Notre-Dame-des-Landes en 2009, contestation de l'autoroute A69).</p>
+
+  <div class="synth-box">
+    <div class="synth-title">Synthèse — Partie I</div>
+    <div class="synth-section">
+      <div class="synth-label">Un modèle</div>
+      <p>Centralisé et protecteur, hérité de la monarchie et amplifié par la République et la métropolisation, fondé sur un État interventionniste (rhénan) et un fort capital humain.</p>
+    </div>
+    <hr class="synth-divider">
+    <div class="synth-section">
+      <div class="synth-label">En crise</div>
+      <p>Désindustrialisation-réindustrialisation, montée des inégalités patrimoniales, essoufflement de la démocratie représentative.</p>
+    </div>
+    <hr class="synth-divider">
+    <div class="synth-section">
+      <div class="synth-label">Face à la mondialisation</div>
+      <p>Insertion réussie par les FTN et les réseaux de transport, mais fractures territoriales à toutes les échelles et dilemmes d'aménagement croissants.</p>
+    </div>
+    <div class="synth-conclusion">Le modèle français, singulier et résilient, doit se réinventer sans renier son ADN centralisateur et protecteur.</div>
+  </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PARTIE II
+═══════════════════════════════════════ -->
+<div class="hgg-part" id="part2">
+  <div class="hgg-part-header">
+    <div class="hgg-part-num">II</div>
+    <div class="hgg-part-title">Soft et hard power français : une « puissance moyenne de rang mondial » (Michel Foucher)</div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="hgg-section" id="s2-1">
+    <div class="hgg-section-title">A — Une puissance d'équilibre et d'influence mondiale encore forte</div>
+
+    <div class="hgg-subsection-title">→ 1. Un pays présent partout dans le monde grâce à l'Outre-mer</div>
+
+    <div class="hgg-stats">
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">2<sup>e</sup></span><span class="hgg-stat-label">ZEE mondiale (10,5 M km²), derrière les États-Unis</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">18 %</span><span class="hgg-stat-label">du territoire national, 4 % de la population</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">5 DROM</span><span class="hgg-stat-label">+ COM, Nouvelle-Calédonie, TAAF</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">+579 000 km²</span><span class="hgg-stat-label">de ZEE gagnés en 2015 (extension des plateaux continentaux)</span></div>
+    </div>
+
+    <p>L'Outre-mer offre un <strong>potentiel économique</strong> (ressources halieutiques, énergétiques, terres rares et nodules polymétalliques), un <strong>atout géostratégique</strong> (bases militaires, points d'appui), un <strong>atout environnemental</strong> (13 territoires en hotspots de biodiversité) et une <strong>aire d'influence culturelle</strong> francophone.</p>
+
+    <div class="hgg-highlight">
+      Exemple de Mayotte : à l'entrée du canal du Mozambique, avec les îles Éparses des TAAF, elle offre à la France une ZEE de près de 640 000 km² dans une zone de rivalités croissantes (influences chinoise et russe, piraterie, réserves de gaz).
+    </div>
+
+    <div class="hgg-concept">
+      <div class="concept-label">Focus — Le nickel calédonien en sursis</div>
+      <p>La Nouvelle-Calédonie recèle <strong>25 %</strong> des réserves mondiales de nickel connues, mais souffre depuis 2023 de la concurrence indonésienne (42 % des réserves mondiales, 50 % de l'extraction en 2023 contre 5 % en 2015). Les tensions sécessionnistes kanaks fragilisent la stratégie française dans l'Indopacifique face à l'expansionnisme chinois.</p>
+    </div>
+
+    <div class="hgg-subsection-title">→ 2. Une place privilégiée sur la scène diplomatique mondiale</div>
+
+    <div class="two-col">
+      <div class="col-card col-dark">
+        <h5>🏛️ Institutions</h5>
+        <p>Membre permanent du <strong>Conseil de sécurité de l'ONU</strong> avec droit de veto (non utilisé depuis 35 ans). Ancienne présidence de l'OMC (Pascal Lamy), du FMI (Camdessus, Strauss-Kahn, Lagarde).</p>
+      </div>
+      <div class="col-card col-mid">
+        <h5>🌍 Réseau</h5>
+        <p><strong>3<sup>e</sup> réseau d'ambassades</strong> au monde (160), après les États-Unis et la Chine. Villes hôtes d'organisations (UNESCO à Paris, Parlement européen à Strasbourg, Interpol à Lyon).</p>
+      </div>
+    </div>
+
+    <p>La France cultive son image de <strong>médiateur</strong> : G6/G7 (Rambouillet, 1975), format Normandie (2014), Forum de Paris sur la Paix (depuis 2018). Elle est aussi à la pointe des enjeux environnementaux : <em>« Notre maison brûle, et nous regardons ailleurs »</em> (<strong>Jacques Chirac</strong>, Johannesburg, 2002), COP21 (Paris, 2015).</p>
+
+    <div class="hgg-subsection-title">→ 3. Souverainisme affirmé et défense du multilatéralisme</div>
+
+    <div class="hgg-timeline">
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">1956</div>
+        <p>Humiliation de la crise de <strong>Suez</strong> : accélération du programme nucléaire militaire.</p>
+      </div>
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">1960</div>
+        <p>Première bombe atomique française (Sahara) ; bombe H en 1968.</p>
+      </div>
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">1966</div>
+        <p>De Gaulle retire la France du commandement militaire intégré de l'OTAN, tout en restant dans l'Alliance.</p>
+      </div>
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">2009</div>
+        <p>Nicolas Sarkozy réintègre le commandement intégré de l'OTAN.</p>
+      </div>
+    </div>
+
+    <p>L'<strong>« obsession américaine »</strong> (Alfred Grosser) structure la politique gaullienne : reconnaissance de la Chine communiste (1964), voyage en URSS (1966), condamnation de la guerre du Vietnam. Ce verbe gaullien laisse une trace durable, jusqu'au refus français de la guerre en Irak par Dominique de Villepin (2003).</p>
+
+    <div class="hgg-subsection-title">→ 4. Une puissance maritime et militaire majeure</div>
+
+    <div class="hgg-stats">
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">7<sup>e</sup></span><span class="hgg-stat-label">puissance militaire mondiale (2020)</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">3<sup>e</sup></span><span class="hgg-stat-label">exportateur mondial d'armes</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">~300</span><span class="hgg-stat-label">têtes nucléaires, 3<sup>e</sup> puissance nucléaire mondiale</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">80 %</span><span class="hgg-stat-label">de la dissuasion portée par la Force océanique stratégique</span></div>
+    </div>
+
+    <div class="doctrine-block">
+      <div class="def-card">
+        <div class="def-accent-bar"></div>
+        <div class="def-body">
+          <div class="def-header">
+            <span class="def-icon">◆</span>
+            <span class="def-term">Dissuasion nucléaire</span>
+            <span class="def-tag">Doctrine</span>
+          </div>
+          <p class="def-text">Principe de <strong>« juste suffisance »</strong> : infliger des dommages tels que l'agresseur n'a aucun intérêt à attaquer. L'arme ne peut être employée que si « les intérêts vitaux de la France » sont menacés — notion volontairement non définie. Reposant sur 4 SNLE (Île Longue, Brest) et 6 SNA (Toulon, classe Suffren).</p>
+        </div>
+      </div>
+    </div>
+
+    <p>L'armée française mène des <strong>opérations extérieures</strong> permanentes (Chammal en Syrie, Atalante dans le golfe d'Aden), mais la fin de l'opération <strong>Barkhane</strong> (2022) et le retrait du Mali, Burkina Faso, Niger et Tchad (2022-2024) marquent un net recul en Afrique.</p>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="hgg-section" id="s2-2">
+    <div class="hgg-section-title">B — Un rayonnement culturel mondial</div>
+
+    <div class="hgg-subsection-title">→ 1. Les enjeux géopolitiques de la francophonie</div>
+
+    <div class="hgg-stats">
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">5<sup>e</sup></span><span class="hgg-stat-label">langue parlée dans le monde</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">300 M</span><span class="hgg-stat-label">de locuteurs francophones</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">58 %</span><span class="hgg-stat-label">des francophones vivent hors d'Europe</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">88</span><span class="hgg-stat-label">États membres de l'OIF (traité de Niamey)</span></div>
+    </div>
+
+    <p>La Francophonie (majuscule) — organisation créée en 1967 — ne recoupe pas exactement la francophonie (minuscule) — l'ensemble des locuteurs. L'Algérie, 3<sup>e</sup> pays par le nombre de francophones, n'adhère pas à l'OIF ; l'Arménie ou le Vietnam (moins de 1 % de francophones) en sont membres pour ce que la culture française représente symboliquement. Pour <strong>Michel Foucher</strong>, <em>« jouer sur les représentations de nos partenaires, c'est cultiver notre influence »</em>.</p>
+
+    <div class="hgg-subsection-title">→ 2. Un rayonnement fondé sur « l'exception culturelle »</div>
+
+    <div class="doctrine-block">
+      <div class="def-card">
+        <div class="def-accent-bar"></div>
+        <div class="def-body">
+          <div class="def-header">
+            <span class="def-icon">◆</span>
+            <span class="def-term">Exception culturelle</span>
+            <span class="def-tag">Définition</span>
+          </div>
+          <p class="def-text">Principe obtenu par la France en 1993 : les biens culturels ne sont pas soumis, comme de simples marchandises, aux règles du libre-échange de l'OMC. Loi Toubon (1994, quotas de chansons françaises), classement du repas gastronomique français par l'UNESCO (2010).</p>
+        </div>
+      </div>
+    </div>
+
+    <p>Face à la <strong>« disneylandisation »</strong> de la culture (<strong>Sylvie Brunel</strong>), la France mise sur une <strong>« contre-mondialisation culturelle »</strong> : 16 prix Nobel de littérature, réseau de <strong>832 alliances françaises</strong> dans 132 pays, AFP (151 pays), France 24/RFI/TV5 Monde. L'indice Soft Power de l'institut Portland a classé la France au 1<sup>er</sup> rang mondial en 2017 et 2019.</p>
+
+    <div class="compare-box">
+      <div class="compare-side compare-a">
+        <h5>Limites internes</h5>
+        <p>Risque de culture « fossilisée » et muséifiée ; aucun média écrit d'envergure mondiale comparable au Financial Times ou au New York Times.</p>
+      </div>
+      <div class="compare-side compare-b">
+        <h5>Limites externes</h5>
+        <p>Parts de marché françaises marginales hors francophonie (1,3 % en Chine contre 5,7 % pour l'Allemagne) ; hausse des frais de scolarité pour les étudiants étrangers, contradictoire avec l'objectif d'attractivité.</p>
+      </div>
+    </div>
+
+    <div class="hgg-subsection-title">→ 3. Un territoire attractif au cœur des mobilités internationales</div>
+
+    <div class="two-col">
+      <div class="col-card col-dark">
+        <h5>🧳 Tourisme</h5>
+        <p><strong>1<sup>re</sup> destination touristique mondiale</strong> (100 M de visiteurs, 2024), mais seulement 3<sup>e</sup> pour les recettes (67 Md$) : pays de transit avec des séjours courts et une dépense moyenne modeste (260 €).</p>
+      </div>
+      <div class="col-card col-mid">
+        <h5>🌐 Migrations</h5>
+        <p>10,3 % d'immigrés dans la population (2022), solde migratoire stable. L'Afrique devient la 1<sup>re</sup> origine des immigrés (48,2 % en 2022, contre 32,3 % pour l'Europe).</p>
+      </div>
+    </div>
+
+    <p>Le sociologue <strong>Zygmunt Bauman</strong> décrit une « société liquide » qui fait ressurgir la question identitaire, instrumentalisée politiquement depuis la montée du Front national dans les années 1980.</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="hgg-section" id="s2-3">
+    <div class="hgg-section-title">C — Une puissance sous contrainte dans un monde multipolaire</div>
+
+    <div class="hgg-subsection-title">→ 1. Les limites internes de la puissance</div>
+
+    <div class="hgg-key-fact"><div class="hgg-key-bullet"></div><div>Déficit public de <strong>5,5 % du PIB</strong> et dette atteignant <strong>110 % du PIB</strong> (2023), fragilisant les moyens de la puissance française (<strong>Nicolas Baverez</strong>, <em>La France qui tombe</em>, 2003).</div></div>
+    <div class="hgg-key-fact"><div class="hgg-key-bullet"></div><div>Tensions sécessionnistes en Outre-mer : Polynésie française (indépendantistes au pouvoir depuis 2023), Nouvelle-Calédonie (émeutes de mai 2024 sur fond de réforme du corps électoral).</div></div>
+
+    <div class="hgg-subsection-title">→ 2. Les limites externes face aux grandes puissances</div>
+
+    <div class="compare-box">
+      <div class="compare-side compare-a">
+        <h5>La France</h5>
+        <p>68 M d'habitants · 552 000 km² · 2 779 Md$ de PIB (2022)</p>
+      </div>
+      <div class="compare-side compare-b">
+        <h5>Les géants</h5>
+        <p>Chine : 1,43 Md d'habitants (20× plus peuplée) · États-Unis : 25 440 Md$ de PIB (8× plus élevé) · Russie : 17 M km² (30× plus grande)</p>
+      </div>
+    </div>
+
+    <p>Le bras de fer perdu face à la Chine sur les panneaux solaires (2014) illustre les limites de l'action française isolée. Le déficit commercial atteint <strong>160 milliards d'euros en 2023</strong>, et la France n'est classée que 13<sup>e</sup> mondiale pour la part du PIB consacrée à la R&D.</p>
+
+    <div class="hgg-subsection-title">→ 3. L'horizon africain : atouts et limites</div>
+
+    <p>Héritage du <strong>« foccartisme »</strong> (Jacques Foccart), la politique africaine française reposait sur une <strong>« pax gallica »</strong> implicite : sécurité contre soutien diplomatique. Mais la <strong>« Françafrique »</strong> est de plus en plus contestée (rapport Duclert sur le Rwanda, 2021 ; rejet du franc CFA par l'Afrique de l'Ouest, 2020).</p>
+
+    <div class="hgg-stats">
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">30 000 → 2 500</span><span class="hgg-stat-label">soldats français en Afrique, de 1960 à 2026</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">3<sup>e</sup></span><span class="hgg-stat-label">partenaire commercial de l'Afrique, derrière les États-Unis et la Chine</span></div>
+    </div>
+
+    <p>La concurrence des puissances émergentes s'intensifie : la <strong>« Chinafrique »</strong> finance des infrastructures sans contrepartie politique ; la Russie mobilise Wagner puis Africa Corps pour attiser le sentiment anti-français.</p>
+
+    <div class="hgg-subsection-title">→ 4. La France et le reste du monde</div>
+
+    <div class="three-col">
+      <div class="col-card col-dark">
+        <h5>🌊 Méditerranée</h5>
+        <p>Union pour la Méditerranée (2008) ; intervention en Libye (2011) aux conséquences déstabilisatrices durables pour le Sahel.</p>
+      </div>
+      <div class="col-card col-mid">
+        <h5>🕊️ Moyen-Orient</h5>
+        <p>Équilibre difficile entre soutien historique à Israël (1945) et solidarité envers les peuples arabes ; refus, à ce jour, de reconnaître un État palestinien.</p>
+      </div>
+      <div class="col-card col-light">
+        <h5>🌏 Indopacifique</h5>
+        <p>Présence faible en Asie-Amérique latine (10 % des IDE), mais rôle stratégique croissant via la ZEE et le nucléaire, jusqu'au camouflet AUKUS.</p>
+      </div>
+    </div>
+
+  <div class="synth-box">
+    <div class="synth-title">Synthèse — Partie II</div>
+    <div class="synth-section">
+      <div class="synth-label">Une puissance d'équilibre</div>
+      <p>Grâce à l'Outre-mer, au siège au Conseil de sécurité et à la dissuasion nucléaire, la France conserve un rôle mondial disproportionné par rapport à son poids démographique et économique.</p>
+    </div>
+    <hr class="synth-divider">
+    <div class="synth-section">
+      <div class="synth-label">Un rayonnement réel mais concurrencé</div>
+      <p>Francophonie et exception culturelle constituent des leviers de soft power, mais la concurrence de l'anglais et des puissances émergentes érode leur portée.</p>
+    </div>
+    <hr class="synth-divider">
+    <div class="synth-section">
+      <div class="synth-label">Une puissance sous contrainte</div>
+      <p>Finances publiques dégradées, tensions ultramarines et recul en Afrique fragilisent une puissance moyenne prise entre des géants continentaux.</p>
+    </div>
+    <div class="synth-conclusion">« Puissance moyenne de rang mondial » (Michel Foucher) : la France pèse davantage par son réseau et ses symboles que par sa seule masse.</div>
+  </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PARTIE III
+═══════════════════════════════════════ -->
+<div class="hgg-part" id="part3">
+  <div class="hgg-part-header">
+    <div class="hgg-part-num">III</div>
+    <div class="hgg-part-title">L'Europe, ce « levier d'Archimède » (Charles de Gaulle) au service de la puissance française</div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="hgg-section" id="s3-1">
+    <div class="hgg-section-title">A — L'engagement pionnier de la France dans la construction européenne</div>
+
+    <p>Selon <strong>Gérard Bossuat</strong> (<em>L'Europe des Français, 1943-1959</em>, 1997), trois motifs expliquent l'engagement français : la peur du militarisme allemand, la volonté d'utiliser l'Europe comme <strong>multiplicateur de puissance</strong> après le camouflet de Suez (1956), et la nécessité de compenser la perte de l'empire colonial.</p>
+
+    <div class="big-quote">
+      <blockquote>« À travers la construction européenne, la France vise la réincarnation, l'Allemagne la rédemption. L'Europe fournit à la France le moyen de renouer avec sa grandeur passée. »</blockquote>
+      <cite>Zbigniew Brzezinski, Le grand échiquier, 1997</cite>
+    </div>
+
+    <p>La conception française de l'Europe est <strong>politique</strong> : un <strong>« levier d'Archimède »</strong> (De Gaulle, 1962) ou un <strong>« multiplicateur de puissance »</strong> (Bertrand Badie), pensé comme une <strong>« Europe des Nations »</strong>, refusant tout fédéralisme contraire à l'indépendance nationale.</p>
+
+    <div class="hgg-timeline">
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">1951</div>
+        <p>La France présente le projet de <strong>CECA</strong> (Jean Monnet, Robert Schuman), pères fondateurs de la construction européenne.</p>
+      </div>
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">1954</div>
+        <p>Rejet de la <strong>CED</strong> par l'Assemblée nationale (opposition gaulliste et communiste).</p>
+      </div>
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">1957-1962</div>
+        <p>Traité de Rome (CEE) puis lancement de la <strong>PAC</strong>, « dispositif-clé de l'Europe à la française » (S. Kahn).</p>
+      </div>
+      <div class="hgg-timeline-item">
+        <div class="hgg-timeline-date">1963-2019</div>
+        <p>Traité de l'Élysée (couple franco-allemand) ; « Geste de Verdun » (1984) ; traité d'Aix-la-Chapelle (2019).</p>
+      </div>
+    </div>
+
+    <p>La France constitue avec l'Allemagne le <strong>« moteur »</strong> de l'UE, cet « arbre de vie » de l'Europe (Jacques Delors). Elle occupe 79 sièges au Parlement européen (2<sup>e</sup> rang après l'Allemagne) et près de 15 % des postes de fonctionnaires à Bruxelles.</p>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="hgg-section" id="s3-2">
+    <div class="hgg-section-title">B — L'Europe, « un multiplicateur de la puissance » (B. Badie) économique</div>
+
+    <div class="hgg-subsection-title">→ 1. L'Europe, premier marché des entreprises françaises</div>
+
+    <div class="hgg-stats">
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">60 %</span><span class="hgg-stat-label">des importations/exportations françaises avec l'UE</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">+2 %</span><span class="hgg-stat-label">de croissance et +1,5 % d'emploi liés au marché unique</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">2<sup>e</sup></span><span class="hgg-stat-label">groupe aérospatial mondial : Airbus (2000)</span></div>
+    </div>
+
+    <p>Les politiques communes ont favorisé l'essor de grands groupes européens (<strong>Airbus</strong>, <strong>Stellantis</strong>), la réduction des inégalités territoriales (FEDER, FSE), et le financement de programmes stratégiques : la France reçoit la moitié des financements européens alloués à <strong>Galileo</strong>, <strong>Egnos</strong> et <strong>ITER</strong>.</p>
+
+    <div class="hgg-subsection-title">→ 2. Un multiplicateur de la puissance agricole française</div>
+
+    <div class="hgg-stats">
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">9 Md€/an</span><span class="hgg-stat-label">reçus de la PAC (2021-2027), 1<sup>re</sup> bénéficiaire de l'UE</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">17 %</span><span class="hgg-stat-label">de la production agricole européenne</span></div>
+      <div class="hgg-stat-cell"><span class="hgg-stat-num">1<sup>er</sup></span><span class="hgg-stat-label">exportateur mondial de vin en valeur</span></div>
+    </div>
+
+    <p>Depuis 1962, la PAC a permis de moderniser l'agriculture française (mécanisation, remembrement) et d'écouler des produits protégés par des <strong>AOP</strong>. Mais elle génère des <strong>inégalités internes</strong> : 20 % des agriculteurs possédant 52 % des terres captent 35 % des subventions ; le taux de pauvreté agricole (16 %) dépasse la moyenne nationale.</p>
+
+    <div class="hgg-concept">
+      <div class="concept-label">Débat contemporain</div>
+      <p>La transition vers une agriculture durable (Pacte vert européen, 2019) suscite de fortes tensions : mobilisation des agriculteurs (2024), assouplissement de certaines normes environnementales — un <strong>« backlash écologique »</strong> — et rejet par le Sénat français de l'accord de libre-échange <strong>CETA</strong> (2024), révélateur de la question de la souveraineté alimentaire.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="hgg-section" id="s3-3">
+    <div class="hgg-section-title">C — La France et l'Europe : une relation ambigüe</div>
+
+    <p>La France a aussi été un <strong>frein</strong> à l'intégration supranationale : « politique de la chaise vide » (1965), rejet du traité constitutionnel européen (référendum de 2005), montée du vote eurosceptique.</p>
+
+    <div class="compare-box">
+      <div class="compare-side compare-a">
+        <h5>Un déclin relatif de l'influence</h5>
+        <p>L'élargissement à l'Est a fait perdre à la France sa centralité géographique initiale. Recul du français comme langue de travail. C'est le modèle anglo-saxon, ultralibéral, qui l'a emporté sur le modèle français, et la rigueur budgétaire allemande qui a structuré la BCE.</p>
+      </div>
+      <div class="compare-side compare-b">
+        <h5>Une caisse de résonance renforcée</h5>
+        <p>La voix française porte davantage grâce au soutien européen (opposition franco-allemande à la guerre en Irak, 2003) ; Paris a obtenu la mise en place de titres communs de la dette européenne, preuve que ses positions ne sont pas systématiquement écartées.</p>
+      </div>
+    </div>
+
+  <div class="synth-box">
+    <div class="synth-title">Synthèse — Partie III</div>
+    <div class="synth-section">
+      <div class="synth-label">Un projet de puissance</div>
+      <p>Dès l'origine, l'Europe est pensée par la France comme un instrument pour compenser la perte de son empire et retrouver son rang face aux États-Unis et à l'URSS.</p>
+    </div>
+    <hr class="synth-divider">
+    <div class="synth-section">
+      <div class="synth-label">Un multiplicateur économique</div>
+      <p>Marché unique, grands groupes industriels communs et PAC ont démultiplié la puissance économique et agricole française — non sans inégalités internes.</p>
+    </div>
+    <hr class="synth-divider">
+    <div class="synth-section">
+      <div class="synth-label">Une relation en tension</div>
+      <p>Entre frein souverainiste à la supranationalité et recherche d'une caisse de résonance, la France peine à imposer son modèle mais continue de peser sur les grandes orientations de l'Union.</p>
+    </div>
+    <div class="synth-conclusion">L'Europe demeure, malgré les tensions, le « levier d'Archimède » indispensable à la projection de la puissance française dans la mondialisation.</div>
+  </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CONCLUSION GÉNÉRALE
+═══════════════════════════════════════ -->
+<div class="hgg-section" id="conclusion">
+  <div class="hgg-section-title">Conclusion générale</div>
+
+  <p>La France demeure un <strong>modèle singulier</strong> — centralisé, protecteur, hyperindustriel — qui cherche à se réinventer face aux défis de la mondialisation et aux fractures territoriales qu'elle engendre. Sa puissance, réelle mais <strong>« moyenne »</strong>, repose sur un équilibre subtil entre hard power (dissuasion nucléaire, siège à l'ONU, Outre-mer) et soft power (francophonie, exception culturelle, tourisme). Prise entre des blocs continentaux qui la dépassent largement en masse, elle mise sur l'<strong>Europe</strong> comme multiplicateur de puissance, tout en défendant farouchement sa souveraineté nationale — une ambiguïté constitutive de son identité géopolitique.</p>
+
+  <div class="hgg-highlight">
+    En définitive, la France illustre la thèse du <strong>smart power</strong> : une puissance qui compense l'étroitesse relative de ses moyens matériels par la combinaison habile de son réseau diplomatique, de son rayonnement culturel et de son ancrage européen.
+  </div>
+</div>
+
+</div><!-- /content -->
+<footer class="site-footer">
+  <div class="footer-logo">Chapitre 16 : La France, un modèle et une puissance en question</div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Retour en haut de page">↑</button>
+
+<script>
+  document.querySelectorAll('.toc-list a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  const btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — La guerre du Péloponnèse : le suicide de la Grèce classique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e8e0d0;
+    --surface: #f0e8d8;
+    --surface2: #d8cfc0;
+    --border: #7a6a4a;
+    --accent: #3a5c8a;
+    --accent2: #8a5a20;
+    --accent3: #5a3a10;
+    --text: #1a1408;
+    --text-dim: #3a2e18;
+    --text-faint: #8a7a5a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    background: rgba(232,224,208,0.95); backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--accent); cursor: pointer; letter-spacing: 0.02em; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-dim); flex-wrap: wrap; }
+  .breadcrumb a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: var(--text-faint); }
+  .breadcrumb .current { color: var(--text); }
+
+  .ap-band {
+    background: linear-gradient(90deg, #3a5c8a, #5a7caa, #3a5c8a);
+    text-align: center; padding: 5px 0;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    text-transform: uppercase; color: #e8f0ff; letter-spacing: 0.22em;
+  }
+  .ap-back-bar {
+    background: rgba(232,224,208,0.98); padding: 12px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ap-back-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-dim); font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px; padding: 0;
+    transition: color .2s; text-decoration: none;
+  }
+  .ap-back-btn:hover { color: var(--accent); }
+  .ap-back-btn::before { content: '←'; font-size: 13px; }
+
+  .ap-main { max-width: 1080px; margin: 0 auto; padding: 40px 36px 80px; position: relative; z-index: 1; }
+  .ap-card {
+    background: var(--surface); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+  }
+
+  /* Hero */
+  .ap-hero-placeholder {
+    width: 100%; aspect-ratio: 16/7; position: relative;
+    background: linear-gradient(135deg, #1a2a4a 0%, #3a5c8a 40%, #2a4a70 70%, #0a1828 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .ap-hero-placeholder::before {
+    content: '⚔️';
+    font-size: 8rem;
+    filter: grayscale(0.1) drop-shadow(0 4px 40px rgba(0,0,0,0.5));
+    opacity: 0.45;
+  }
+  .ap-hero-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(200,185,155,0.08) 100%);
+  }
+  .ap-hero-img-wrap { width: 100%; overflow: hidden; aspect-ratio: 16/7; position: relative; }
+  .ap-hero-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(200,185,155,0.15) 100%);
+  }
+  .ap-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .ap-header { padding: 32px 40px 24px; border-bottom: 1px solid var(--border); }
+  .ap-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ap-tag {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px;
+    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 3px;
+  }
+  .ap-tag-blue    { background: rgba(58,92,138,0.12);   color: #3a5c8a;  border: 1px solid rgba(58,92,138,0.3); }
+  .ap-tag-ochre   { background: rgba(138,90,32,0.1);    color: #8a5a20;  border: 1px solid rgba(138,90,32,0.25); }
+  .ap-tag-greece  { background: rgba(0,83,128,0.1);     color: #005380;  border: 1px solid rgba(0,83,128,0.25); }
+  .ap-tag-antique { background: rgba(160,130,50,0.1);   color: #7a5a00;  border: 1px solid rgba(160,130,50,0.3); }
+  .ap-tag-war     { background: rgba(120,20,20,0.12);   color: #7a1414;  border: 1px solid rgba(120,20,20,0.3); }
+
+  .ap-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-faint); margin-bottom: 12px; letter-spacing: 0.08em; }
+  .ap-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; line-height: 1.25; color: var(--text); margin-bottom: 16px; }
+  .ap-intro {
+    font-family: 'Georgia', serif; font-size: 15px; color: var(--text-dim);
+    line-height: 1.7; font-style: italic;
+    border-left: 3px solid var(--accent); padding-left: 18px;
+  }
+
+  .ap-body { padding: 36px 40px 48px; }
+  .ap-body p { font-family: 'Georgia', serif; font-size: 14.5px; color: #1e180a; margin-bottom: 14px; line-height: 1.78; }
+
+  .ap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 30px; }
+  .ap-sub {
+    font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+    margin: 26px 0 10px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(58,92,138,0.2);
+  }
+
+  .ap-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+  .ap-stat {
+    background: linear-gradient(135deg, #e8dfc8, #d8cfb8);
+    color: var(--text); padding: 16px 18px; border-radius: 8px;
+    text-align: center; flex: 1; min-width: 110px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .ap-stat.blue   { background: linear-gradient(135deg, #7090c0, #5878a8); border-color: rgba(58,92,138,0.3); color: #fff; }
+  .ap-stat.ochre  { background: linear-gradient(135deg, #c89060, #a07040); border-color: rgba(138,90,32,0.25); }
+  .ap-stat.antique { background: linear-gradient(135deg, #c8b060, #b89840); border-color: rgba(160,130,50,0.3); }
+  .ap-stat.war    { background: linear-gradient(135deg, #a07070, #885858); border-color: rgba(120,20,20,0.25); color: #fff; }
+  .ap-stat-num  { font-size: 22px; font-weight: 700; font-family: 'DM Mono', monospace; display: block; line-height: 1.15; }
+  .ap-stat-desc { font-size: 10px; opacity: .8; font-family: 'DM Mono', monospace; margin-top: 4px; display: block; line-height: 1.4; }
+
+  .ap-quote {
+    background: linear-gradient(135deg, rgba(58,92,138,0.06), rgba(58,92,138,0.02));
+    border-left: 3px solid var(--accent);
+    padding: 18px 22px; margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+    border: 1px solid rgba(58,92,138,0.15);
+  }
+  .ap-quote p    { font-family: 'Georgia', serif; font-size: 14.5px; font-style: italic; color: #1e180a; margin: 0 0 8px !important; line-height: 1.65; }
+  .ap-quote cite { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); font-style: normal; letter-spacing: 0.06em; }
+
+  .ap-ctx {
+    background: linear-gradient(135deg, #3a5c8a, #1a2a4a);
+    color: #e8f0ff; border-radius: 10px; padding: 22px 24px; margin-top: 24px;
+    border: 1px solid rgba(58,92,138,0.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .ap-ctx-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #a0c0e8; margin-bottom: 10px; font-weight: 700; }
+  .ap-ctx p     { font-family: 'Georgia', serif; font-size: 13.5px; color: rgba(232,240,255,.88); line-height: 1.7; margin: 0; }
+  .ap-ctx p + p { margin-top: 10px; }
+
+  .ap-info {
+    background: rgba(138,90,32,0.07); border: 1px solid rgba(138,90,32,0.2);
+    border-radius: 8px; padding: 16px 20px; margin: 18px 0;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .ap-info-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .ap-info-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #1e180a; line-height: 1.65; }
+  .ap-info-text strong { color: var(--text); }
+
+  .ap-tl { margin: 16px 0; border-left: 2px solid rgba(58,92,138,0.3); padding-left: 20px; }
+  .ap-tl-item { margin-bottom: 16px; position: relative; }
+  .ap-tl-item::before {
+    content: ''; position: absolute; left: -26px; top: 5px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px rgba(58,92,138,0.3);
+  }
+  .ap-tl-date { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+  .ap-tl-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #2a1e08; line-height: 1.6; margin: 0; }
+
+  .ap-footer {
+    background: var(--surface2); color: var(--text-dim);
+    text-align: center; padding: 22px 40px;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    border-top: 1px solid var(--border); letter-spacing: 0.05em;
+  }
+  .ap-footer strong { color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeUp 0.5s ease forwards; }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .ap-cols { grid-template-columns: 1fr; gap: 0; }
+    .ap-back-bar { padding: 10px 20px; }
+    .ap-main { padding: 20px 12px 60px; }
+    .ap-header { padding: 24px 20px; }
+    .ap-body { padding: 24px 20px; }
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="window.location.href='../index.html'">ECG Prépa</div>
+  <div class="breadcrumb">
+    <a href="../index.html">Accueil</a>
+    <span class="sep">/</span>
+    <a href="../culture-generale.html">Culture Générale</a>
+  </div>
+</nav>
+
+<div class="ap-band">La guerre du Péloponnèse : le suicide de la Grèce classique</div>
+<div class="ap-back-bar">
+  <a href="../culture-generale.html" class="ap-back-btn">Retour aux fiches</a>
+</div>
+
+<div class="ap-main fade-in">
+  <div class="ap-card">
+
+    <div class="ap-hero-img-wrap">
+      <img class="ap-hero-img" src="images/guerre-peloponnese.jpg" alt="Guerre du Péloponnèse" onerror="this.parentElement.outerHTML='<div class=\'ap-hero-placeholder\'></div>'">
+    </div>
+
+    <div class="ap-header">
+      <div class="ap-tags">
+        <span class="ap-tag ap-tag-war">⚔️ Guerre</span>
+        <span class="ap-tag ap-tag-blue">🏛️ Antiquité grecque</span>
+        <span class="ap-tag ap-tag-greece">🇬🇷 Grèce</span>
+        <span class="ap-tag ap-tag-ochre">📜 Histoire</span>
+        <span class="ap-tag ap-tag-antique">🦉 Thucydide</span>
+      </div>
+      <div class="ap-date">ECG Prépa · Culture Générale &amp; Histoire</div>
+      <h1 class="ap-title">La guerre du Péloponnèse : le suicide de la Grèce classique</h1>
+      <p class="ap-intro">Entre 431 et 404 av. J.-C., Athènes et Sparte, deux cités autrefois alliées contre les Perses, s'engagent dans un conflit dévastateur qui engloutit l'ensemble du monde grec. Racontée par Thucydide avec une rigueur sans précédent dans l'Antiquité, cette guerre marque la fin de l'âge d'or de la Grèce classique et pose les premiers jalons de la réflexion politique moderne sur la puissance, la démocratie et la décision stratégique.</p>
+    </div>
+
+    <div class="ap-body">
+
+      <div class="ap-stats">
+        <div class="ap-stat blue"><span class="ap-stat-num">431</span><span class="ap-stat-desc">Début du conflit,<br>av. J.-C.</span></div>
+        <div class="ap-stat ochre"><span class="ap-stat-num">27 ans</span><span class="ap-stat-desc">Durée totale<br>du conflit</span></div>
+        <div class="ap-stat antique"><span class="ap-stat-num">404</span><span class="ap-stat-desc">Capitulation<br>d'Athènes, av. J.-C.</span></div>
+        <div class="ap-stat war"><span class="ap-stat-num">2</span><span class="ap-stat-desc">Blocs rivaux :<br>Athènes vs Sparte</span></div>
+      </div>
+
+      <div class="ap-cols">
+
+        <!-- COLONNE GAUCHE -->
+        <div>
+          <div class="ap-sub">Les origines : deux modèles, une rivalité structurelle</div>
+          <p>La guerre du Péloponnèse ne surgit pas ex nihilo. Elle est l'aboutissement d'une tension de fond entre deux conceptions opposées de la cité grecque. D'un côté, Athènes : puissance maritime, démocratie, rayonnement culturel, empire commercial bâti sur la Ligue de Délos depuis les guerres médiques. De l'autre, Sparte : puissance terrestre, oligarchie militaire, hégémonie sur la Ligue du Péloponnèse.</p>
+          <p>L'historien Thucydide identifie la cause profonde du conflit dans la peur que suscite la montée en puissance d'Athènes chez les Spartiates — ce que les politologues contemporains appellent le « piège de Thucydide ». L'épisode de Corcyre (435 av. J.-C.), où Athènes s'implique dans un conflit entre une colonie de Corinthe et sa métropole, et le siège de Potidée cristallisent les tensions jusqu'à l'irréparable.</p>
+
+          <div class="ap-quote">
+            <p>« C'est l'accroissement de la puissance d'Athènes et la crainte qu'il inspira aux Lacédémoniens qui rendirent la guerre inévitable. »</p>
+            <cite>— Thucydide, Histoire de la guerre du Péloponnèse, I, 23</cite>
+          </div>
+
+          <div class="ap-sub">Périclès et la stratégie défensive d'Athènes</div>
+          <p>Dès le début du conflit, Périclès impose une stratégie claire : éviter la confrontation terrestre contre la supérieure infanterie spartiate, s'appuyer sur les murailles longues reliant Athènes au Pirée, maintenir la maîtrise des mers et asphyxier économiquement l'ennemi. Cette logique, rationelle à court terme, montre ses limites lorsque la peste frappe Athènes en 430 av. J.-C., décimant un tiers de la population, dont Périclès lui-même en 429.</p>
+          <p>La mort de Périclès prive Athènes de son architecte stratégique. Le pouvoir bascule vers des démagogues comme Cléon, dont le pragmatisme brutal — illustré par le débat sur le sort de Mytilène — trahit la dérive d'une démocratie confrontée aux exigences de la guerre totale.</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">💡</div>
+            <div class="ap-info-text"><strong>Le « piège de Thucydide » :</strong> Ce concept, popularisé par le politologue Graham Allison, désigne la tendance aux conflits lorsqu'une puissance montante menace d'en détrôner une établie. Appliqué aujourd'hui aux relations sino-américaines, il puise directement dans l'analyse thucydidéenne des causes profondes de la guerre.</div>
+          </div>
+
+          <div class="ap-sub">La paix de Nicias et la reprise des hostilités</div>
+          <p>Après dix ans de combats épuisants (431–421 av. J.-C.), les deux camps concluent la paix de Nicias, censée durer cinquante ans. Mais les termes restent insatisfaisants pour Corinthe et d'autres alliés de Sparte. En 415 av. J.-C., Athènes commet l'une des erreurs stratégiques les plus commentées de l'Antiquité : l'expédition de Sicile, lancée contre Syracuse avec des forces considérables, sous la pression d'Alcibiade, chef charismatique mais imprévisible.</p>
+          <p>La catastrophe sicilienne (415–413 av. J.-C.) est totale : plus de 40 000 soldats et marins athéniens morts ou réduits en esclavage, des centaines de trirrèmes perdues. Athènes ne s'en remettra jamais pleinement. La cité démocratique avait voté cet aventurisme — illustration tragique des dérives que Thucydide associe à la démagogie et à l'hubris collectif.</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">⚠️</div>
+            <div class="ap-info-text"><strong>Alcibiade :</strong> Figure de l'ambiguïté politique, aristocrate athénien formé par Socrate, il convainc l'assemblée de lancer l'expédition sicilienne, puis trahit Athènes pour Sparte après avoir été rappelé pour sacrilège, avant de se rallier à la Perse. Son parcours incarne les contradictions d'une démocratie qui produit et consume ses propres élites.</div>
+          </div>
+        </div>
+
+        <!-- COLONNE DROITE -->
+        <div>
+          <div class="ap-sub">La phase finale : l'intervention perse et la défaite d'Athènes</div>
+          <p>Après la catastrophe sicilienne, Sparte change de stratégie. Elle négocie avec la Perse achéménide, qui finance la construction d'une flotte spartiate capable de défier la thalassocratie athénienne. En échange, Sparte cède les cités grecques d'Ionie à la Perse — une trahison de l'idéal panhellénique qui avait uni les deux cités contre Xerxès cinquante ans plus tôt.</p>
+          <p>La bataille d'Aigos Potamos (405 av. J.-C.) scelle le sort d'Athènes : le général spartiate Lysandre détruit la flotte athénienne à l'ancre, supprimant d'un coup la supériorité navale qui avait permis à la cité de tenir. En 404 av. J.-C., Athènes capitule, ses Longs Murs sont rasés au son des flûtes, et les Trente Tyrans instaurent une oligarchie pro-spartiate qui terrorise la cité pendant plusieurs mois.</p>
+
+          <div class="ap-quote">
+            <p>« La puissance qui avait le plus compté dans l'histoire humaine venait de succomber. »</p>
+            <cite>— Thucydide, à propos de la défaite athénienne à Aigos Potamos</cite>
+          </div>
+
+          <div class="ap-sub">Thucydide : père de l'histoire politique moderne</div>
+          <p>Stratège athénien disgracié après la prise d'Amphipolis (424 av. J.-C.), Thucydide rédige pendant vingt ans son Histoire de la guerre du Péloponnèse, restée inachevée à sa mort. Son œuvre rompt avec la tradition hérodotéenne : il exclut le merveilleux et le divin, reconstitue les discours selon leur vraisemblance rationnelle, distingue causes apparentes et causes profondes, et analyse la guerre comme un phénomène humain permanent.</p>
+          <p>Son portrait de la stasis — la guerre civile qui dévaste Corcyre — est le premier traité d'analyse de la désintégration politique : comment la guerre externe corrompt les valeurs internes, pervertit le langage et détruit les liens sociaux. Machiavel, Hobbes, Rousseau, Raymond Aron se réclameront tous de Thucydide. En ECG, son approche nourrit autant les sujets de philosophie politique que les questions de relations internationales.</p>
+
+          <div class="ap-sub">Chronologie</div>
+          <div class="ap-tl">
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">480–479 av. J.-C.</div>
+              <p class="ap-tl-text">Guerres médiques : Athènes et Sparte s'allient contre Xerxès. Salamis (480) consacre la supériorité navale athénienne ; Platées (479) celle de l'infanterie spartiate.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">431 av. J.-C.</div>
+              <p class="ap-tl-text">Début de la guerre. Sparte envahit l'Attique ; Périclès maintient les Athéniens derrière les Longs Murs et pratique une stratégie de harcèlement naval.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">430–429 av. J.-C.</div>
+              <p class="ap-tl-text">La Grande Peste d'Athènes tue entre un quart et un tiers de la population, dont Périclès. La stratégie défensive qu'il incarnait perd son architecte.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">421 av. J.-C.</div>
+              <p class="ap-tl-text">Paix de Nicias. Trêve de dix ans entre les deux blocs, rapidement fragilisée par les tensions entre les alliés et les ambitions d'Alcibiade.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">415–413 av. J.-C.</div>
+              <p class="ap-tl-text">Expédition de Sicile. Catastrophe stratégique totale : l'armée athénienne d'expédition est anéantie devant Syracuse. Point de non-retour du conflit.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">404 av. J.-C.</div>
+              <p class="ap-tl-text">Capitulation d'Athènes. Les Longs Murs sont rasés. Régime des Trente Tyrans. Fin de l'hégémonie athénienne et début de l'hégémonie spartiate, elle-même éphémère.</p>
+            </div>
+          </div>
+
+          <div class="ap-ctx">
+            <div class="ap-ctx-label">Un conflit fondateur de la pensée politique</div>
+            <p>La guerre du Péloponnèse n'est pas qu'un événement historique : c'est une matrice intellectuelle. Elle pose les questions qui traversent toute la philosophie politique : comment une démocratie décide-t-elle en temps de crise ? Comment la peur et la puissance structurent-elles les relations entre États ? Comment une grande puissance gère-t-elle son déclin ? Ces interrogations nourrissent directement les concours de grandes écoles.</p>
+            <p>En termes de culture générale, la guerre du Péloponnèse offre aussi un contre-modèle à l'âge d'or péricléen : le Parthénon (447–438 av. J.-C.) et les tragédies de Sophocle et Euripide émergent dans la même génération qui voit la cité s'autodétruire. La grandeur et la fragilité des civilisations, leur incapacité à durer, sont inscrites dans cette histoire comme dans peu d'autres.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="ap-footer"><strong>ECG Prépa</strong> — Histoire · Guerre du Péloponnèse · Culture Générale</div>
+
+</body>
+</html>

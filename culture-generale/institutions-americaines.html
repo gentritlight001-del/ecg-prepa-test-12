@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Les Institutions américaines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eaeef5;
+    --surface: #f3f5fa;
+    --surface2: #d9e1ee;
+    --border: #5a76a8;
+    --accent: #1f3f73;
+    --accent2: #b2304a;
+    --accent3: #2f5a90;
+    --text: #0c1626;
+    --text-dim: #1e3354;
+    --text-faint: #6c83a8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    background: rgba(234,238,245,0.95); backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--accent); cursor: pointer; letter-spacing: 0.02em; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-dim); flex-wrap: wrap; }
+  .breadcrumb a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: var(--text-faint); }
+  .breadcrumb .current { color: var(--text); }
+
+  .ap-band {
+    background: linear-gradient(90deg, #1f3f73, #b2304a, #1f3f73);
+    text-align: center; padding: 5px 0;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    text-transform: uppercase; color: #eef2fa; letter-spacing: 0.22em;
+  }
+  .ap-back-bar {
+    background: rgba(234,238,245,0.98); padding: 12px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ap-back-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-dim); font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px; padding: 0;
+    transition: color .2s; text-decoration: none;
+  }
+  .ap-back-btn:hover { color: var(--accent); }
+  .ap-back-btn::before { content: '←'; font-size: 13px; }
+
+  .ap-main { max-width: 1080px; margin: 0 auto; padding: 40px 36px 80px; position: relative; z-index: 1; }
+  .ap-card {
+    background: var(--surface); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+  }
+
+  /* Hero */
+  .ap-hero-placeholder {
+    width: 100%; aspect-ratio: 16/7; position: relative;
+    background: linear-gradient(135deg, #0c1f3f 0%, #1f3f73 40%, #6a1626 70%, #0a0e1a 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .ap-hero-placeholder::before {
+    content: '🦅';
+    font-size: 10rem;
+    filter: grayscale(0.1) drop-shadow(0 4px 40px rgba(0,0,0,0.5));
+    opacity: 0.35;
+    color: #e8eef8;
+  }
+  .ap-hero-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(140,170,210,0.08) 100%);
+  }
+  .ap-hero-img-wrap { width: 100%; overflow: hidden; aspect-ratio: 16/7; position: relative; }
+  .ap-hero-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(140,170,210,0.15) 100%);
+  }
+  .ap-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .ap-header { padding: 32px 40px 24px; border-bottom: 1px solid var(--border); }
+  .ap-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ap-tag {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px;
+    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 3px;
+  }
+  .ap-tag-blue   { background: rgba(31,63,115,0.12);  color: #1f3f73;  border: 1px solid rgba(31,63,115,0.3); }
+  .ap-tag-red    { background: rgba(178,48,74,0.1);   color: #b2304a;  border: 1px solid rgba(178,48,74,0.25); }
+  .ap-tag-navy   { background: rgba(47,90,144,0.1);   color: #2f5a90;  border: 1px solid rgba(47,90,144,0.3); }
+  .ap-tag-slate  { background: rgba(70,90,120,0.1);   color: #46587a;  border: 1px solid rgba(70,90,120,0.25); }
+  .ap-tag-crimson{ background: rgba(150,30,50,0.1);   color: #961e32;  border: 1px solid rgba(150,30,50,0.25); }
+
+  .ap-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-faint); margin-bottom: 12px; letter-spacing: 0.08em; }
+  .ap-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; line-height: 1.25; color: var(--text); margin-bottom: 16px; }
+  .ap-intro {
+    font-family: 'Georgia', serif; font-size: 15px; color: var(--text-dim);
+    line-height: 1.7; font-style: italic;
+    border-left: 3px solid var(--accent); padding-left: 18px;
+  }
+
+  .ap-body { padding: 36px 40px 48px; }
+  .ap-body p { font-family: 'Georgia', serif; font-size: 14.5px; color: #10192c; margin-bottom: 14px; line-height: 1.78; }
+
+  .ap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 30px; }
+  .ap-sub {
+    font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+    margin: 26px 0 10px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(31,63,115,0.2);
+  }
+
+  .ap-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+  .ap-stat {
+    background: linear-gradient(135deg, #d9e1ee, #c4cfe2);
+    color: var(--text); padding: 16px 18px; border-radius: 8px;
+    text-align: center; flex: 1; min-width: 110px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .ap-stat.blue    { background: linear-gradient(135deg, #2f5a90, #1f3f73); border-color: rgba(31,63,115,0.3); color: #fff; }
+  .ap-stat.red     { background: linear-gradient(135deg, #c14a64, #b2304a); border-color: rgba(178,48,74,0.25); color: #fff; }
+  .ap-stat.navy    { background: linear-gradient(135deg, #4a78b8, #2f5a90); border-color: rgba(47,90,144,0.3); color: #fff; }
+  .ap-stat.slate   { background: linear-gradient(135deg, #6a7fa0, #46587a); border-color: rgba(70,90,120,0.25); color: #fff; }
+  .ap-stat-num  { font-size: 22px; font-weight: 700; font-family: 'DM Mono', monospace; display: block; line-height: 1.15; }
+  .ap-stat-desc { font-size: 10px; opacity: .8; font-family: 'DM Mono', monospace; margin-top: 4px; display: block; line-height: 1.4; }
+
+  .ap-quote {
+    background: linear-gradient(135deg, rgba(31,63,115,0.06), rgba(31,63,115,0.02));
+    border-left: 3px solid var(--accent);
+    padding: 18px 22px; margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+    border: 1px solid rgba(31,63,115,0.15);
+  }
+  .ap-quote p    { font-family: 'Georgia', serif; font-size: 14.5px; font-style: italic; color: #10192c; margin: 0 0 8px !important; line-height: 1.65; }
+  .ap-quote cite { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); font-style: normal; letter-spacing: 0.06em; }
+
+  /* Encadré conclusif - dark navy */
+  .ap-ctx {
+    background: linear-gradient(135deg, #1f3f73, #0c1f3f);
+    color: #e8eef8; border-radius: 10px; padding: 22px 24px; margin-top: 24px;
+    border: 1px solid rgba(31,63,115,0.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .ap-ctx-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #a8c0e8; margin-bottom: 10px; font-weight: 700; }
+  .ap-ctx p     { font-family: 'Georgia', serif; font-size: 13.5px; color: rgba(232,238,248,.88); line-height: 1.7; margin: 0; }
+  .ap-ctx p + p { margin-top: 10px; }
+
+  .ap-info {
+    background: rgba(178,48,74,0.07); border: 1px solid rgba(178,48,74,0.2);
+    border-radius: 8px; padding: 16px 20px; margin: 18px 0;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .ap-info-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .ap-info-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #10192c; line-height: 1.65; }
+  .ap-info-text strong { color: var(--text); }
+
+  .ap-tl { margin: 16px 0; border-left: 2px solid rgba(31,63,115,0.3); padding-left: 20px; }
+  .ap-tl-item { margin-bottom: 16px; position: relative; }
+  .ap-tl-item::before {
+    content: ''; position: absolute; left: -26px; top: 5px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px rgba(31,63,115,0.3);
+  }
+  .ap-tl-date { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+  .ap-tl-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #16243e; line-height: 1.6; margin: 0; }
+
+  .ap-footer {
+    background: var(--surface2); color: var(--text-dim);
+    text-align: center; padding: 22px 40px;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    border-top: 1px solid var(--border); letter-spacing: 0.05em;
+  }
+  .ap-footer strong { color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeUp 0.5s ease forwards; }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .ap-cols { grid-template-columns: 1fr; gap: 0; }
+    .ap-back-bar { padding: 10px 20px; }
+    .ap-main { padding: 20px 12px 60px; }
+    .ap-header { padding: 24px 20px; }
+    .ap-body { padding: 24px 20px; }
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="window.location.href='../index.html'">ECG Prépa</div>
+  <div class="breadcrumb">
+    <a href="../index.html">Accueil</a>
+    <span class="sep">/</span>
+    <a href="../culture-generale.html">Culture Générale</a>
+  </div>
+</nav>
+
+<div class="ap-band">Les Institutions américaines : anatomie du pouvoir fédéral</div>
+<div class="ap-back-bar">
+  <a href="../culture-generale.html" class="ap-back-btn">Retour aux fiches</a>
+</div>
+
+<div class="ap-main fade-in">
+  <div class="ap-card">
+
+    <div class="ap-hero-img-wrap">
+      <img class="ap-hero-img" src="images/institutions-americaines.jpg" alt="Institutions américaines" onerror="this.parentElement.outerHTML='<div class=\'ap-hero-placeholder\'></div>'">
+    </div>
+
+    <div class="ap-header">
+      <div class="ap-tags">
+        <span class="ap-tag ap-tag-blue">🏛️ Politique</span>
+        <span class="ap-tag ap-tag-red">⚖️ Droit</span>
+        <span class="ap-tag ap-tag-navy">🌍 Géopolitique</span>
+        <span class="ap-tag ap-tag-slate">📜 Histoire</span>
+        <span class="ap-tag ap-tag-crimson">🗳️ Démocratie</span>
+      </div>
+      <div class="ap-date">ECG Prépa · Politique</div>
+      <h1 class="ap-title">Les Institutions américaines : anatomie du pouvoir fédéral</h1>
+      <p class="ap-intro">Conçues en 1787 par des hommes méfiants à l'égard de tout pouvoir concentré, les institutions des États-Unis reposent sur un principe fondateur : la séparation et l'équilibre des pouvoirs (<em>checks and balances</em>). Président, Congrès et Cour suprême se surveillent et se limitent mutuellement, dans un système fédéral qui partage la souveraineté entre l'État central et cinquante États fédérés. Comprendre cette architecture institutionnelle, ses tensions et ses évolutions est indispensable pour analyser la vie politique américaine et son influence sur le monde.</p>
+    </div>
+
+    <div class="ap-body">
+
+      <div class="ap-stats">
+        <div class="ap-stat blue"><span class="ap-stat-num">1787</span><span class="ap-stat-desc">Convention de Philadelphie<br>Constitution fédérale</span></div>
+        <div class="ap-stat red"><span class="ap-stat-num">3</span><span class="ap-stat-desc">Pouvoirs séparés<br>Exécutif · Législatif · Judiciaire</span></div>
+        <div class="ap-stat navy"><span class="ap-stat-num">27</span><span class="ap-stat-desc">Amendements<br>constitutionnels adoptés</span></div>
+        <div class="ap-stat slate"><span class="ap-stat-num">9</span><span class="ap-stat-desc">Juges à la<br>Cour suprême</span></div>
+      </div>
+
+      <div class="ap-cols">
+
+        <!-- COLONNE GAUCHE -->
+        <div>
+          <div class="ap-sub">Le pouvoir exécutif : la présidence</div>
+          <p>Le président des États-Unis est à la fois chef de l'État, chef du gouvernement et chef des armées. Élu pour quatre ans au suffrage universel indirect via le <strong>collège électoral</strong> (538 grands électeurs répartis entre les États selon leur population), il ne peut exercer plus de deux mandats depuis le XXII<sup>e</sup> amendement (1951), adopté après les quatre mandats de Franklin D. Roosevelt. Le président nomme les membres de son cabinet (les <em>secretaries</em>, équivalents des ministres), les ambassadeurs et les juges fédéraux, sous réserve de confirmation par le Sénat.</p>
+          <p>Contrairement à un régime parlementaire, le président n'est pas responsable devant le Congrès et ne peut pas le dissoudre. Il dispose néanmoins d'un droit de veto sur les lois votées, que le Congrès peut renverser à la majorité des deux tiers dans chaque chambre — un veto rarement surmonté. La procédure d'<strong>impeachment</strong> (destitution), engagée par la Chambre des représentants et jugée par le Sénat, permet en théorie de révoquer un président pour « crimes et délits graves », mais aucun président n'a jamais été condamné par cette voie.</p>
+
+          <div class="ap-quote">
+            <p>« Si les hommes étaient des anges, aucun gouvernement ne serait nécessaire. »</p>
+            <cite>— James Madison, <em>The Federalist Papers</em>, n°51, 1788</cite>
+          </div>
+
+          <div class="ap-sub">Le pouvoir législatif : le Congrès</div>
+          <p>Le Congrès est bicaméral. La <strong>Chambre des représentants</strong> (435 membres, élus pour deux ans) répartit ses sièges proportionnellement à la population de chaque État, tandis que le <strong>Sénat</strong> (100 membres, deux par État, élus pour six ans renouvelables par tiers) garantit une représentation égale des États quelle que soit leur taille — un compromis entre grands et petits États scellé en 1787. Seul le Congrès peut déclarer la guerre, lever l'impôt et voter le budget fédéral.</p>
+          <p>Le Sénat dispose de pouvoirs spécifiques : il ratifie les traités internationaux à la majorité des deux tiers et confirme les nominations présidentielles, notamment celles des juges fédéraux et des membres du cabinet. La règle du <em>filibuster</em> — qui permet en pratique d'exiger 60 voix sur 100 pour adopter la plupart des lois — confère une importance disproportionnée aux minorités sénatoriales et explique de nombreux blocages législatifs.</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">⚖️</div>
+            <div class="ap-info-text"><strong>Checks and balances :</strong> Principe selon lequel chaque pouvoir dispose de moyens pour contrôler et limiter les deux autres. Le président nomme les juges (exécutif → judiciaire), le Sénat confirme ces nominations (législatif → judiciaire), la Cour suprême peut invalider une loi (judiciaire → législatif) ou un acte présidentiel (judiciaire → exécutif), le Congrès peut destituer le président (législatif → exécutif). Théorisé par Montesquieu et appliqué par les <em>Federalist Papers</em>, ce système vise à empêcher toute concentration tyrannique du pouvoir.</div>
+          </div>
+        </div>
+
+        <!-- COLONNE DROITE -->
+        <div>
+          <div class="ap-sub">Le pouvoir judiciaire : la Cour suprême</div>
+          <p>La <strong>Cour suprême</strong> est composée de neuf juges nommés à vie par le président avec confirmation du Sénat. Depuis l'arrêt fondateur <em>Marbury v. Madison</em> (1803), elle exerce le contrôle de constitutionnalité : elle peut déclarer inconstitutionnelle — et donc inapplicable — toute loi fédérale ou fédérée. Ce pouvoir considérable fait d'elle un acteur politique majeur, et chaque nomination d'un nouveau juge constitue un enjeu de pouvoir décisif, car elle peut infléchir la jurisprudence pour des décennies.</p>
+          <p>La Cour a rendu des arrêts qui ont façonné la société américaine : <em>Brown v. Board of Education</em> (1954) met fin à la ségrégation scolaire, <em>Roe v. Wade</em> (1973) consacre un droit constitutionnel à l'avortement avant d'être renversé par <em>Dobbs v. Jackson</em> en 2022, restituant la question aux États. Ces revirements illustrent combien l'équilibre idéologique de la Cour — conservateur ou progressiste — pèse sur des pans entiers du droit américain.</p>
+
+          <div class="ap-sub">Le fédéralisme et les figures fondatrices</div>
+          <p><strong>James Madison (1751–1836)</strong> : « père de la Constitution », principal architecte du système de séparation des pouvoirs et co-auteur des <em>Federalist Papers</em>. <strong>Alexander Hamilton (1755–1804)</strong> : premier secrétaire au Trésor, partisan d'un pouvoir fédéral fort. <strong>Thomas Jefferson (1743–1826)</strong> : rédacteur de la Déclaration d'indépendance, défenseur des droits des États face au pouvoir central. <strong>John Marshall (1755–1835)</strong> : juge en chef qui, par l'arrêt <em>Marbury v. Madison</em>, fonde le pouvoir de contrôle de constitutionnalité de la Cour suprême.</p>
+          <p>Le <strong>fédéralisme</strong> américain répartit les compétences entre l'État fédéral (défense, monnaie, diplomatie, commerce inter-étatique) et les cinquante États fédérés, qui conservent une large autonomie en matière pénale, électorale, éducative ou sanitaire — d'où des législations très variées d'un État à l'autre sur des sujets comme la peine de mort, l'avortement ou le port d'armes. Le X<sup>e</sup> amendement (1791) réserve aux États tout pouvoir non explicitement attribué au gouvernement fédéral par la Constitution.</p>
+
+          <div class="ap-sub">Chronologie</div>
+          <div class="ap-tl">
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1787</div>
+              <p class="ap-tl-text">Convention de Philadelphie : rédaction de la Constitution fédérale, qui instaure la séparation des pouvoirs et le fédéralisme.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1791</div>
+              <p class="ap-tl-text">Adoption du <em>Bill of Rights</em>, les dix premiers amendements garantissant les libertés fondamentales (expression, religion, port d'armes, procès équitable).</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1803</div>
+              <p class="ap-tl-text">Arrêt <em>Marbury v. Madison</em> : la Cour suprême s'octroie le pouvoir de contrôle de constitutionnalité des lois.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1865</div>
+              <p class="ap-tl-text">XIII<sup>e</sup> amendement : abolition de l'esclavage, après la guerre de Sécession (1861–1865).</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1951</div>
+              <p class="ap-tl-text">XXII<sup>e</sup> amendement : limitation du mandat présidentiel à deux termes, en réaction aux quatre mandats de F.D. Roosevelt.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1954</div>
+              <p class="ap-tl-text"><em>Brown v. Board of Education</em> : la Cour suprême déclare la ségrégation scolaire inconstitutionnelle.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">2022</div>
+              <p class="ap-tl-text"><em>Dobbs v. Jackson</em> : la Cour suprême renverse <em>Roe v. Wade</em> et renvoie la question de l'avortement aux États.</p>
+            </div>
+          </div>
+
+          <div class="ap-ctx">
+            <div class="ap-ctx-label">Un système pensé contre la concentration du pouvoir</div>
+            <p>Les institutions américaines incarnent une méfiance fondatrice envers le pouvoir absolu, héritée de l'expérience coloniale britannique. Leur architecture — séparation stricte des pouvoirs, fédéralisme, contrôle de constitutionnalité — vise avant tout à freiner l'action publique plutôt qu'à l'accélérer, ce qui explique la fréquence des blocages institutionnels (<em>gridlock</em>) et des <em>shutdowns</em> budgétaires.</p>
+            <p>Ce système est aujourd'hui questionné : polarisation politique extrême, rôle disproportionné du collège électoral (un président peut être élu sans la majorité du vote populaire, comme en 2000 et 2016), politisation de la Cour suprême, et tensions croissantes entre pouvoir fédéral et États sur des sujets de société. Ces débats sont essentiels pour comprendre la démocratie américaine contemporaine et son rayonnement mondial.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="ap-footer"><strong>ECG Prépa</strong> — Politique · Institutions américaines · Culture Générale</div>
+
+</body>
+</html>

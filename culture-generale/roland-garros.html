@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Roland Garros : le temple de la terre battue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #b8a898;
+    --surface: #c8b8a8;
+    --surface2: #a89888;
+    --border: #8a6a54;
+    --accent: #c84b00;
+    --accent2: #2e6b2e;
+    --accent3: #a03a00;
+    --text: #1e1008;
+    --text-dim: #4a3020;
+    --text-faint: #8a6a54;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    background: rgba(184,168,152,0.95); backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--accent); cursor: pointer; letter-spacing: 0.02em; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-dim); flex-wrap: wrap; }
+  .breadcrumb a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: var(--text-faint); }
+  .breadcrumb .current { color: var(--text); }
+
+  .ap-band {
+    background: linear-gradient(90deg, #c84b00, #e06020, #c84b00);
+    text-align: center; padding: 5px 0;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    text-transform: uppercase; color: #fff5ee; letter-spacing: 0.22em;
+  }
+  .ap-back-bar {
+    background: rgba(184,168,152,0.98); padding: 12px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ap-back-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-dim); font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px; padding: 0;
+    transition: color .2s; text-decoration: none;
+  }
+  .ap-back-btn:hover { color: var(--accent); }
+  .ap-back-btn::before { content: '←'; font-size: 13px; }
+
+  .ap-main { max-width: 1080px; margin: 0 auto; padding: 40px 36px 80px; position: relative; z-index: 1; }
+  .ap-card {
+    background: var(--surface); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+  }
+
+  /* Hero */
+  .ap-hero-placeholder {
+    width: 100%; aspect-ratio: 16/7; position: relative;
+    background: linear-gradient(135deg, #7a2000 0%, #c84b00 40%, #8a3010 70%, #3a1000 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .ap-hero-placeholder::before {
+    content: '🎾';
+    font-size: 8rem;
+    filter: grayscale(0.1) drop-shadow(0 4px 40px rgba(0,0,0,0.5));
+    opacity: 0.45;
+  }
+  .ap-hero-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(158,126,100,0.08) 100%);
+  }
+  .ap-hero-img-wrap { width: 100%; overflow: hidden; aspect-ratio: 16/7; position: relative; }
+  .ap-hero-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(158,126,100,0.15) 100%);
+  }
+  .ap-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .ap-header { padding: 32px 40px 24px; border-bottom: 1px solid var(--border); }
+  .ap-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ap-tag {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px;
+    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 3px;
+  }
+  .ap-tag-clay    { background: rgba(200,75,0,0.12);   color: #c84b00;  border: 1px solid rgba(200,75,0,0.3); }
+  .ap-tag-green   { background: rgba(46,107,46,0.1);   color: #2e6b2e;  border: 1px solid rgba(46,107,46,0.25); }
+  .ap-tag-france  { background: rgba(0,53,148,0.1);    color: #003594;  border: 1px solid rgba(0,53,148,0.25); }
+  .ap-tag-gold    { background: rgba(180,140,30,0.1);  color: #7a5a00;  border: 1px solid rgba(180,140,30,0.3); }
+  .ap-tag-sport   { background: rgba(18,120,60,0.12);  color: #0d7a3a;  border: 1px solid rgba(18,120,60,0.3); }
+
+  .ap-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-faint); margin-bottom: 12px; letter-spacing: 0.08em; }
+  .ap-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; line-height: 1.25; color: var(--text); margin-bottom: 16px; }
+  .ap-intro {
+    font-family: 'Georgia', serif; font-size: 15px; color: var(--text-dim);
+    line-height: 1.7; font-style: italic;
+    border-left: 3px solid var(--accent); padding-left: 18px;
+  }
+
+  .ap-body { padding: 36px 40px 48px; }
+  .ap-body p { font-family: 'Georgia', serif; font-size: 14.5px; color: #2a1408; margin-bottom: 14px; line-height: 1.78; }
+
+  .ap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 30px; }
+  .ap-sub {
+    font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+    margin: 26px 0 10px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(200,75,0,0.2);
+  }
+
+  .ap-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+  .ap-stat {
+    background: linear-gradient(135deg, #d8c8b8, #c8b8a8);
+    color: var(--text); padding: 16px 18px; border-radius: 8px;
+    text-align: center; flex: 1; min-width: 110px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .ap-stat.clay   { background: linear-gradient(135deg, #d09070, #c07858); border-color: rgba(200,75,0,0.3); }
+  .ap-stat.green  { background: linear-gradient(135deg, #90b890, #78a078); border-color: rgba(46,107,46,0.25); }
+  .ap-stat.gold   { background: linear-gradient(135deg, #c8b060, #b89840); border-color: rgba(180,140,30,0.3); }
+  .ap-stat.france { background: linear-gradient(135deg, #8090c0, #6878a8); border-color: rgba(0,53,148,0.25); }
+  .ap-stat-num  { font-size: 22px; font-weight: 700; font-family: 'DM Mono', monospace; display: block; line-height: 1.15; color: var(--text); }
+  .ap-stat-desc { font-size: 10px; opacity: .7; font-family: 'DM Mono', monospace; margin-top: 4px; display: block; line-height: 1.4; }
+
+  .ap-quote {
+    background: linear-gradient(135deg, rgba(200,75,0,0.06), rgba(200,75,0,0.02));
+    border-left: 3px solid var(--accent);
+    padding: 18px 22px; margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+    border: 1px solid rgba(200,75,0,0.15);
+  }
+  .ap-quote p    { font-family: 'Georgia', serif; font-size: 14.5px; font-style: italic; color: #2a1408; margin: 0 0 8px !important; line-height: 1.65; }
+  .ap-quote cite { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); font-style: normal; letter-spacing: 0.06em; }
+
+  .ap-ctx {
+    background: linear-gradient(135deg, #c84b00, #7a2000);
+    color: #fff5ee; border-radius: 10px; padding: 22px 24px; margin-top: 24px;
+    border: 1px solid rgba(200,75,0,0.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .ap-ctx-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #ffd4a0; margin-bottom: 10px; font-weight: 700; }
+  .ap-ctx p     { font-family: 'Georgia', serif; font-size: 13.5px; color: rgba(255,245,238,.88); line-height: 1.7; margin: 0; }
+  .ap-ctx p + p { margin-top: 10px; }
+
+  .ap-info {
+    background: rgba(46,107,46,0.07); border: 1px solid rgba(46,107,46,0.2);
+    border-radius: 8px; padding: 16px 20px; margin: 18px 0;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .ap-info-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .ap-info-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #2a1408; line-height: 1.65; }
+  .ap-info-text strong { color: var(--text); }
+
+  .ap-tl { margin: 16px 0; border-left: 2px solid rgba(200,75,0,0.3); padding-left: 20px; }
+  .ap-tl-item { margin-bottom: 16px; position: relative; }
+  .ap-tl-item::before {
+    content: ''; position: absolute; left: -26px; top: 5px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px rgba(200,75,0,0.3);
+  }
+  .ap-tl-date { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+  .ap-tl-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #3a1808; line-height: 1.6; margin: 0; }
+
+  .ap-footer {
+    background: var(--surface2); color: var(--text-dim);
+    text-align: center; padding: 22px 40px;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    border-top: 1px solid var(--border); letter-spacing: 0.05em;
+  }
+  .ap-footer strong { color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeUp 0.5s ease forwards; }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .ap-cols { grid-template-columns: 1fr; gap: 0; }
+    .ap-back-bar { padding: 10px 20px; }
+    .ap-main { padding: 20px 12px 60px; }
+    .ap-header { padding: 24px 20px; }
+    .ap-body { padding: 24px 20px; }
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="window.location.href='../index.html'">ECG Prépa</div>
+  <div class="breadcrumb">
+    <a href="../index.html">Accueil</a>
+    <span class="sep">/</span>
+    <a href="../culture-generale.html">Culture Générale</a>
+  </div>
+</nav>
+
+<div class="ap-band">Roland Garros : le temple de la terre battue</div>
+<div class="ap-back-bar">
+  <a href="../culture-generale.html" class="ap-back-btn">Retour aux fiches</a>
+</div>
+
+<div class="ap-main fade-in">
+  <div class="ap-card">
+
+    <div class="ap-hero-img-wrap">
+      <img class="ap-hero-img" src="images/roland-garros.jpg" alt="Roland Garros" onerror="this.parentElement.outerHTML='<div class=\'ap-hero-placeholder\'></div>'">
+    </div>
+
+    <div class="ap-header">
+      <div class="ap-tags">
+        <span class="ap-tag ap-tag-sport">🎾 Sport</span>
+        <span class="ap-tag ap-tag-clay">🟫 Terre battue</span>
+        <span class="ap-tag ap-tag-france">🇫🇷 France</span>
+        <span class="ap-tag ap-tag-green">🏆 Grand Chelem</span>
+        <span class="ap-tag ap-tag-gold">✈️ Aviateur héroïque</span>
+      </div>
+      <div class="ap-date">ECG Prépa · Culture Générale &amp; Sport</div>
+      <h1 class="ap-title">Roland Garros : le temple de la terre battue</h1>
+      <p class="ap-intro">Du pionnier de l'aviation qui traversa la Méditerranée en solitaire en 1913 au stade parisien qui accueille chaque printemps l'un des quatre tournois du Grand Chelem, le nom « Roland Garros » incarne deux siècles de gloire française. Terrain d'argile rouge, atmosphère unique et exploits légendaires : retour sur un héritage sportif et culturel hors norme.</p>
+    </div>
+
+    <div class="ap-body">
+
+      <div class="ap-stats">
+        <div class="ap-stat clay"><span class="ap-stat-num">1928</span><span class="ap-stat-desc">Inauguration<br>du stade Roland Garros</span></div>
+        <div class="ap-stat green"><span class="ap-stat-num">3</span><span class="ap-stat-desc">Semaines de<br>compétition chaque année</span></div>
+        <div class="ap-stat gold"><span class="ap-stat-num">14</span><span class="ap-stat-desc">Titres de Nadal,<br>record absolu du tournoi</span></div>
+        <div class="ap-stat france"><span class="ap-stat-num">1913</span><span class="ap-stat-desc">Traversée de la<br>Méditerranée en avion</span></div>
+      </div>
+
+      <div class="ap-cols">
+
+        <!-- COLONNE GAUCHE -->
+        <div>
+          <div class="ap-sub">Roland Garros, l'homme derrière le mythe</div>
+          <p>Né en 1888 à Saint-Denis de La Réunion, Roland Garros est avant tout un aviateur d'exception. Fasciné par les débuts de l'aviation, il s'illustre dès 1911 en battant plusieurs records d'altitude. Le 23 septembre 1913, il réalise l'exploit qui le rend célèbre : il traverse la Méditerranée en solitaire, de Fréjus à Bizerte, parcourant 730 kilomètres en 7h53 sans escale — une première mondiale qui fait de lui un héros national.</p>
+          <p>Lors de la Première Guerre mondiale, Garros met ses talents de pilote au service de la France. Il invente un dispositif révolutionnaire — des déflecteurs métalliques fixés sur l'hélice permettant de tirer à travers elle — et abat plusieurs avions ennemis, devenant l'un des premiers « as » de l'aviation militaire. Capturé par les Allemands en 1915 après un atterrissage forcé, il s'évade en 1918, rejoint les combats… et est abattu le 5 octobre 1918, à peine cinq semaines avant l'Armistice, à 29 ans.</p>
+
+          <div class="ap-quote">
+            <p>« L'aviateur doit être un acrobate qui ne se trompe jamais. »</p>
+            <cite>— Roland Garros, carnets de vol, circa 1912</cite>
+          </div>
+
+          <div class="ap-sub">La naissance du stade : une dette d'honneur</div>
+          <p>En 1927, l'équipe de France de tennis remporte la Coupe Davis aux États-Unis — les « Mousquetaires » Cochet, Lacoste, Borotra et Brugnon triomphent. Pour défendre le trophée en 1928, la France doit construire en urgence un stade homologué. Le gouvernement cède un terrain à la Fédération Française de Tennis, à la condition de lui donner le nom d'un héros de guerre.</p>
+          <p>C'est ainsi que le stade inauguré le 20 mai 1928 porte le nom de Roland Garros — en hommage à l'aviateur mort au combat, qui était par ailleurs ami de l'un des Mousquetaires, Jean Borotra. Le tournoi, longtemps appelé « Internationaux de France », prendra progressivement le nom populaire de « Roland Garros ».</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">💡</div>
+            <div class="ap-info-text"><strong>Les Mousquetaires :</strong> Cochet, Lacoste, Borotra et Brugnon dominent le tennis mondial de 1927 à 1932, remportant six Coupes Davis consécutives. René Lacoste, surnommé « le Crocodile », deviendra également célèbre comme fondateur de la marque textile qui porte son nom.</div>
+          </div>
+
+          <div class="ap-sub">La terre battue : une surface à part</div>
+          <p>Roland Garros est le seul Grand Chelem disputé sur terre battue — une argile ocre-rouge dont la composition exacte (brique pilée mélangée à du calcaire et du sable) est jalousement conservée. Cette surface ralentit la balle, amplifie les effets, favorise les échanges longs et les spécialistes de fond de court. Elle est physiquement la plus exigeante des quatre surfaces du Grand Chelem.</p>
+          <p>Contrairement au gazon de Wimbledon ou au dur de l'US Open, la terre battue annule partiellement la puissance du service et favorise les joueurs capables d'imprimer de violents lifts. Elle génère une culture tactique et physique propre, faisant de « Roland » un tournoi à part dans le calendrier — celui où les favoris des autres Grands Chelems peuvent se retrouver en grande difficulté.</p>
+        </div>
+
+        <!-- COLONNE DROITE -->
+        <div>
+          <div class="ap-sub">Rafael Nadal : le roi de la terre battue</div>
+          <p>Aucun nom n'est plus associé à Roland Garros que celui de Rafael Nadal. L'Espagnol remporte le tournoi pour la première fois en 2005, à 19 ans, et ne s'arrête plus : 14 titres en 22 participations, avec une seule défaite en quart de finale (2009, face à Söderling) entre 2005 et 2022. Son taux de victoire sur la terre battue parisienne dépasse 97 %, un record sportif sans équivalent dans l'histoire du tennis.</p>
+          <p>Nadal incarne une forme de perfection sur cette surface : jeu de jambes irréprochable, revers à deux mains en bout de course, lift dévastateur du côté coup droit. Son style de jeu semble conçu pour Roland Garros. Sa rivalité avec Federer — le Suisse lui étant nettement inférieur sur terre battue — a structuré une décennie entière de tennis masculin et reste l'une des plus grandes de l'histoire du sport.</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">⚠️</div>
+            <div class="ap-info-text"><strong>La « décima », la « undécima »… :</strong> Chaque nouveau titre de Nadal a été célébré dans la presse mondiale avec son numéro en espagnol. La « décima » (10e titre, 2022) avait une résonance particulière, remportée contre Casper Ruud après des mois de doutes sur sa capacité physique à continuer.</div>
+          </div>
+
+          <div class="ap-sub">Le palmarès féminin : diversité et records</div>
+          <p>Chez les femmes, le palmarès est plus ouvert. Chris Evert et Steffi Graf dominent les années 1980 avec respectivement sept et six titres. Serena Williams remporte le tournoi trois fois (2002, 2013, 2015), confirmant sa capacité à s'adapter à toutes les surfaces. Plus récemment, Iga Świątek s'impose comme la nouvelle reine parisienne avec quatre titres entre 2020 et 2024, confirmant la logique de domination prolongée que la terre battue semble favoriser.</p>
+          <p>La dimension culturelle du tournoi féminin est également forte : les tribunes parisiennes ont accueilli les exploits de Monica Seles, Arantxa Sánchez Vicario ou Justine Henin — cette dernière remportant quatre fois le titre entre 2003 et 2007 avec un revers à une main d'une élégance rare sur terre battue.</p>
+
+          <div class="ap-sub">Chronologie</div>
+          <div class="ap-tl">
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1913</div>
+              <p class="ap-tl-text">Roland Garros traverse la Méditerranée en solitaire, devenant un héros national français à 25 ans.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1918</div>
+              <p class="ap-tl-text">Mort au combat de Roland Garros, cinq semaines avant l'Armistice. Il avait 29 ans.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1928</div>
+              <p class="ap-tl-text">Inauguration du stade Roland Garros à Paris (16e arr.), construit en urgence pour accueillir la défense de la Coupe Davis par les Mousquetaires.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1968</div>
+              <p class="ap-tl-text">Début de l'ère Open : les professionnels sont admis dans les tournois du Grand Chelem. Roland Garros prend alors toute sa dimension internationale.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">2005–2022</div>
+              <p class="ap-tl-text">Ère Nadal : 14 titres en 18 ans, une domination sans précédent dans l'histoire d'un Grand Chelem. Le court Philippe-Chatrier lui est dédié de son vivant.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">2021</div>
+              <p class="ap-tl-text">Agrandissement du stade avec le court Simonne-Mathieu (2019) et le toit rétractable du court Philippe-Chatrier, modernisant l'enceinte sans trahir son âme.</p>
+            </div>
+          </div>
+
+          <div class="ap-ctx">
+            <div class="ap-ctx-label">Roland Garros, bien plus qu'un tournoi</div>
+            <p>Avec plus de 600 000 spectateurs par édition, Roland Garros est l'un des événements sportifs les plus suivis au monde et le seul Grand Chelem européen sur terre battue. Le tournoi génère un impact économique considérable pour Paris et reste un symbole de prestige pour la FFT.</p>
+            <p>Au-delà du sport, Roland Garros incarne un rapport particulier au tennis : celui d'une surface qui résiste à la puissance brute, valorise l'intelligence tactique et l'endurance, et produit des matchs d'une intensité dramatique unique. C'est aussi le seul Grand Chelem dont le nom rend hommage à un héros non-sportif — un aviateur mort pour la France, dont la bravoure continue d'inspirer.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="ap-footer"><strong>ECG Prépa</strong> — Sport · Roland Garros · Culture Générale</div>
+
+</body>
+</html>

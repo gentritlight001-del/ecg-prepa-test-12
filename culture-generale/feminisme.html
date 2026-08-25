@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Le Féminisme : histoire d'une émancipation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ede8f0;
+    --surface: #f2eef5;
+    --surface2: #d8cfe0;
+    --border: #8a5aa0;
+    --accent: #6a2a8a;
+    --accent2: #a03a7a;
+    --accent3: #7a2aaa;
+    --text: #120810;
+    --text-dim: #2e1838;
+    --text-faint: #7a5a88;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    background: rgba(237,232,240,0.95); backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--accent); cursor: pointer; letter-spacing: 0.02em; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-dim); flex-wrap: wrap; }
+  .breadcrumb a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: var(--text-faint); }
+  .breadcrumb .current { color: var(--text); }
+
+  .ap-band {
+    background: linear-gradient(90deg, #6a2a8a, #a03a7a, #6a2a8a);
+    text-align: center; padding: 5px 0;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    text-transform: uppercase; color: #f0d8f4; letter-spacing: 0.22em;
+  }
+  .ap-back-bar {
+    background: rgba(237,232,240,0.98); padding: 12px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ap-back-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-dim); font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px; padding: 0;
+    transition: color .2s; text-decoration: none;
+  }
+  .ap-back-btn:hover { color: var(--accent); }
+  .ap-back-btn::before { content: '←'; font-size: 13px; }
+
+  .ap-main { max-width: 1080px; margin: 0 auto; padding: 40px 36px 80px; position: relative; z-index: 1; }
+  .ap-card {
+    background: var(--surface); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+  }
+
+  /* Hero */
+  .ap-hero-placeholder {
+    width: 100%; aspect-ratio: 16/7; position: relative;
+    background: linear-gradient(135deg, #1a0828 0%, #6a2a8a 40%, #38104a 70%, #0a0410 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .ap-hero-placeholder::before {
+    content: '♀';
+    font-size: 10rem;
+    filter: grayscale(0.1) drop-shadow(0 4px 40px rgba(0,0,0,0.5));
+    opacity: 0.35;
+    color: #e0b0f0;
+  }
+  .ap-hero-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(180,140,200,0.08) 100%);
+  }
+  .ap-hero-img-wrap { width: 100%; overflow: hidden; aspect-ratio: 16/7; position: relative; }
+  .ap-hero-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(180,140,200,0.15) 100%);
+  }
+  .ap-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .ap-header { padding: 32px 40px 24px; border-bottom: 1px solid var(--border); }
+  .ap-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ap-tag {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px;
+    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 3px;
+  }
+  .ap-tag-purple  { background: rgba(106,42,138,0.12);  color: #6a2a8a;  border: 1px solid rgba(106,42,138,0.3); }
+  .ap-tag-rose    { background: rgba(160,58,122,0.1);   color: #a03a7a;  border: 1px solid rgba(160,58,122,0.25); }
+  .ap-tag-violet  { background: rgba(122,42,170,0.1);   color: #7a2aaa;  border: 1px solid rgba(122,42,170,0.3); }
+  .ap-tag-mauve   { background: rgba(100,60,120,0.1);   color: #64407a;  border: 1px solid rgba(100,60,120,0.25); }
+  .ap-tag-fuchsia { background: rgba(160,0,120,0.1);    color: #a00078;  border: 1px solid rgba(160,0,120,0.25); }
+
+  .ap-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-faint); margin-bottom: 12px; letter-spacing: 0.08em; }
+  .ap-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; line-height: 1.25; color: var(--text); margin-bottom: 16px; }
+  .ap-intro {
+    font-family: 'Georgia', serif; font-size: 15px; color: var(--text-dim);
+    line-height: 1.7; font-style: italic;
+    border-left: 3px solid var(--accent); padding-left: 18px;
+  }
+
+  .ap-body { padding: 36px 40px 48px; }
+  .ap-body p { font-family: 'Georgia', serif; font-size: 14.5px; color: #1a0820; margin-bottom: 14px; line-height: 1.78; }
+
+  .ap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 30px; }
+  .ap-sub {
+    font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+    margin: 26px 0 10px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(106,42,138,0.2);
+  }
+
+  .ap-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+  .ap-stat {
+    background: linear-gradient(135deg, #d8cfe0, #c8bfd0);
+    color: var(--text); padding: 16px 18px; border-radius: 8px;
+    text-align: center; flex: 1; min-width: 110px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .ap-stat.purple  { background: linear-gradient(135deg, #8a4aaa, #6a2a8a); border-color: rgba(106,42,138,0.3); color: #fff; }
+  .ap-stat.rose    { background: linear-gradient(135deg, #c05a9a, #a03a7a); border-color: rgba(160,58,122,0.25); color: #fff; }
+  .ap-stat.violet  { background: linear-gradient(135deg, #9a4aca, #7a2aaa); border-color: rgba(122,42,170,0.3); color: #fff; }
+  .ap-stat.mauve   { background: linear-gradient(135deg, #907898, #706078); border-color: rgba(100,60,120,0.25); color: #fff; }
+  .ap-stat-num  { font-size: 22px; font-weight: 700; font-family: 'DM Mono', monospace; display: block; line-height: 1.15; }
+  .ap-stat-desc { font-size: 10px; opacity: .8; font-family: 'DM Mono', monospace; margin-top: 4px; display: block; line-height: 1.4; }
+
+  .ap-quote {
+    background: linear-gradient(135deg, rgba(106,42,138,0.06), rgba(106,42,138,0.02));
+    border-left: 3px solid var(--accent);
+    padding: 18px 22px; margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+    border: 1px solid rgba(106,42,138,0.15);
+  }
+  .ap-quote p    { font-family: 'Georgia', serif; font-size: 14.5px; font-style: italic; color: #1a0820; margin: 0 0 8px !important; line-height: 1.65; }
+  .ap-quote cite { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); font-style: normal; letter-spacing: 0.06em; }
+
+  /* Encadré conclusif - dark purple */
+  .ap-ctx {
+    background: linear-gradient(135deg, #6a2a8a, #2e0848);
+    color: #f0d8f4; border-radius: 10px; padding: 22px 24px; margin-top: 24px;
+    border: 1px solid rgba(106,42,138,0.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .ap-ctx-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #d0a0e8; margin-bottom: 10px; font-weight: 700; }
+  .ap-ctx p     { font-family: 'Georgia', serif; font-size: 13.5px; color: rgba(240,216,244,.88); line-height: 1.7; margin: 0; }
+  .ap-ctx p + p { margin-top: 10px; }
+
+  .ap-info {
+    background: rgba(160,58,122,0.07); border: 1px solid rgba(160,58,122,0.2);
+    border-radius: 8px; padding: 16px 20px; margin: 18px 0;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .ap-info-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .ap-info-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #1a0820; line-height: 1.65; }
+  .ap-info-text strong { color: var(--text); }
+
+  .ap-tl { margin: 16px 0; border-left: 2px solid rgba(106,42,138,0.3); padding-left: 20px; }
+  .ap-tl-item { margin-bottom: 16px; position: relative; }
+  .ap-tl-item::before {
+    content: ''; position: absolute; left: -26px; top: 5px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px rgba(106,42,138,0.3);
+  }
+  .ap-tl-date { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+  .ap-tl-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #2a0830; line-height: 1.6; margin: 0; }
+
+  .ap-footer {
+    background: var(--surface2); color: var(--text-dim);
+    text-align: center; padding: 22px 40px;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    border-top: 1px solid var(--border); letter-spacing: 0.05em;
+  }
+  .ap-footer strong { color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeUp 0.5s ease forwards; }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .ap-cols { grid-template-columns: 1fr; gap: 0; }
+    .ap-back-bar { padding: 10px 20px; }
+    .ap-main { padding: 20px 12px 60px; }
+    .ap-header { padding: 24px 20px; }
+    .ap-body { padding: 24px 20px; }
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="window.location.href='../index.html'">ECG Prépa</div>
+  <div class="breadcrumb">
+    <a href="../index.html">Accueil</a>
+    <span class="sep">/</span>
+    <a href="../culture-generale.html">Culture Générale</a>
+  </div>
+</nav>
+
+<div class="ap-band">Le Féminisme : histoire d'une émancipation</div>
+<div class="ap-back-bar">
+  <a href="../culture-generale.html" class="ap-back-btn">Retour aux fiches</a>
+</div>
+
+<div class="ap-main fade-in">
+  <div class="ap-card">
+
+    <div class="ap-hero-img-wrap">
+      <img class="ap-hero-img" src="images/feminisme.jpg" alt="Féminisme" onerror="this.parentElement.outerHTML='<div class=\'ap-hero-placeholder\'></div>'">
+    </div>
+
+    <div class="ap-header">
+      <div class="ap-tags">
+        <span class="ap-tag ap-tag-purple">♀ Société</span>
+        <span class="ap-tag ap-tag-rose">⚖️ Politique</span>
+        <span class="ap-tag ap-tag-violet">📚 Philosophie</span>
+        <span class="ap-tag ap-tag-mauve">🏛️ Histoire</span>
+        <span class="ap-tag ap-tag-fuchsia">✊ Droits</span>
+      </div>
+      <div class="ap-date">ECG Prépa · Société</div>
+      <h1 class="ap-title">Le Féminisme : histoire d'une émancipation</h1>
+      <p class="ap-intro">Du droit de vote aux études de genre, le féminisme est l'un des mouvements politiques et intellectuels les plus transformateurs de la modernité. En deux siècles, il a profondément reconfiguré les rapports sociaux de sexe, les institutions juridiques et les catégories philosophiques. Loin d'être un bloc homogène, il se décline en vagues successives et en courants parfois contradictoires — suffragisme, féminisme radical, écoféminisme, intersectionnalité — dont la compréhension est indispensable pour analyser les enjeux contemporains de genre, d'égalité et de démocratie.</p>
+    </div>
+
+    <div class="ap-body">
+
+      <div class="ap-stats">
+        <div class="ap-stat purple"><span class="ap-stat-num">1791</span><span class="ap-stat-desc">Déclaration des droits<br>de la femme — Gouges</span></div>
+        <div class="ap-stat rose"><span class="ap-stat-num">1949</span><span class="ap-stat-desc"><em>Le Deuxième Sexe</em><br>Simone de Beauvoir</span></div>
+        <div class="ap-stat violet"><span class="ap-stat-num">1970</span><span class="ap-stat-desc">Naissance du mouvement<br>de libération des femmes</span></div>
+        <div class="ap-stat mauve"><span class="ap-stat-num">4</span><span class="ap-stat-desc">Vagues féministes<br>identifiées</span></div>
+      </div>
+
+      <div class="ap-cols">
+
+        <!-- COLONNE GAUCHE -->
+        <div>
+          <div class="ap-sub">Première vague : les droits civiques et politiques (XVIII<sup>e</sup>–début XX<sup>e</sup>)</div>
+          <p>La première vague féministe émerge dans le sillage des révolutions démocratiques. En 1791, Olympe de Gouges rédige la <em>Déclaration des droits de la femme et de la citoyenne</em>, répondant point par point à la Déclaration de 1789 qui exclut les femmes de la citoyenneté. En 1792, Mary Wollstonecraft publie <em>A Vindication of the Rights of Woman</em>, premier traité philosophique systématique réclamant l'égale éducation des sexes. Ces textes fondateurs posent la revendication centrale : l'accès au droit commun — vote, propriété, instruction, travail.</p>
+          <p>Le mouvement suffragiste prend son essor au XIX<sup>e</sup> siècle. En 1848, la Convention de Seneca Falls aux États-Unis adopte une <em>Déclaration des sentiments</em> calquée sur la Déclaration d'indépendance. En Grande-Bretagne, les suffragettes menées par Emmeline Pankhurst multiplient les actions directes. La Nouvelle-Zélande accorde le droit de vote aux femmes en 1893, première dans le monde. La France suivra en 1944, la Suisse en 1971.</p>
+
+          <div class="ap-quote">
+            <p>« On ne naît pas femme, on le devient. »</p>
+            <cite>— Simone de Beauvoir, <em>Le Deuxième Sexe</em>, 1949</cite>
+          </div>
+
+          <div class="ap-sub">Deuxième vague : libération des corps et des mœurs (années 1960–1980)</div>
+          <p>La deuxième vague, portée par les mouvements de contre-culture des années 1960, déplace le regard du droit formel vers les rapports de pouvoir concrets. En France, le Mouvement de libération des femmes (MLF) naît symboliquement en 1970. Aux États-Unis, Betty Friedan (<em>La Femme mystifiée</em>, 1963) dénonce le malaise des femmes confinées à la sphère domestique. Kate Millett (<em>La Politique du mâle</em>, 1970) forge le concept de patriarcat comme système politique. Les luttes portent sur la contraception, l'IVG, la violence conjugale et la parité dans l'éducation.</p>
+          <p>C'est aussi l'époque de la grande synthèse philosophique de Simone de Beauvoir : le genre n'est pas une nature mais une construction sociale et historique — « on ne naît pas femme, on le devient ». Cette formule fonde l'articulation entre biologie et culture qui traversera toute la pensée féministe ultérieure.</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">📖</div>
+            <div class="ap-info-text"><strong>Le patriarcat :</strong> Terme forgé par l'anthropologie et théorisé politiquement par Kate Millett, il désigne un système d'organisation sociale où les hommes détiennent structurellement le pouvoir sur les femmes. Il ne renvoie pas à la domination de tel ou tel individu, mais à des structures institutionnelles (droit, famille, travail, langage) qui reproduisent une hiérarchie de genre. Sa critique fonde le féminisme radical, distinctement du féminisme libéral qui se concentre sur l'égalité des droits formels.</div>
+          </div>
+
+          <div class="ap-sub">Troisième vague et intersectionnalité (années 1990–2010)</div>
+          <p>La troisième vague, portée par des autrices comme Rebecca Walker, remet en cause l'universalisme implicite de la deuxième vague : quel « nous » les féministes représentent-elles ? Kimberle Crenshaw forge en 1989 le concept d'<strong>intersectionnalité</strong> : race, classe, genre et sexualité s'articulent dans des systèmes d'oppression qu'il est impossible d'analyser séparément. Les femmes noires, les femmes pauvres, les femmes LGBTQ+ ne vivent pas le sexisme de la même manière qu'une femme blanche, bourgeoise, hétérosexuelle.</p>
+          <p>Judith Butler, dans <em>Trouble dans le genre</em> (1990), radicalise la critique beauvoirienne : non seulement la féminité est construite, mais le sexe lui-même est une catégorie performative produite par des actes répétés. Cette thèse ouvre le débat entre féminisme essentialiste (il existe une nature féminine à valoriser) et constructiviste (le genre est entièrement une production sociale et discursive).</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">✊</div>
+            <div class="ap-info-text"><strong>L'intersectionnalité :</strong> Concept juridique et sociologique développé par Kimberlé Crenshaw (1989) pour analyser comment plusieurs catégories de discrimination (genre, race, classe, sexualité, handicap) s'entrecroisent et se renforcent mutuellement. Il s'oppose aux approches additives (« cumul de discriminations ») pour insister sur la spécificité des positions sociales à l'intersection de plusieurs systèmes de domination. Incontournable dans les débats contemporains sur les politiques d'égalité.</div>
+          </div>
+        </div>
+
+        <!-- COLONNE DROITE -->
+        <div>
+          <div class="ap-sub">Les grandes figures et textes fondateurs</div>
+          <p><strong>Olympe de Gouges (1748–1793)</strong> : autrice et militante française, guillotinée sous la Terreur. Sa <em>Déclaration</em> de 1791 est le premier texte juridique féministe de l'histoire moderne. <strong>Mary Wollstonecraft (1759–1797)</strong> : philosophe britannique, sa <em>Vindication</em> pose les bases du féminisme libéral. <strong>Simone de Beauvoir (1908–1986)</strong> : philosophe existentialiste, autrice du <em>Deuxième Sexe</em>, pierre angulaire de toute la pensée féministe du XX<sup>e</sup> siècle. <strong>Judith Butler (née en 1956)</strong> : philosophe américaine, figure du féminisme queer, théoricienne de la performativité du genre.</p>
+
+          <div class="ap-quote">
+            <p>« Le féminisme est la conviction radicale que les femmes sont des êtres humains. »</p>
+            <cite>— Cheris Kramarae & Paula Treichler</cite>
+          </div>
+
+          <div class="ap-sub">Courants et débats internes</div>
+          <p>Le féminisme n'est pas monolithique. Le <strong>féminisme libéral</strong> (John Stuart Mill, Betty Friedan) réclame l'égalité des droits dans le cadre des institutions existantes. Le <strong>féminisme radical</strong> (Millett, Dworkin) diagnostique un patriarcat structurel qui requiert une transformation profonde des rapports sociaux. Le <strong>féminisme socialiste</strong> (Kollontaï, Delphy) articule oppression de genre et exploitation de classe. L'<strong>écoféminisme</strong> (Shiva, Mies) relie la domination des femmes et celle de la nature.</p>
+          <p>Depuis les années 2010, deux lignes de fracture structurent le débat : d'une part, la question trans — faut-il inclure les femmes trans dans la catégorie « femmes » ? — oppose le féminisme dit « gender-critical » aux courants queer et intersectionnel. D'autre part, la tension entre universalisme (des droits identiques pour toutes) et différentialisme (des droits qui prennent en compte les différences spécifiques) reste vive.</p>
+
+          <div class="ap-sub">Chronologie</div>
+          <div class="ap-tl">
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1791</div>
+              <p class="ap-tl-text">Olympe de Gouges rédige la <em>Déclaration des droits de la femme et de la citoyenne</em>. Elle sera guillotinée deux ans plus tard.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1848</div>
+              <p class="ap-tl-text">Convention de Seneca Falls (États-Unis) : première grande convention pour les droits des femmes, elle réclame notamment le droit de vote.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1949</div>
+              <p class="ap-tl-text">Publication du <em>Deuxième Sexe</em> de Simone de Beauvoir. Texte fondateur de la deuxième vague, il analyse la construction sociale de la féminité.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1970</div>
+              <p class="ap-tl-text">Naissance du Mouvement de libération des femmes (MLF) en France. Aux États-Unis, Kate Millett publie <em>La Politique du mâle</em>. Essor mondial de la deuxième vague.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1975</div>
+              <p class="ap-tl-text">Loi Veil sur l'interruption volontaire de grossesse en France. Victoire symbolique majeure de la deuxième vague.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1989</div>
+              <p class="ap-tl-text">Kimberlé Crenshaw publie son article fondateur sur l'intersectionnalité, posant les bases de la troisième vague.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1990</div>
+              <p class="ap-tl-text">Judith Butler publie <em>Trouble dans le genre</em> (<em>Gender Trouble</em>), ouvrant la voie au féminisme queer et aux théories de la performativité.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">2017</div>
+              <p class="ap-tl-text">Mouvement #MeToo — né aux États-Unis après les révélations sur Harvey Weinstein, il donne naissance à une quatrième vague numérique et mondiale, avec en France l'équivalent #BalanceTonPorc.</p>
+            </div>
+          </div>
+
+          <div class="ap-ctx">
+            <div class="ap-ctx-label">Un prisme incontournable pour penser l'égalité et le pouvoir</div>
+            <p>Le féminisme est central pour tous les sujets touchant à la justice sociale, aux politiques d'égalité et à la démocratie. Il structure le débat entre féminisme libéral (réforme par le droit, parité, quotas) et féminisme radical (transformation des structures patriarcales elles-mêmes). Il irrigue les théories de la reconnaissance (Honneth, Fraser), les politiques de care (Gilligan, Tronto) et les études post-coloniales (hooks, Spivak). La tension entre universalisme républicain — une citoyenneté abstraite, aveugle au genre — et différentialisme — des politiques qui reconnaissent les inégalités réelles — reste au cœur des débats contemporains sur la parité, l'IVG ou les violences conjugales.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="ap-footer"><strong>ECG Prépa</strong> — Société · Féminisme · Culture Générale</div>
+
+</body>
+</html>

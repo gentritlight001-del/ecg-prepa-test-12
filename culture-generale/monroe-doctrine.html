@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — La doctrine Monroe : aux origines de l'hégémonie américaine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #b8b2a4;
+    --surface: #c8c2b5;
+    --surface2: #b0aaa0;
+    --border: #9a948a;
+    --accent: #1a3a6b;
+    --accent2: #b8342a;
+    --text: #1a1814;
+    --text-dim: #5a5550;
+    --text-faint: #948e85;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    background: rgba(184,178,164,0.95); backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--accent); cursor: pointer; letter-spacing: 0.02em; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-dim); flex-wrap: wrap; }
+  .breadcrumb a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: var(--text-faint); }
+  .breadcrumb .current { color: var(--text); }
+
+  .ap-band {
+    background: linear-gradient(90deg, #1a3a6b, #2a5298, #1a3a6b);
+    text-align: center; padding: 5px 0;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    text-transform: uppercase; color: #fff; letter-spacing: 0.22em;
+  }
+  .ap-back-bar {
+    background: rgba(184,178,164,0.98); padding: 12px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ap-back-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-dim); font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px; padding: 0;
+    transition: color .2s; text-decoration: none;
+  }
+  .ap-back-btn:hover { color: var(--accent); }
+  .ap-back-btn::before { content: '←'; font-size: 13px; }
+
+  .ap-main { max-width: 1080px; margin: 0 auto; padding: 40px 36px 80px; position: relative; z-index: 1; }
+  .ap-card {
+    background: var(--surface); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+
+  /* Hero */
+  .ap-hero-placeholder {
+    width: 100%; aspect-ratio: 16/7; position: relative;
+    background: linear-gradient(135deg, #0d1f3c 0%, #1a3a6b 40%, #0d2440 70%, #0a1830 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .ap-hero-placeholder::before {
+    content: '🦅';
+    font-size: 8rem;
+    filter: grayscale(0.2) drop-shadow(0 4px 40px rgba(0,0,0,0.5));
+    opacity: 0.45;
+  }
+  .ap-hero-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(255,255,255,0.06) 100%);
+  }
+  .ap-hero-img-wrap { width: 100%; overflow: hidden; aspect-ratio: 16/7; position: relative; }
+  .ap-hero-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(255,255,255,0.15) 100%);
+  }
+  .ap-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .ap-header { padding: 32px 40px 24px; border-bottom: 1px solid var(--border); }
+  .ap-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ap-tag {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px;
+    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 3px;
+  }
+  .ap-tag-navy   { background: rgba(26,58,107,0.1);  color: #1a3a6b; border: 1px solid rgba(26,58,107,0.25); }
+  .ap-tag-red    { background: rgba(184,52,42,0.1);  color: #b8342a; border: 1px solid rgba(184,52,42,0.25); }
+  .ap-tag-gold   { background: rgba(180,146,42,0.1); color: #8a6e1a; border: 1px solid rgba(180,146,42,0.3); }
+  .ap-tag-teal   { background: rgba(0,105,92,0.1);   color: #00695c; border: 1px solid rgba(0,105,92,0.25); }
+  .ap-tag-green  { background: rgba(46,125,50,0.1);  color: #2e7d32; border: 1px solid rgba(46,125,50,0.25); }
+  .ap-tag-purple { background: rgba(106,27,154,0.1); color: #6a1b9a; border: 1px solid rgba(106,27,154,0.25); }
+
+  .ap-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-faint); margin-bottom: 12px; letter-spacing: 0.08em; }
+  .ap-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; line-height: 1.25; color: var(--text); margin-bottom: 16px; }
+  .ap-intro {
+    font-family: 'Georgia', serif; font-size: 15px; color: var(--text-dim);
+    line-height: 1.7; font-style: italic;
+    border-left: 3px solid var(--accent); padding-left: 18px;
+  }
+
+  .ap-body { padding: 36px 40px 48px; }
+  .ap-body p { font-family: 'Georgia', serif; font-size: 14.5px; color: #3a3530; margin-bottom: 14px; line-height: 1.78; }
+
+  /* Rich components */
+  .ap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 30px; }
+  .ap-sub {
+    font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+    margin: 26px 0 10px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(26,58,107,0.2);
+  }
+
+  .ap-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+  .ap-stat {
+    background: linear-gradient(135deg, #f8f5ef, #eee9df);
+    color: var(--text); padding: 16px 18px; border-radius: 8px;
+    text-align: center; flex: 1; min-width: 110px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .ap-stat.navy  { background: linear-gradient(135deg, #e8eef5, #d4e0ee); border-color: rgba(26,58,107,0.2); }
+  .ap-stat.red   { background: linear-gradient(135deg, #faeae9, #f2d5d3); border-color: rgba(184,52,42,0.2); }
+  .ap-stat.gold  { background: linear-gradient(135deg, #faf4e3, #f2e8c8); border-color: rgba(180,146,42,0.2); }
+  .ap-stat.teal  { background: linear-gradient(135deg, #e3f2f1, #c8e8e5); border-color: rgba(0,105,92,0.2); }
+  .ap-stat-num  { font-size: 22px; font-weight: 700; font-family: 'DM Mono', monospace; display: block; line-height: 1.15; color: var(--text); }
+  .ap-stat-desc { font-size: 10px; opacity: .7; font-family: 'DM Mono', monospace; margin-top: 4px; display: block; line-height: 1.4; }
+
+  .ap-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0; }
+  .ap-fact {
+    background: var(--surface2); border-radius: 6px; padding: 12px 14px;
+    border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  }
+  .ap-fact-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; }
+  .ap-fact-val   { font-size: 12.5px; font-weight: 700; color: var(--text); font-family: 'DM Mono', monospace; line-height: 1.3; }
+
+  .ap-quote {
+    background: linear-gradient(135deg, rgba(26,58,107,0.05), rgba(26,58,107,0.02));
+    border-left: 3px solid var(--accent);
+    padding: 18px 22px; margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+    border: 1px solid rgba(26,58,107,0.15);
+  }
+  .ap-quote p    { font-family: 'Georgia', serif; font-size: 14.5px; font-style: italic; color: #3a3530; margin: 0 0 8px !important; line-height: 1.65; }
+  .ap-quote cite { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); font-style: normal; letter-spacing: 0.06em; }
+
+  .ap-ctx {
+    background: linear-gradient(135deg, #1a3a6b, #0d2440);
+    color: #fff; border-radius: 10px; padding: 22px 24px; margin-top: 24px;
+    border: 1px solid rgba(26,58,107,0.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .ap-ctx-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #90b8e8; margin-bottom: 10px; font-weight: 700; }
+  .ap-ctx p     { font-family: 'Georgia', serif; font-size: 13.5px; color: rgba(255,255,255,.82); line-height: 1.7; margin: 0; }
+  .ap-ctx p + p { margin-top: 10px; }
+
+  .ap-info {
+    background: rgba(26,58,107,0.05); border: 1px solid rgba(26,58,107,0.15);
+    border-radius: 8px; padding: 16px 20px; margin: 18px 0;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .ap-info-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .ap-info-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #3a3530; line-height: 1.65; }
+  .ap-info-text strong { color: var(--text); }
+
+  .ap-tl { margin: 16px 0; border-left: 2px solid rgba(26,58,107,0.3); padding-left: 20px; }
+  .ap-tl-item { margin-bottom: 16px; position: relative; }
+  .ap-tl-item::before {
+    content: ''; position: absolute; left: -26px; top: 5px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px rgba(26,58,107,0.3);
+  }
+  .ap-tl-date { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+  .ap-tl-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #5a5550; line-height: 1.6; margin: 0; }
+
+  .ap-footer {
+    background: var(--surface2); color: var(--text-dim);
+    text-align: center; padding: 22px 40px;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    border-top: 1px solid var(--border); letter-spacing: 0.05em;
+  }
+  .ap-footer strong { color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeUp 0.5s ease forwards; }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .ap-cols { grid-template-columns: 1fr; gap: 0; }
+    .ap-facts { grid-template-columns: 1fr; }
+    .ap-back-bar { padding: 10px 20px; }
+    .ap-main { padding: 20px 12px 60px; }
+    .ap-header { padding: 24px 20px; }
+    .ap-body { padding: 24px 20px; }
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="window.location.href='../index.html'">ECG Prépa</div>
+  <div class="breadcrumb">
+    <a href="../index.html">Accueil</a>
+    <span class="sep">/</span>
+    <a href="../culture-generale.html">Culture Générale</a>
+  </div>
+</nav>
+
+<div class="ap-band">La doctrine Monroe : aux origines de l'hégémonie américaine</div>
+<div class="ap-back-bar">
+  <a href="../culture-generale.html" class="ap-back-btn">Retour aux fiches</a>
+</div>
+
+<div class="ap-main fade-in">
+  <div class="ap-card">
+
+    <div class="ap-hero-img-wrap">
+      <img class="ap-hero-img" src="images/monroe-doctrine.jpg" alt="La doctrine Monroe" onerror="this.parentElement.outerHTML='<div class=\'ap-hero-placeholder\'></div>'">
+    </div>
+
+    <div class="ap-header">
+      <div class="ap-tags">
+        <span class="ap-tag ap-tag-navy">🇺🇸 États-Unis</span>
+        <span class="ap-tag ap-tag-red">🌎 Amériques</span>
+        <span class="ap-tag ap-tag-gold">⚖️ Géopolitique</span>
+        <span class="ap-tag ap-tag-teal">📜 Histoire</span>
+        <span class="ap-tag ap-tag-purple">🏛️ Doctrine</span>
+      </div>
+      <div class="ap-date">ECG Prépa · Géopolitique</div>
+      <h1 class="ap-title">La doctrine Monroe : aux origines de l'hégémonie américaine</h1>
+      <p class="ap-intro">Formulée en 1823, la doctrine Monroe est l'un des textes fondateurs de la politique étrangère des États-Unis. En affirmant que le continent américain ne saurait être le terrain d'une nouvelle colonisation européenne, elle pose les bases d'une logique d'exclusivité hémisphérique qui, deux siècles plus tard, continue de structurer les rapports de force dans les Amériques — et bien au-delà.</p>
+    </div>
+
+    <div class="ap-body">
+
+      <div class="ap-stats">
+        <div class="ap-stat navy"><span class="ap-stat-num">1823</span><span class="ap-stat-desc">Année du discours<br>au Congrès</span></div>
+        <div class="ap-stat gold"><span class="ap-stat-num">5ème</span><span class="ap-stat-desc">Président américain<br>James Monroe</span></div>
+        <div class="ap-stat teal"><span class="ap-stat-num">1904</span><span class="ap-stat-desc">Corollaire Roosevelt :<br>extension de la doctrine</span></div>
+        <div class="ap-stat red"><span class="ap-stat-num">200 ans</span><span class="ap-stat-desc">D'influence directe<br>sur l'hémisphère ouest</span></div>
+      </div>
+
+      <div class="ap-cols">
+
+        <!-- COLONNE GAUCHE -->
+        <div>
+          <div class="ap-sub">Le contexte de 1823 : un monde en recomposition</div>
+          <p>Au début du XIXe siècle, l'Amérique latine entre en effervescence. De l'Argentine au Mexique, les guerres d'indépendance contre l'Espagne et le Portugal bouleversent l'ordre colonial. Les nouvelles républiques naissantes cherchent des alliés, et les États-Unis, eux-mêmes jeunes nation depuis 1776, regardent ce mouvement avec intérêt et inquiétude mêlés.</p>
+          <p>En Europe, la Sainte-Alliance — coalition regroupant la Russie, la Prusse, l'Autriche et, plus prudemment, la France — entend restaurer les monarchies légitimes renversées par les révolutions. La menace d'une reconquête espagnole en Amérique latine, avec le soutien européen, est alors jugée crédible à Washington. C'est dans ce contexte que le président James Monroe, conseillé par son secrétaire d'État John Quincy Adams, rédige un message adressé au Congrès le 2 décembre 1823.</p>
+
+          <div class="ap-quote">
+            <p>« Les continents américains ne doivent plus être considérés comme susceptibles d'une future colonisation par aucune puissance européenne. »</p>
+            <cite>— Président James Monroe, message au Congrès, 2 décembre 1823</cite>
+          </div>
+
+          <div class="ap-sub">Les trois piliers de la doctrine</div>
+          <p>La doctrine Monroe repose sur trois principes distincts, souvent confondus mais analytiquement séparables.</p>
+          <p><strong>La non-colonisation :</strong> aucune puissance européenne ne peut étendre ses possessions coloniales sur le continent américain. Ce principe vise d'abord la Russie, qui, depuis l'Alaska, manifeste des ambitions d'expansion vers le sud de la côte pacifique.</p>
+          <p><strong>La non-intervention :</strong> les États-Unis s'opposeront à toute tentative européenne d'interférer dans les affaires politiques des États américains, y compris pour aider des monarchies à reprendre le contrôle de leurs anciennes colonies.</p>
+          <p><strong>La non-ingérence réciproque :</strong> en échange, les États-Unis s'engagent à ne pas s'immiscer dans les affaires intérieures européennes. C'est la face souvent oubliée de la doctrine — un isolationnisme de façade qui ne durera guère.</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">📌</div>
+            <div class="ap-info-text"><strong>John Quincy Adams, le véritable architecte :</strong> si Monroe prête son nom à la doctrine, c'est son secrétaire d'État Adams qui en est le vrai concepteur. Adams refuse notamment une proposition britannique de formuler une déclaration commune — il préfère que les États-Unis parlent seuls, affirmant ainsi leur autonomie face à Londres.</div>
+          </div>
+
+          <div class="ap-sub">Une doctrine sans force militaire — mais avec un parrain</div>
+          <p>En 1823, les États-Unis ne disposent pas des moyens militaires d'imposer cette doctrine. Ce sont en réalité les Britanniques qui, intéressés au libre-échange avec les nouvelles républiques latino-américaines, garantissent dans les faits la doctrine Monroe grâce à la puissance de la Royal Navy. Cette réalité paradoxale — une doctrine américaine protégée par la flotte britannique — résume bien l'ambiguïté des débuts de l'influence américaine dans l'hémisphère.</p>
+          <p>Pendant une grande partie du XIXe siècle, la doctrine reste donc largement symbolique. Elle est invoquée face à la France de Napoléon III lors de l'expédition mexicaine des années 1860 (soutien à l'empire de Maximilien), mais sans véritable capacité de coercition immédiate. C'est seulement avec la montée en puissance industrielle et militaire des États-Unis, à partir des années 1890, que la doctrine acquiert une réelle mordant.</p>
+        </div>
+
+        <!-- COLONNE DROITE -->
+        <div>
+          <div class="ap-sub">Le corollaire Roosevelt : de la défense à l'intervention</div>
+          <p>En 1904, le président Theodore Roosevelt reformule radicalement la portée de la doctrine Monroe dans son message annuel au Congrès. Face à l'incapacité de plusieurs États latino-américains à rembourser leurs dettes envers des créanciers européens (Venezuela, Saint-Domingue), Roosevelt proclame le droit — et même le devoir — des États-Unis d'intervenir militairement dans les pays de la région pour y maintenir l'ordre et assurer le respect des obligations internationales.</p>
+          <p>Ce corollaire transforme la doctrine Monroe de bouclier défensif en instrument d'ingérence. Les États-Unis ne se contentent plus d'interdire l'influence européenne : ils s'arrogent le rôle de gendarme de l'hémisphère. Les décennies suivantes voient une succession d'interventions militaires américaines — Nicaragua, Haïti, République dominicaine, Cuba — qui illustrent concrètement cette logique.</p>
+
+
+
+          <div class="ap-sub">De Monroe à la Guerre froide : une doctrine réinventée</div>
+          <p>La doctrine Monroe subit une nouvelle métamorphose durant la Guerre froide. L'ennemi n'est plus l'Europe colonisatrice, mais l'URSS communiste. En 1954, la CIA organise le renversement du président guatémaltèque Jacobo Árbenz ; en 1961, l'opération de la Baie des Cochons vise à éliminer Castro ; en 1965, les marines débarquent en République dominicaine. Toutes ces interventions sont justifiées, de près ou de loin, par l'esprit de la doctrine Monroe : tenir l'hémisphère américain hors d'atteinte des influences hostiles.</p>
+          <p>La doctrine Nixon (1969) marque une relative mise en retrait : les États-Unis encouragent leurs alliés à assurer eux-mêmes leur défense, mais gardent le droit d'intervenir si leur sécurité directe est menacée. Ce repli relatif n'empêche pas le soutien américain aux dictatures militaires du Cône Sud dans les années 1970 et 1980, au nom de la lutte contre le communisme.</p>
+
+          <div class="ap-sub">Chronologie</div>
+          <div class="ap-tl">
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1823</div>
+              <p class="ap-tl-text">Discours de Monroe au Congrès. La doctrine affirme l'hémisphère américain comme zone d'influence exclusive, fermée à toute nouvelle colonisation européenne.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1865</div>
+              <p class="ap-tl-text">Invocation contre l'intervention française au Mexique (empire de Maximilien). La pression américaine contribue au retrait français en 1867.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1904</div>
+              <p class="ap-tl-text">Corollaire Roosevelt : les États-Unis s'arrogent le droit d'intervenir dans tout État américain incapable de maintenir l'ordre ou d'honorer ses dettes.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">1962</div>
+              <p class="ap-tl-text">Crise des missiles de Cuba. Kennedy invoque la doctrine Monroe pour justifier le blocus naval et exiger le retrait des missiles soviétiques.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">2018</div>
+              <p class="ap-tl-text">Rex Tillerson, secrétaire d'État de Trump, déclare que « la doctrine Monroe est vivante et en bonne santé » lors d'un discours sur l'Amérique latine.</p>
+            </div>
+          </div>
+
+          <div class="ap-ctx">
+            <div class="ap-ctx-label">La doctrine Monroe aujourd'hui</div>
+            <p>Deux siècles après son énoncé, la doctrine Monroe continue de structurer implicitement la politique étrangère américaine envers l'hémisphère occidental. Les tensions avec le Venezuela, les inquiétudes face à l'influence chinoise en Amérique latine, ou la surveillance des bases russes à Cuba s'inscrivent dans cette même logique d'exclusivité hémisphérique.</p>
+            <p>Mais la doctrine est aussi profondément contestée : la plupart des pays d'Amérique latine la rejettent comme un instrument de domination impériale. L'ALBA (Alliance bolivarienne), lancée par Hugo Chávez et Fidel Castro en 2004, se définit explicitement en opposition à cette tutelle américaine. La question de savoir si les États-Unis peuvent encore imposer leur hégémonie dans un contexte de puissance relative déclinante face à la Chine constitue l'un des enjeux géopolitiques majeurs du XXIe siècle.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="ap-footer"><strong>ECG Prépa</strong> — Géopolitique · Doctrine Monroe · Culture Générale</div>
+
+</body>
+</html>

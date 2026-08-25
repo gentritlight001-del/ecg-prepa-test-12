@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Pretoria contre Washington : la rupture diplomatique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --surface2: #1e1e24;
+    --border: #2a2a35;
+    --text: #e8e6e0;
+    --text-dim: #8a8880;
+    --text-faint: #4a4845;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  .bg-orb { position: fixed; border-radius: 50%; filter: blur(140px); pointer-events: none; opacity: 0.09; z-index: 0; }
+  .orb1 { width: 700px; height: 700px; background: #006847; top: -300px; right: -250px; }
+  .orb2 { width: 600px; height: 600px; background: #FFB612; bottom: -250px; left: -250px; }
+  .orb3 { width: 400px; height: 400px; background: #DE3831; top: 40%; left: 30%; opacity: 0.05; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    background: rgba(13,13,15,0.9); backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #006847; cursor: pointer; letter-spacing: 0.02em; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-dim); flex-wrap: wrap; }
+  .breadcrumb a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: #006847; }
+  .breadcrumb .sep { color: var(--text-faint); }
+  .breadcrumb .current { color: var(--text); }
+  .ap-lang-btn { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:rgba(255,255,255,.6); font-family:'DM Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.12em; padding:5px 14px; border-radius:4px; cursor:pointer; transition:all .2s; text-transform:uppercase; }
+  .ap-lang-btn.active { background:#006847; border-color:#006847; color:#fff; }
+  .ap-lang-btn:hover:not(.active) { background:rgba(255,255,255,.15); color:#fff; }
+
+  /* Article styles */
+  .ap-band { background: linear-gradient(90deg, #006847, #FFB612, #DE3831, #006847); text-align:center; padding:6px 0; font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; color:#fff; letter-spacing: 0.25em; }
+  .ap-back-bar { background: rgba(0,15,8,0.95); padding:12px 60px; border-bottom: 1px solid rgba(0,104,71,0.12); }
+  .ap-back-btn { background:none; border:none; cursor:pointer; color:rgba(255,255,255,.55); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; display:flex; align-items:center; gap:6px; padding:0; transition:color .2s; text-decoration:none; }
+  .ap-back-btn:hover { color:#FFB612; }
+  .ap-back-btn::before { content:'←'; font-size:13px; }
+  .ap-main { max-width:1080px; margin:0 auto; padding:40px 36px 80px; position:relative; z-index:1; }
+  .ap-card { background: #13161f; border-radius: 12px; overflow: hidden; border: 1px solid rgba(0,104,71,0.2); box-shadow: 0 32px 80px rgba(0,0,0,0.6); }
+  .ap-hero-img-wrap { width:100%; overflow:hidden; aspect-ratio: 16/7; position: relative; }
+  .ap-hero-img-wrap::after { content:''; position:absolute; inset:0; background: linear-gradient(to bottom, transparent 40%, rgba(19,22,31,0.85) 100%); }
+  .ap-hero-img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ap-header { padding: 32px 40px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .ap-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .ap-tag { display:inline-block; font-family:'DM Mono',monospace; font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:4px 10px; border-radius:3px; }
+  .ap-tag-red    { background:rgba(181,19,31,0.2);  color:#f08080; border:1px solid rgba(181,19,31,0.35); }
+  .ap-tag-navy   { background:rgba(0,48,135,0.4);   color:#8ab0d4; border:1px solid rgba(100,140,180,0.25); }
+  .ap-tag-gold   { background:rgba(180,146,42,0.15); color:#d4af5a; border:1px solid rgba(212,175,90,0.3); }
+  .ap-tag-teal   { background:rgba(0,105,92,0.2);   color:#4db6ac; border:1px solid rgba(77,182,172,0.3); }
+  .ap-tag-purple { background:rgba(106,27,154,0.2); color:#ce93d8; border:1px solid rgba(206,147,216,0.3); }
+  .ap-tag-blue   { background:rgba(21,101,192,0.2); color:#64b5f6; border:1px solid rgba(100,181,246,0.3); }
+  .ap-tag-green  { background:rgba(0,104,71,0.25);  color:#4db89a; border:1px solid rgba(77,184,154,0.3); }
+  .ap-tag-orange { background:rgba(191,91,0,0.2);   color:#ffb74d; border:1px solid rgba(255,183,77,0.3); }
+  .ap-date { font-family:'DM Mono',monospace; font-size:10px; color:rgba(255,255,255,0.3); margin-bottom:12px; letter-spacing:0.08em; }
+  .ap-title { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; line-height:1.25; color:#e8e4d8; margin-bottom:16px; }
+  .ap-intro { font-family:'Georgia',serif; font-size:15px; color:rgba(232,228,216,0.65); line-height:1.7; font-style:italic; border-left:3px solid #FFB612; padding-left:18px; }
+  .ap-body { padding:36px 40px 48px; }
+  .ap-body p { font-family:'Georgia',serif; font-size:14.5px; color:rgba(232,228,216,0.75); margin-bottom:14px; line-height:1.78; }
+  .ap-footer { background: rgba(5,8,14,0.8); color:rgba(255,255,255,.35); text-align:center; padding:22px 40px; font-family:'DM Mono',monospace; font-size:11px; border-top:1px solid rgba(0,104,71,0.12); letter-spacing:0.05em; }
+  .ap-footer strong { color:rgba(255,182,18,0.7); }
+
+  /* Rich components */
+  .ap-cols { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:30px; }
+  .ap-sub { font-family:'DM Mono',monospace; font-size:9px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:#FFB612; margin:26px 0 10px; padding-bottom:8px; border-bottom:1px solid rgba(255,182,18,0.2); }
+  .ap-stats { display:flex; gap:10px; flex-wrap:wrap; margin:20px 0; }
+  .ap-stat { background:linear-gradient(135deg,#071422,#0d2540); color:#fff; padding:16px 18px; border-radius:8px; text-align:center; flex:1; min-width:110px; border:1px solid rgba(255,255,255,0.08); box-shadow:0 4px 16px rgba(0,0,0,0.4); }
+  .ap-stat.gold   { background:linear-gradient(135deg,#7a5c10,#b8922a); }
+  .ap-stat.red    { background:linear-gradient(135deg,#6b0000,#a01010); }
+  .ap-stat.green  { background:linear-gradient(135deg,#003a1a,#006030); }
+  .ap-stat-num  { font-size:22px; font-weight:700; font-family:'DM Mono',monospace; display:block; line-height:1.15; }
+  .ap-stat-desc { font-size:10px; opacity:.8; font-family:'DM Mono',monospace; margin-top:4px; display:block; line-height:1.4; }
+  .ap-facts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:18px 0; }
+  .ap-fact { background:rgba(255,255,255,0.03); border-radius:6px; padding:12px 14px; border:1px solid rgba(255,255,255,0.07); border-left:3px solid #FFB612; }
+  .ap-fact-label { font-family:'DM Mono',monospace; font-size:9px; color:rgba(255,255,255,0.35); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:4px; }
+  .ap-fact-val   { font-size:12.5px; font-weight:700; color:#e8e4d8; font-family:'DM Mono',monospace; line-height:1.3; }
+  .ap-quote { background:linear-gradient(135deg,rgba(0,104,71,0.06),rgba(0,104,71,0.02)); border-left:3px solid #FFB612; padding:18px 22px; margin:20px 0; border-radius:0 8px 8px 0; border:1px solid rgba(255,182,18,0.12); }
+  .ap-quote p    { font-family:'Georgia',serif; font-size:14.5px; font-style:italic; color:rgba(232,228,216,0.8); margin:0 0 8px !important; line-height:1.65; }
+  .ap-quote cite { font-family:'DM Mono',monospace; font-size:10px; color:rgba(255,182,18,0.7); font-style:normal; letter-spacing:0.06em; }
+  .ap-ctx { background:linear-gradient(135deg,rgba(0,20,10,0.9),rgba(0,8,4,0.95)); color:#fff; border-radius:10px; padding:22px 24px; margin-top:24px; border:1px solid rgba(0,104,71,0.25); box-shadow:inset 0 1px 0 rgba(255,255,255,0.05); }
+  .ap-ctx-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.22em; text-transform:uppercase; color:#FFB612; margin-bottom:10px; font-weight:700; }
+  .ap-ctx p     { font-family:'Georgia',serif; font-size:13.5px; color:rgba(255,255,255,.75); line-height:1.7; margin:0; }
+  .ap-info { background:rgba(0,104,71,0.06); border:1px solid rgba(0,104,71,0.15); border-radius:8px; padding:16px 20px; margin:18px 0; display:flex; align-items:flex-start; gap:14px; }
+  .ap-info-icon { font-size:26px; flex-shrink:0; margin-top:2px; }
+  .ap-info-text { font-family:'Georgia',serif; font-size:13.5px; color:rgba(232,228,216,0.7); line-height:1.65; }
+  .ap-info-text strong { color:#e8e4d8; }
+  .ap-tl { margin:16px 0; border-left:2px solid rgba(255,182,18,0.3); padding-left:20px; }
+  .ap-tl-item { margin-bottom:16px; position:relative; }
+  .ap-tl-item::before { content:''; position:absolute; left:-26px; top:5px; width:8px; height:8px; border-radius:50%; background:#FFB612; border:2px solid #13161f; box-shadow:0 0 0 2px rgba(255,182,18,0.4); }
+  .ap-tl-date { font-family:'DM Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FFB612; margin-bottom:3px; }
+  .ap-tl-text { font-family:'Georgia',serif; font-size:13.5px; color:rgba(232,228,216,0.65); line-height:1.6; margin:0; }
+  .ap-table { width:100%; border-collapse:collapse; margin:16px 0; font-family:'DM Mono',monospace; font-size:12px; border-radius:8px; overflow:hidden; }
+  .ap-table thead tr { background:rgba(0,20,8,0.95); }
+  .ap-table thead th { padding:10px 14px; text-align:left; font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.6); }
+  .ap-table tbody tr { border-bottom:1px solid rgba(255,255,255,0.05); }
+  .ap-table tbody tr:nth-child(even) { background:rgba(255,255,255,0.02); }
+  .ap-table tbody td { padding:9px 14px; color:rgba(232,228,216,0.7); }
+  .ap-cell-bold { font-weight:600; color:#e8e4d8; }
+  .ap-en-section { display:none; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeUp 0.5s ease forwards; }
+
+  @media (max-width:768px) {
+    nav { padding: 14px 20px; }
+    .ap-cols { grid-template-columns:1fr; gap:0; }
+    .ap-facts { grid-template-columns:1fr; }
+    .ap-back-bar { padding:10px 20px; }
+    .ap-main { padding:20px 12px 60px; }
+    .ap-header { padding:24px 20px; }
+    .ap-body { padding:24px 20px; }
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+</style>
+</head>
+<body>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<nav>
+  <div class="nav-logo" onclick="window.location.href='../../../index.html'">ECG Prépa</div>
+  <div class="breadcrumb">
+    <a href="../../../index.html">Accueil</a>
+    <span class="sep">/</span>
+    <a href="../../actualites.html">Actualité</a>
+    <span class="sep">/</span>
+    <a href="../index-en.html">Anglais</a>
+    <span class="sep">/</span>
+    <a href="../afrique-du-sud.html">Afrique du Sud</a>
+    <span class="sep">/</span>
+    <span class="current">Rupture diplomatique USA–Afrique du Sud</span>
+  </div>
+  <div id="ap-lang-toggle" style="display:flex;gap:6px;align-items:center;">
+    <button id="ap-btn-fr" class="ap-lang-btn active" onclick="setLang('fr')">🇫🇷 FR</button>
+    <button id="ap-btn-en" class="ap-lang-btn" onclick="setLang('en')">🇿🇦 EN</button>
+  </div>
+</nav>
+
+<div id="ap-band" class="ap-band">🇿🇦 Crise diplomatique USA–Afrique du Sud</div>
+<div class="ap-back-bar">
+  <a href="../afrique-du-sud.html" class="ap-back-btn">Retour aux articles</a>
+</div>
+
+<div class="ap-main fade-in">
+  <div class="ap-card">
+    <div class="ap-hero-img-wrap">
+      <img class="ap-hero-img" src="../images/za-us-diplomacy.jpg" alt="" loading="lazy" onerror="this.parentElement.style.display='none'">
+    </div>
+
+    <!-- ══ SECTION FR ══ -->
+    <div class="ap-fr-section">
+      <div class="ap-header">
+        <div class="ap-tags">
+          <span class="ap-tag ap-tag-green">🇿🇦 Afrique du Sud</span>
+          <span class="ap-tag ap-tag-navy">🇺🇸 États-Unis</span>
+          <span class="ap-tag ap-tag-gold">Géopolitique</span>
+          <span class="ap-tag ap-tag-red">Crise diplomatique</span>
+          <span class="ap-tag ap-tag-orange">G20</span>
+        </div>
+        <div class="ap-date">2025–Avril 2026 — ECG Prépa · Afrique du Sud</div>
+        <h1 class="ap-title" id="ap-title-fr">Pretoria contre Washington : l'escalade diplomatique entre l'Afrique du Sud et les États-Unis</h1>
+        <p class="ap-intro" id="ap-intro-fr">Depuis le retour de Donald Trump au pouvoir en janvier 2025, les relations entre Pretoria et Washington ont connu une dégradation spectaculaire, alimentée par des accusations infondées de « génocide » contre les Afrikaners blancs, un boycott américain du G20 de Johannesburg, la suspension de l'aide humanitaire américaine et l'expulsion d'ambassadeurs. Cette crise, qui touche à la fois à la race, aux ressources naturelles et à l'ordre multilatéral, révèle les tensions profondes d'un monde en recomposition.</p>
+      </div>
+      <div class="ap-body">
+
+        <div class="ap-stats">
+          <div class="ap-stat red"><span class="ap-stat-num">492M$</span><span class="ap-stat-desc">Aide américaine annuelle<br>suspendue (dont PEPFAR)</span></div>
+          <div class="ap-stat gold"><span class="ap-stat-num">30%</span><span class="ap-stat-desc">Taux de droits de douane<br>imposés par Washington</span></div>
+          <div class="ap-stat"><span class="ap-stat-num">7 500</span><span class="ap-stat-desc">Plafond annuel de réfugiés<br>fixé par les USA pour 2026</span></div>
+          <div class="ap-stat green"><span class="ap-stat-num">G20</span><span class="ap-stat-desc">Boycotté par Washington<br>à Johannesburg — Nov. 2025</span></div>
+        </div>
+
+        <div class="ap-cols">
+          <div>
+            <div class="ap-sub">Les origines de la rupture : terre, race et narratif trumpien</div>
+            <p>La crise puise ses racines dans la loi sud-africaine sur l'expropriation, adoptée en 2024, qui permet dans certaines conditions une expropriation foncière sans compensation immédiate dans le but de corriger les inégalités héritées de l'apartheid. Dès janvier 2025, Donald Trump a signé un décret exécutif intitulé <em>Addressing Egregious Actions of the Republic of South Africa</em>, gelant toute aide américaine à Pretoria et ouvrant la voie à l'accueil de réfugiés afrikaners aux États-Unis, au motif d'une prétendue «&nbsp;persécution raciale d'État&nbsp;».</p>
+            <p>Ces accusations ont été rejetées par l'ensemble du spectre politique sud-africain, y compris par des organisations afrikaners influentes comme AfriForum et le Mouvement Solidariteit, qui regroupent quelque 600 000 familles. Leurs dirigeants ont refusé l'offre de réinstallation américaine, affirmant que «&nbsp;les Afrikaners ne veulent pas être des réfugiés&nbsp;». L'enclave conservatrice d'Orania a déclaré : «&nbsp;nous aimons notre patrie et lui sommes attachés.&nbsp;»</p>
+
+            <div class="ap-facts">
+              <div class="ap-fact"><div class="ap-fact-label">Décret américain</div><div class="ap-fact-val">20 janvier 2025</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">Ambassadeur expulsé</div><div class="ap-fact-val">Ebrahim Rasool — mars 2025</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">G20 organisé par l'AFS</div><div class="ap-fact-val">Johannesburg, nov. 2025</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">PEPFAR (VIH/SIDA)</div><div class="ap-fact-val">Programmes résiliés 2025</div></div>
+            </div>
+
+            <div class="ap-sub">Chronologie d'une escalade</div>
+            <div class="ap-tl">
+              <div class="ap-tl-item"><div class="ap-tl-date">Janv. 2025</div><p class="ap-tl-text">Trump signe le décret sur les réfugiés afrikaners et gèle l'aide américaine à l'Afrique du Sud, soit environ 492 millions de dollars annuels incluant des programmes PEPFAR contre le VIH/SIDA.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Mars 2025</div><p class="ap-tl-text">Le Secrétaire d'État Marco Rubio déclare l'ambassadeur sud-africain Ebrahim Rasool persona non grata, après des propos critiques envers l'administration Trump lors d'un webinaire privé.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Mai 2025</div><p class="ap-tl-text">Ramaphosa se rend à la Maison Blanche pour tenter de désamorcer la crise. Trump, devant les caméras, fait diffuser un montage vidéo présenté comme preuve du «&nbsp;génocide blanc&nbsp;» — des images ultérieurement identifiées comme provenant d'autres pays ou détournées de leur contexte.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Avr. 2025</div><p class="ap-tl-text">Washington suspend toute coopération militaire avec les Forces armées nationales sud-africaines, mettant fin à trois décennies de collaboration en matière de formation et d'opérations de maintien de la paix.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Nov. 2025</div><p class="ap-tl-text">L'Afrique du Sud accueille le sommet du G20 à Johannesburg — une première africaine. Les États-Unis boycottent la réunion, n'envoyant qu'un chargé d'affaires pour la passation symbolique de la présidence.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Déc. 2025</div><p class="ap-tl-text">Prétoria arrête sept ressortissants kenyans travaillant illégalement pour un programme américain de traitement des dossiers de réfugiés afrikaners à Johannesburg. Incident diplomatique avec Washington et Nairobi.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Fév.–Mars 2026</div><p class="ap-tl-text">Le nouvel ambassadeur américain Leo Brent Bozell III prend ses fonctions et multiplie les déclarations critiques envers les politiques post-apartheid sud-africaines. Pretoria le convoque officiellement pour «&nbsp;remarques non diplomatiques&nbsp;».</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Avr. 2026</div><p class="ap-tl-text">Washington annonce que l'Afrique du Sud ne sera pas invitée au sommet du G20 de Miami, prévu fin 2026 au resort de golf privé de Trump en Floride. Prétoria rejette fermement toute exclusion unilatérale de l'enceinte multilatérale.</p></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ap-sub">Le G20 de Johannesburg : une vitrine diplomatique gâchée</div>
+            <p>La présidence du G20 par l'Afrique du Sud, qui devait constituer un moment historique — premier sommet du genre sur le continent africain — a été profondément entachée par la posture américaine. Malgré l'absence des États-Unis, Pretoria est parvenue à faire adopter une déclaration finale alignée sur plusieurs priorités africaines : financement de la dette souveraine, transition climatique et représentation de l'Union africaine au sein du G20.</p>
+
+            <div class="ap-info">
+              <div class="ap-info-icon">⚠️</div>
+              <div class="ap-info-text"><strong>Le boycott américain :</strong> Washington a justifié son absence par l'«&nbsp;agenda DEI&nbsp;» (diversité, équité, inclusion) du sommet et par les accusations de discrimination contre les Blancs en Afrique du Sud. Les alliés américains, dont l'Allemagne et le Royaume-Uni, ont eux choisi d'assister au sommet, certains exprimant publiquement leur désaccord avec la position de Washington.</div>
+            </div>
+
+            <p>La controverse s'est doublée d'un incident protocolaire : Ramaphosa a refusé de procéder à la passation de la présidence du G20 avec un simple chargé d'affaires, estimant que les États-Unis n'avaient pas envoyé un représentant à la hauteur du format diplomatique exigé par l'occasion.</p>
+
+            <div class="ap-sub">Les enjeux économiques : tarifs, PEPFAR et minéraux critiques</div>
+            <p>La confrontation diplomatique a rapidement débordé dans le domaine économique. Avec un taux de 30 %, l'Afrique du Sud est parmi les pays les plus durement frappés par la nouvelle vague de droits de douane américains. Ces tarifs touchent en particulier les exportations de produits manufacturés, d'agrumes et de vins fins — des secteurs où l'<em>African Growth and Opportunity Act</em> (AGOA) constituait un débouché essentiel. Washington a en outre non renouvelé l'AGOA, privant Pretoria d'un mécanisme d'accès préférentiel au marché américain.</p>
+            <p>La suspension des programmes PEPFAR est jugée particulièrement grave : l'Afrique du Sud, qui abrite la plus grande population séropositive du monde (environ 7,8 millions de personnes), bénéficiait de quelque 440 millions de dollars annuels en programmes de lutte contre le VIH/SIDA. La résiliation de ces programmes représente une menace sanitaire de premier ordre, que plusieurs ONG ont qualifiée de «&nbsp;punition collective frappant les plus vulnérables&nbsp;».</p>
+
+            <table class="ap-table">
+              <thead><tr><th>Mesure américaine</th><th>Impact</th><th>Statut (avril 2026)</th></tr></thead>
+              <tbody>
+                <tr><td class="ap-cell-bold">Gel de l'aide (dont PEPFAR)</td><td>492M$/an coupés</td><td>Effectif</td></tr>
+                <tr><td class="ap-cell-bold">Droits de douane (30%)</td><td>Exportations pénalisées</td><td>Effectif</td></tr>
+                <tr><td class="ap-cell-bold">Non-renouvellement AGOA</td><td>Accès préférentiel perdu</td><td>Effectif</td></tr>
+                <tr><td class="ap-cell-bold">Suspension coop. militaire</td><td>30 ans de coopération rompus</td><td>Effectif</td></tr>
+                <tr><td class="ap-cell-bold">Réfugiés afrikaners</td><td>7 500 places réservées / an</td><td>Contesté juridiquement</td></tr>
+              </tbody>
+            </table>
+
+            <div class="ap-quote">
+              <p>« L'Afrique du Sud n'a jamais procédé à une quelconque confiscation de terres. La loi sur l'expropriation est constitutionnelle, équilibrée, et ne vise aucune communauté ethnique. »</p>
+              <cite>— Ronald Lamola, Ministre des Affaires étrangères, Afrique du Sud, 2025</cite>
+            </div>
+
+            <div class="ap-quote">
+              <p>« Les Afrikaners ne veulent pas être des réfugiés. Nous aimons notre patrie et lui sommes attachés. »</p>
+              <cite>— Orania Movement, enclave afrikaner conservatrice, 2025</cite>
+            </div>
+
+            <div class="ap-sub">La réponse de Pretoria : souveraineté et multipolarité</div>
+            <p>Face à l'escalade, le gouvernement d'union nationale sud-africain — coalition inédite rassemblant l'ANC, l'Alliance démocratique (DA) et plusieurs petits partis depuis les élections de 2024 — a choisi une ligne de fermeté diplomatique doublée d'une volonté de diversification des partenariats. Pretoria a réaffirmé le droit souverain de l'Afrique du Sud à conduire sa politique intérieure sans ingérence étrangère, tout en cherchant à maintenir ouverts les canaux de discussion avec Washington.</p>
+            <p>Le ministre des Mines a brandi la menace de suspendre les exportations de minéraux critiques vers les États-Unis — l'Afrique du Sud étant un fournisseur stratégique de platine, de chrome et de manganèse, indispensables aux industries de haute technologie américaines. Dans le même temps, Pretoria a intensifié ses relations avec la Chine, les pays du Golfe et les partenaires des BRICS, cherchant à réduire sa dépendance à l'égard de Washington.</p>
+
+            <div class="ap-ctx">
+              <div class="ap-ctx-label">L'Afrique du Sud à l'épreuve du monde trumpien</div>
+              <p>La crise diplomatique entre Pretoria et Washington illustre, au-delà du cas sud-africain, les fractures profondes d'un ordre international en mutation. L'Afrique du Sud incarne le paradoxe d'un pays à la fois ancré dans le multilatéralisme onusien, engagé dans les BRICS, et historiquement lié aux États-Unis par des flux commerciaux et humanitaires considérables. La stratégie trumpienne, en instrumentalisant la question raciale et en recourant aux sanctions économiques comme levier de pression idéologique, révèle les limites d'une diplomatie fondée sur l'intimidation : loin d'isoler Pretoria, elle a consolidé la légitimité internationale de l'Afrique du Sud et renforcé, paradoxalement, l'unité de ses élites politiques face à l'extérieur. Pour Ramaphosa et son gouvernement d'union, la crise est devenue un test de souveraineté — et une occasion de redéfinir la place de l'Afrique dans un monde multipolaire où la dépendance à un seul partenaire peut désormais se payer au prix fort.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- /ap-fr-section -->
+
+    <!-- ══ SECTION EN ══ -->
+    <div class="ap-en-section">
+      <div class="ap-header">
+        <div class="ap-tags">
+          <span class="ap-tag ap-tag-green">🇿🇦 South Africa</span>
+          <span class="ap-tag ap-tag-navy">🇺🇸 United States</span>
+          <span class="ap-tag ap-tag-gold">Geopolitics</span>
+          <span class="ap-tag ap-tag-red">Diplomatic Crisis</span>
+          <span class="ap-tag ap-tag-orange">G20</span>
+        </div>
+        <div class="ap-date">2025–April 2026 — ECG Prépa · South Africa</div>
+        <h1 class="ap-title" id="ap-title-en">Pretoria vs Washington: The Escalating Diplomatic Rift Between South Africa and the United States</h1>
+        <p class="ap-intro" id="ap-intro-en">Since Donald Trump's return to office in January 2025, relations between Pretoria and Washington have deteriorated sharply, driven by unsubstantiated claims of a "white genocide" against Afrikaners, a US boycott of the Johannesburg G20 summit, the suspension of American humanitarian aid, and the expulsion of ambassadors. This crisis — touching on race, natural resources, and the future of multilateral order — lays bare the tensions of a world in deep realignment.</p>
+      </div>
+      <div class="ap-body">
+
+        <div class="ap-stats">
+          <div class="ap-stat red"><span class="ap-stat-num">$492M</span><span class="ap-stat-desc">Annual US aid suspended<br>(including PEPFAR)</span></div>
+          <div class="ap-stat gold"><span class="ap-stat-num">30%</span><span class="ap-stat-desc">Tariff rate imposed<br>by Washington</span></div>
+          <div class="ap-stat"><span class="ap-stat-num">7,500</span><span class="ap-stat-desc">Annual refugee cap<br>set by US for 2026</span></div>
+          <div class="ap-stat green"><span class="ap-stat-num">G20</span><span class="ap-stat-desc">Boycotted by Washington<br>in Johannesburg — Nov. 2025</span></div>
+        </div>
+
+        <div class="ap-cols">
+          <div>
+            <div class="ap-sub">Origins of the rupture: land, race, and the Trumpian narrative</div>
+            <p>The crisis is rooted in South Africa's 2024 Expropriation Act, which allows, under specific conditions, land expropriation without immediate compensation as a means of addressing the inequalities inherited from apartheid. In January 2025, Donald Trump signed an executive order titled <em>Addressing Egregious Actions of the Republic of South Africa</em>, freezing all US aid to Pretoria and opening the door for Afrikaner refugees to be resettled in the United States, on the grounds of alleged "state-sponsored racial persecution".</p>
+            <p>These accusations were rejected across South Africa's political spectrum, including by influential Afrikaner organisations such as AfriForum and the Solidarity Movement, which represent around 600,000 families. Their leaders declined the resettlement offer, stating that "Afrikaners do not want to be refugees". The conservative Afrikaner enclave of Orania declared: "We love and are committed to our homeland."</p>
+
+            <div class="ap-facts">
+              <div class="ap-fact"><div class="ap-fact-label">US executive order</div><div class="ap-fact-val">January 20, 2025</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">Ambassador expelled</div><div class="ap-fact-val">Ebrahim Rasool — March 2025</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">G20 hosted by SA</div><div class="ap-fact-val">Johannesburg, Nov. 2025</div></div>
+              <div class="ap-fact"><div class="ap-fact-label">PEPFAR (HIV/AIDS)</div><div class="ap-fact-val">Programmes terminated 2025</div></div>
+            </div>
+
+            <div class="ap-sub">Timeline of an escalation</div>
+            <div class="ap-tl">
+              <div class="ap-tl-item"><div class="ap-tl-date">Jan. 2025</div><p class="ap-tl-text">Trump signs the Afrikaner refugee executive order and freezes US aid to South Africa — approximately $492 million per year, including PEPFAR HIV/AIDS programmes.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">March 2025</div><p class="ap-tl-text">Secretary of State Marco Rubio declares South African Ambassador Ebrahim Rasool persona non grata, following critical remarks Rasool made about the Trump administration during a private webinar.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">May 2025</div><p class="ap-tl-text">Ramaphosa visits the White House in an attempt to defuse tensions. Trump, in front of cameras, screens a video montage he claims shows evidence of "white genocide" — images subsequently identified as misrepresented or sourced from other countries.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Apr. 2025</div><p class="ap-tl-text">Washington suspends all military cooperation with the South African National Defence Force, ending three decades of collaboration on training and peacekeeping operations.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Nov. 2025</div><p class="ap-tl-text">South Africa hosts the G20 Leaders' Summit in Johannesburg — the first ever on African soil. The United States boycotts the event, sending only a chargé d'affaires for the symbolic handover of the G20 presidency.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Dec. 2025</div><p class="ap-tl-text">Pretoria arrests seven Kenyan nationals found working illegally at a US-run processing centre for Afrikaner refugee applications in Johannesburg. A diplomatic incident involving both Washington and Nairobi follows.</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">Feb.–March 2026</div><p class="ap-tl-text">New US Ambassador Leo Brent Bozell III takes up his post and makes a series of remarks critical of South Africa's post-apartheid policies. Pretoria formally summons him over "undiplomatic statements".</p></div>
+              <div class="ap-tl-item"><div class="ap-tl-date">April 2026</div><p class="ap-tl-text">Washington announces that South Africa will not be invited to the G20 summit in Miami, due to take place at Trump's private golf resort in late 2026. Pretoria firmly rejects any unilateral exclusion from the multilateral forum.</p></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ap-sub">The Johannesburg G20: a historic moment overshadowed</div>
+            <p>South Africa's G20 presidency, which was to mark a milestone — the first such summit ever held on African soil — was deeply overshadowed by Washington's posture. Despite the US absence, Pretoria managed to secure a final communiqué aligned with several African priorities: sovereign debt financing, climate transition, and the formal representation of the African Union within the G20.</p>
+
+            <div class="ap-info">
+              <div class="ap-info-icon">⚠️</div>
+              <div class="ap-info-text"><strong>The US boycott:</strong> Washington justified its absence by citing the summit's "DEI agenda" (diversity, equity and inclusion) and its accusations of discrimination against white South Africans. US allies including Germany and the United Kingdom chose to attend, with some openly expressing disagreement with Washington's position.</div>
+            </div>
+
+            <p>The episode was further complicated by a protocol dispute: Ramaphosa refused to hand over the G20 presidency to a mere chargé d'affaires, taking the view that the United States had not sent a representative commensurate with the diplomatic standing the occasion required.</p>
+
+            <div class="ap-sub">Economic stakes: tariffs, PEPFAR, and critical minerals</div>
+            <p>The diplomatic confrontation quickly spilled over into the economic sphere. With a 30% tariff rate, South Africa is among the countries hardest hit by the latest wave of US trade measures. These tariffs affect exports of manufactured goods, citrus fruits, and fine wines — sectors in which the <em>African Growth and Opportunity Act</em> (AGOA) had long provided essential market access. Washington also chose not to renew AGOA, stripping Pretoria of a preferential trade mechanism that had underpinned bilateral commerce for decades.</p>
+            <p>The suspension of PEPFAR programmes is considered particularly damaging: South Africa, home to the world's largest HIV-positive population (approximately 7.8 million people), had been receiving roughly $440 million per year in HIV/AIDS treatment and prevention funding. Several NGOs have described the termination of these programmes as a "collective punishment hitting the most vulnerable".</p>
+
+            <table class="ap-table">
+              <thead><tr><th>US measure</th><th>Impact</th><th>Status (April 2026)</th></tr></thead>
+              <tbody>
+                <tr><td class="ap-cell-bold">Aid freeze (incl. PEPFAR)</td><td>$492M/year cut</td><td>In effect</td></tr>
+                <tr><td class="ap-cell-bold">30% tariffs</td><td>Exports penalised</td><td>In effect</td></tr>
+                <tr><td class="ap-cell-bold">AGOA non-renewal</td><td>Preferential access lost</td><td>In effect</td></tr>
+                <tr><td class="ap-cell-bold">Military cooperation suspended</td><td>30 years of ties broken</td><td>In effect</td></tr>
+                <tr><td class="ap-cell-bold">Afrikaner refugee programme</td><td>7,500 places reserved/year</td><td>Legally contested</td></tr>
+              </tbody>
+            </table>
+
+            <div class="ap-quote">
+              <p>"South Africa has never confiscated land. The Expropriation Act is constitutional, balanced, and targets no ethnic community."</p>
+              <cite>— Ronald Lamola, South African Minister of Foreign Affairs, 2025</cite>
+            </div>
+
+            <div class="ap-quote">
+              <p>"Afrikaners do not want to be refugees. We love and are committed to our homeland."</p>
+              <cite>— Orania Movement, conservative Afrikaner enclave, 2025</cite>
+            </div>
+
+            <div class="ap-sub">Pretoria's response: sovereignty and multipolarity</div>
+            <p>In the face of escalation, South Africa's government of national unity — an unprecedented coalition bringing together the ANC, the Democratic Alliance (DA), and several smaller parties following the 2024 elections — has adopted a line of diplomatic firmness paired with a drive to diversify its partnerships. Pretoria has reaffirmed South Africa's sovereign right to conduct its domestic policy free from foreign interference, while seeking to keep channels of dialogue with Washington open.</p>
+            <p>The Mining Minister raised the prospect of suspending critical mineral exports to the United States — South Africa being a strategic supplier of platinum, chrome and manganese, all essential to American high-technology industries. At the same time, Pretoria has deepened ties with China, Gulf states, and BRICS partners, seeking to reduce its exposure to Washington's leverage.</p>
+
+            <div class="ap-ctx">
+              <div class="ap-ctx-label">South Africa in a Trumpian World Order</div>
+              <p>The diplomatic crisis between Pretoria and Washington illustrates, beyond the South African case, the deep fractures of an international order in flux. South Africa embodies a paradox: a country simultaneously anchored in UN multilateralism, committed to the BRICS framework, and historically tied to the United States by substantial trade and humanitarian flows. The Trumpian strategy — instrumentalising racial politics and wielding economic sanctions as a tool of ideological pressure — has revealed the limits of intimidation-based diplomacy: rather than isolating Pretoria, it has consolidated South Africa's international legitimacy and, paradoxically, strengthened the internal cohesion of its political elites in the face of external pressure. For Ramaphosa and his unity government, the crisis has become a test of sovereignty — and an opportunity to redefine Africa's place in a multipolar world where dependence on a single partner can now carry a very high price.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- /ap-en-section -->
+
+  </div>
+</div>
+
+<div class="ap-footer"><strong>ECG Prépa</strong> — Afrique du Sud — Avril 2026</div>
+
+<script>
+function setLang(lang) {
+  document.getElementById('ap-btn-fr').classList.toggle('active', lang === 'fr');
+  document.getElementById('ap-btn-en').classList.toggle('active', lang === 'en');
+  const isEn = lang === 'en';
+  document.querySelectorAll('.ap-fr-section').forEach(el => el.style.display = isEn ? 'none' : 'block');
+  document.querySelectorAll('.ap-en-section').forEach(el => el.style.display = isEn ? 'block' : 'none');
+
+  const band = document.getElementById('ap-band');
+  if (band) band.textContent = isEn
+    ? '🇿🇦 US–South Africa Diplomatic Crisis'
+    : '🇿🇦 Crise diplomatique USA–Afrique du Sud';
+}
+setLang('fr');
+</script>
+</body>
+</html>

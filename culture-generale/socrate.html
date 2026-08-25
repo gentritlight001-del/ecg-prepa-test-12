@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Socrate : penser par soi-même jusqu'à en mourir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e8e2d6;
+    --surface: #f0ebe0;
+    --surface2: #d8d0c0;
+    --border: #7a6a4a;
+    --accent: #6b3a2a;
+    --accent2: #4a7a50;
+    --accent3: #7a5a10;
+    --text: #1a1208;
+    --text-dim: #3a2e18;
+    --text-faint: #8a7a5a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    background: rgba(232,226,214,0.95); backdrop-filter: blur(16px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--accent); cursor: pointer; letter-spacing: 0.02em; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-dim); flex-wrap: wrap; }
+  .breadcrumb a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: var(--text-faint); }
+  .breadcrumb .current { color: var(--text); }
+
+  .ap-band {
+    background: linear-gradient(90deg, #6b3a2a, #9a5a40, #6b3a2a);
+    text-align: center; padding: 5px 0;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    text-transform: uppercase; color: #f8e8d8; letter-spacing: 0.22em;
+  }
+  .ap-back-bar {
+    background: rgba(232,226,214,0.98); padding: 12px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ap-back-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-dim); font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px; padding: 0;
+    transition: color .2s; text-decoration: none;
+  }
+  .ap-back-btn:hover { color: var(--accent); }
+  .ap-back-btn::before { content: '←'; font-size: 13px; }
+
+  .ap-main { max-width: 1080px; margin: 0 auto; padding: 40px 36px 80px; position: relative; z-index: 1; }
+  .ap-card {
+    background: var(--surface); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+  }
+
+  /* Hero */
+  .ap-hero-placeholder {
+    width: 100%; aspect-ratio: 16/7; position: relative;
+    background: linear-gradient(135deg, #2a1408 0%, #6b3a2a 40%, #4a2518 70%, #180a04 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .ap-hero-placeholder::before {
+    content: '🏛️';
+    font-size: 8rem;
+    filter: grayscale(0.1) drop-shadow(0 4px 40px rgba(0,0,0,0.5));
+    opacity: 0.45;
+  }
+  .ap-hero-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(200,185,155,0.08) 100%);
+  }
+  .ap-hero-img-wrap { width: 100%; overflow: hidden; aspect-ratio: 16/7; position: relative; }
+  .ap-hero-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(200,185,155,0.15) 100%);
+  }
+  .ap-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .ap-header { padding: 32px 40px 24px; border-bottom: 1px solid var(--border); }
+  .ap-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ap-tag {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px;
+    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 3px;
+  }
+  .ap-tag-red    { background: rgba(107,58,42,0.12);   color: #6b3a2a;  border: 1px solid rgba(107,58,42,0.3); }
+  .ap-tag-sage   { background: rgba(74,122,80,0.1);    color: #4a7a50;  border: 1px solid rgba(74,122,80,0.25); }
+  .ap-tag-ochre  { background: rgba(122,90,16,0.1);    color: #7a5a10;  border: 1px solid rgba(122,90,16,0.3); }
+  .ap-tag-stone  { background: rgba(90,80,60,0.1);     color: #5a5030;  border: 1px solid rgba(90,80,60,0.25); }
+  .ap-tag-greece { background: rgba(0,83,128,0.1);     color: #005380;  border: 1px solid rgba(0,83,128,0.25); }
+
+  .ap-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-faint); margin-bottom: 12px; letter-spacing: 0.08em; }
+  .ap-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; line-height: 1.25; color: var(--text); margin-bottom: 16px; }
+  .ap-intro {
+    font-family: 'Georgia', serif; font-size: 15px; color: var(--text-dim);
+    line-height: 1.7; font-style: italic;
+    border-left: 3px solid var(--accent); padding-left: 18px;
+  }
+
+  .ap-body { padding: 36px 40px 48px; }
+  .ap-body p { font-family: 'Georgia', serif; font-size: 14.5px; color: #1e180a; margin-bottom: 14px; line-height: 1.78; }
+
+  .ap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 30px; }
+  .ap-sub {
+    font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+    margin: 26px 0 10px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(107,58,42,0.2);
+  }
+
+  .ap-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+  .ap-stat {
+    background: linear-gradient(135deg, #e8dfc8, #d8cfb8);
+    color: var(--text); padding: 16px 18px; border-radius: 8px;
+    text-align: center; flex: 1; min-width: 110px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .ap-stat.terracotta { background: linear-gradient(135deg, #c08070, #a06050); border-color: rgba(107,58,42,0.3); color: #fff; }
+  .ap-stat.sage       { background: linear-gradient(135deg, #7ab080, #5a9060); border-color: rgba(74,122,80,0.25); color: #fff; }
+  .ap-stat.ochre      { background: linear-gradient(135deg, #c8a850, #b09030); border-color: rgba(122,90,16,0.3); }
+  .ap-stat.stone      { background: linear-gradient(135deg, #908870, #787060); border-color: rgba(90,80,60,0.25); color: #fff; }
+  .ap-stat-num  { font-size: 22px; font-weight: 700; font-family: 'DM Mono', monospace; display: block; line-height: 1.15; }
+  .ap-stat-desc { font-size: 10px; opacity: .8; font-family: 'DM Mono', monospace; margin-top: 4px; display: block; line-height: 1.4; }
+
+  .ap-quote {
+    background: linear-gradient(135deg, rgba(107,58,42,0.06), rgba(107,58,42,0.02));
+    border-left: 3px solid var(--accent);
+    padding: 18px 22px; margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+    border: 1px solid rgba(107,58,42,0.15);
+  }
+  .ap-quote p    { font-family: 'Georgia', serif; font-size: 14.5px; font-style: italic; color: #1e180a; margin: 0 0 8px !important; line-height: 1.65; }
+  .ap-quote cite { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); font-style: normal; letter-spacing: 0.06em; }
+
+  .ap-ctx {
+    background: linear-gradient(135deg, #6b3a2a, #3a1a0e);
+    color: #f8e8d8; border-radius: 10px; padding: 22px 24px; margin-top: 24px;
+    border: 1px solid rgba(107,58,42,0.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .ap-ctx-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #e8b090; margin-bottom: 10px; font-weight: 700; }
+  .ap-ctx p     { font-family: 'Georgia', serif; font-size: 13.5px; color: rgba(248,232,216,.88); line-height: 1.7; margin: 0; }
+  .ap-ctx p + p { margin-top: 10px; }
+
+  .ap-info {
+    background: rgba(74,122,80,0.07); border: 1px solid rgba(74,122,80,0.2);
+    border-radius: 8px; padding: 16px 20px; margin: 18px 0;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .ap-info-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .ap-info-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #1e180a; line-height: 1.65; }
+  .ap-info-text strong { color: var(--text); }
+
+  .ap-tl { margin: 16px 0; border-left: 2px solid rgba(107,58,42,0.3); padding-left: 20px; }
+  .ap-tl-item { margin-bottom: 16px; position: relative; }
+  .ap-tl-item::before {
+    content: ''; position: absolute; left: -26px; top: 5px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px rgba(107,58,42,0.3);
+  }
+  .ap-tl-date { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+  .ap-tl-text { font-family: 'Georgia', serif; font-size: 13.5px; color: #2a1e08; line-height: 1.6; margin: 0; }
+
+  .ap-footer {
+    background: var(--surface2); color: var(--text-dim);
+    text-align: center; padding: 22px 40px;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    border-top: 1px solid var(--border); letter-spacing: 0.05em;
+  }
+  .ap-footer strong { color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeUp 0.5s ease forwards; }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .ap-cols { grid-template-columns: 1fr; gap: 0; }
+    .ap-back-bar { padding: 10px 20px; }
+    .ap-main { padding: 20px 12px 60px; }
+    .ap-header { padding: 24px 20px; }
+    .ap-body { padding: 24px 20px; }
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="window.location.href='../index.html'">ECG Prépa</div>
+  <div class="breadcrumb">
+    <a href="../index.html">Accueil</a>
+    <span class="sep">/</span>
+    <a href="../culture-generale.html">Culture Générale</a>
+  </div>
+</nav>
+
+<div class="ap-band">Socrate : penser par soi-même jusqu'à en mourir</div>
+<div class="ap-back-bar">
+  <a href="../culture-generale.html" class="ap-back-btn">Retour aux fiches</a>
+</div>
+
+<div class="ap-main fade-in">
+  <div class="ap-card">
+
+    <div class="ap-hero-img-wrap">
+      <img class="ap-hero-img" src="images/socrate.jpg" alt="Socrate" onerror="this.parentElement.outerHTML='<div class=\'ap-hero-placeholder\'></div>'">
+    </div>
+
+    <div class="ap-header">
+      <div class="ap-tags">
+        <span class="ap-tag ap-tag-red">🦉 Philosophie</span>
+        <span class="ap-tag ap-tag-greece">🏛️ Antiquité grecque</span>
+        <span class="ap-tag ap-tag-sage">🌿 Éthique</span>
+        <span class="ap-tag ap-tag-ochre">📜 Histoire</span>
+        <span class="ap-tag ap-tag-stone">⚖️ Politique</span>
+      </div>
+      <div class="ap-date">ECG Prépa · Culture Générale &amp; Philosophie</div>
+      <h1 class="ap-title">Socrate : penser par soi-même jusqu'à en mourir</h1>
+      <p class="ap-intro">Né à Athènes vers 470 av. J.-C., Socrate n'a rien écrit. Pourtant, aucune figure ne pèse davantage sur la philosophie occidentale. Condamné à mort en 399 av. J.-C. pour impiété et corruption de la jeunesse, il choisit la ciguë plutôt que l'exil, faisant de sa mort le plus grand geste philosophique de l'Antiquité. À travers les dialogues de Platon, il incarne une méthode — la maïeutique — et une conviction : la vertu s'enseigne, et la vie non examinée ne vaut pas la peine d'être vécue.</p>
+    </div>
+
+    <div class="ap-body">
+
+      <div class="ap-stats">
+        <div class="ap-stat terracotta"><span class="ap-stat-num">470</span><span class="ap-stat-desc">Naissance à Athènes,<br>av. J.-C.</span></div>
+        <div class="ap-stat sage"><span class="ap-stat-num">399</span><span class="ap-stat-desc">Procès et mort,<br>av. J.-C.</span></div>
+        <div class="ap-stat ochre"><span class="ap-stat-num">0</span><span class="ap-stat-desc">Texte écrit de<br>sa propre main</span></div>
+        <div class="ap-stat stone"><span class="ap-stat-num">3</span><span class="ap-stat-desc">Témoins majeurs :<br>Platon, Xénophon, Aristophane</span></div>
+      </div>
+
+      <div class="ap-cols">
+
+        <!-- COLONNE GAUCHE -->
+        <div>
+          <div class="ap-sub">Un philosophe sans œuvre : le paradoxe socratique</div>
+          <p>Socrate ne laisse aucun écrit. Ce silence n'est pas un accident : il découle d'une conviction profonde que la philosophie est une pratique vivante du dialogue, irréductible à tout texte figé. Ce qu'on sait de lui provient essentiellement des dialogues de Platon — son disciple —, des Mémorables de Xénophon, et, sous un angle comique et souvent malveillant, des Nuées d'Aristophane. Chaque source déforme à sa manière, ce qui fait du « problème socratique » l'une des grandes énigmes de l'histoire de la philosophie.</p>
+          <p>D'origine artisane — son père était tailleur de pierre, sa mère sage-femme —, Socrate n'appartient pas à l'élite athénienne. Pourtant, il hante l'agora, interroge les artisans, les politiques, les poètes, les sophistes. Sa laideur proverbiale, son daimon intérieur (voix divine qu'il dit entendre), son ironie et son mode de vie austère en font une figure à part, fascinante et dérangeante.</p>
+
+          <div class="ap-quote">
+            <p>« Je sais que je ne sais rien. »</p>
+            <cite>— Socrate, rapporté par Platon, Apologie de Socrate</cite>
+          </div>
+
+          <div class="ap-sub">La maïeutique : accoucher les esprits</div>
+          <p>Le cœur de la méthode socratique est la maïeutique — du grec <em>maieutikê</em>, l'art de l'accouchement. Fidèle à sa mère sage-femme, Socrate ne prétend pas transmettre un savoir : il aide son interlocuteur à faire naître en lui la vérité qu'il porte sans le savoir. La méthode procède par questions successives, poussant l'interlocuteur à dépasser ses certitudes premières, à éprouver l'aporie — l'embarras, l'impasse — avant d'accéder à une compréhension plus juste.</p>
+          <p>Cette ironie socratique — feindre l'ignorance pour mieux déstabiliser les certitudes de l'autre — est à la fois une technique dialectique et une posture éthique. Socrate ne dit jamais directement ce qu'il pense. Il construit une conversation où l'interlocuteur se contredit lui-même, révélant que ses convictions n'étaient que des préjugés non examinés. Les dialogues de Platon en sont le théâtre : Ménon sur la vertu, Phédon sur l'âme, Gorgias sur la rhétorique et la justice.</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">💡</div>
+            <div class="ap-info-text"><strong>L'elenchus :</strong> Terme grec désignant la réfutation socratique. Socrate demande à son interlocuteur de définir un concept (le courage, la piété, la beauté), puis montre systématiquement que la définition proposée est insuffisante ou contradictoire. L'objectif n'est pas de humilier, mais de conduire à une recherche authentique de la vérité par l'intermédiaire du doute.</div>
+          </div>
+
+          <div class="ap-sub">La connaissance de soi : « Connais-toi toi-même »</div>
+          <p>Socrate fait sienne la maxime gravée au fronton du temple d'Apollon à Delphes : <em>Gnôthi seauton</em> — « Connais-toi toi-même ». Cette injonction est le fil conducteur de toute sa démarche. Il ne s'agit pas d'une introspection psychologique à la manière moderne, mais d'un examen rationnel de ses propres croyances, désirs et valeurs. L'ignorance de soi est, pour Socrate, la source de tous les maux moraux.</p>
+          <p>Cette conviction débouche sur l'intellectualisme moral : nul ne fait le mal volontairement. Qui commet une injustice ignore simplement ce qu'est le bien. La vertu est donc un savoir, et le vice une ignorance. Cette thèse, radicale et provocatrice, traverse tout le platonisme et nourrit encore aujourd'hui les débats en éthique et en philosophie de l'éducation.</p>
+
+          <div class="ap-info">
+            <div class="ap-info-icon">⚠️</div>
+            <div class="ap-info-text"><strong>Le daimon socratique :</strong> Socrate affirme entendre une voix intérieure divine — son <em>daimonion</em> — qui ne lui dit jamais ce qu'il doit faire, mais l'arrête quand il est sur le point de s'égarer. Cette figure énigmatique, ni dieu ni démon au sens moderne, sera l'un des chefs d'accusation retenus contre lui lors de son procès.</div>
+          </div>
+        </div>
+
+        <!-- COLONNE DROITE -->
+        <div>
+          <div class="ap-sub">Le procès : la philosophie contre la cité</div>
+          <p>En 399 av. J.-C., trois citoyens athéniens — Mélétos, Anytos et Lycon — intentent un procès à Socrate pour deux chefs d'accusation : impiété (ne pas honorer les dieux de la cité, en introduire de nouveaux) et corruption de la jeunesse. Le contexte est celui de la restauration démocratique après le régime des Trente Tyrans : plusieurs disciples de Socrate, dont Critias et Alcibiade, avaient été associés à l'oligarchie ou aux aventures qui avaient affaibli Athènes.</p>
+          <p>Devant les 501 héliastes (jurés athéniens), Socrate refuse la rhétorique de la commisération. Il plaide sa propre cause avec une ironie déconcertante, reconnaissant qu'il a peut-être choqué certains, mais affirmant que son rôle de « taon de la démocratie » — stimuler la cité comme un taon pique un cheval trop lent — est un service rendu à Athènes. Il est condamné à mort par 280 voix contre 220.</p>
+
+          <div class="ap-quote">
+            <p>« Une vie sans examen ne vaut pas la peine d'être vécue. »</p>
+            <cite>— Platon, Apologie de Socrate, 38a</cite>
+          </div>
+
+          <div class="ap-sub">La mort comme acte philosophique</div>
+          <p>Ses amis organisent une fuite. Criton lui présente tous les arguments pratiques pour fuir : il en a les moyens, ses amis y sont prêts, la mort est injuste. Socrate refuse. Dans le dialogue Criton, il argue qu'obéir aux lois de la cité — même injustes dans leur application — est un impératif moral pour celui qui a choisi d'y vivre toute sa vie, formant ainsi l'une des premières théories de l'obligation civique.</p>
+          <p>Dans le Phédon, qui met en scène ses dernières heures, Socrate discute sereinement de l'immortalité de l'âme avec ses disciples, boit la ciguë sans trembler et meurt en philosophe, c'est-à-dire en homme qui s'est exercé toute sa vie à mourir — à détacher l'âme du corps et des opinions reçues. Sa mort marque la naissance d'une figure : le philosophe comme martyr de la vérité, que l'on retrouvera chez Giordano Bruno, Thomas More ou, autrement, chez Camus.</p>
+
+          <div class="ap-sub">Chronologie</div>
+          <div class="ap-tl">
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">~470 av. J.-C.</div>
+              <p class="ap-tl-text">Naissance à Athènes. Son père Sophronisque est sculpteur ou tailleur de pierre, sa mère Phénarète est sage-femme — métaphore fondatrice de la maïeutique.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">~450–430 av. J.-C.</div>
+              <p class="ap-tl-text">Participation aux guerres du Péloponnèse comme hoplite. Il se distingue notamment à Potidée et à Délion par son courage et son stoïcisme face au danger.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">~430 av. J.-C.</div>
+              <p class="ap-tl-text">L'oracle de Delphes déclare que nul n'est plus sage que Socrate. Il décide de vérifier cet oracle en interrogeant les hommes réputés savants — et constate leur ignorance.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">423 av. J.-C.</div>
+              <p class="ap-tl-text">Représentation des Nuées d'Aristophane, qui caricature Socrate en sophiste charlatan cherchant à « rendre forte la cause la plus faible ». Une image populaire durablement néfaste.</p>
+            </div>
+            <div class="ap-tl-item">
+              <div class="ap-tl-date">399 av. J.-C.</div>
+              <p class="ap-tl-text">Procès, condamnation et mort. Socrate boit la ciguë entouré de ses disciples. Platon, malade ce jour-là selon sa propre version, commence à écrire les dialogues qui transmettront sa pensée.</p>
+            </div>
+          </div>
+
+          <div class="ap-ctx">
+            <div class="ap-ctx-label">Un héritage philosophique universel</div>
+            <p>Socrate est le pivot de la philosophie occidentale. Avant lui, les philosophes présocratiques s'interrogent sur la nature (physis) ; avec lui, la philosophie se tourne vers l'homme, la morale et la cité. Platon systématise sa pensée en une métaphysique (la théorie des Idées) ; Aristote critique cette systématisation mais part de là. Les cyniques (Diogène), les stoïciens (Épictète, Marc Aurèle) et les sceptiques se réclament tous, différemment, de son héritage.</p>
+            <p>Socrate est incontournable pour les sujets sur la vérité, l'ignorance, la démocratie, le rapport à la loi, la mort, l'éducation et la relation maître-disciple. Sa figure traverse aussi la philosophie politique : l'homme qui accepte de mourir plutôt que de renoncer à sa mission préfigure toutes les réflexions modernes sur la désobéissance civile, la liberté de conscience et la légitimité du pouvoir.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="ap-footer"><strong>ECG Prépa</strong> — Philosophie · Socrate · Culture Générale</div>
+
+</body>
+</html>
